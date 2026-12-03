@@ -2,16 +2,16 @@
 
 ## 1. 适用范围
 
-本文件适用于本 Mod 根目录及全部子目录。本 Mod 是加载在 `[1.13] Tech & Res` 和 `2050: The Fire Falls` 之后的个人适配层，只拥有统一战争 10% 恶名、AI 宣称收复、AI 经济发展、殖民塑形和通用平衡功能。
+本文件适用于本 Mod 根目录及全部子目录。本 Mod 是加载在 `[1.15] Tech & Res`、`2050: The Fire Falls` 及其 1.15 基础兼容包之后的个人适配层，只拥有统一战争 10% 恶名、AI 宣称收复、AI 经济发展、殖民塑形和通用平衡功能。
 
-判断定义是否正确时，必须以“Victoria 3 原版 + Tech & Res + Firefall + 本 Mod”的实际加载顺序形成的最终数据库为准。
+判断定义是否正确时，必须以“Victoria 3 原版 + Tech & Res + Firefall + 1.15 基础兼容包 + 本 Mod”的实际加载顺序形成的最终数据库为准。
 
 项目身份以 `.metadata/metadata.json` 为准：
 
 - Mod ID：`com.wyb.2050-firefall-core-balance`
-- Victoria 3：`1.13.*`
-- 依赖：`2050: The Fire Falls`、`[1.13] Tech & Res`
-- 推荐顺序：Tech & Res → Firefall → 本 Mod
+- Victoria 3：`1.15.*`
+- 依赖：`2050: The Fire Falls`、`[1.15] Tech & Res`、`2050 Firefall — Victoria 3 1.15 Compatibility`
+- 推荐顺序：Tech & Res → Firefall → 1.15 基础兼容包 → 本 Mod
 
 ## 2. 开工前检查
 

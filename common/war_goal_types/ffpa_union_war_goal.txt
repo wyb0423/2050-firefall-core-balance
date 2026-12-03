@@ -78,7 +78,7 @@ ffpa_union_war_annex_country_tenth = {
 					}
 				}
 				add = 1
-				max = define:NDiplomacy|WAR_GOAL_INFAMY_POPULATION_SCALING_MULTIPLIER_MAX_TOTAL
+				max = firefall_compat_legacy_infamy_ceiling
 			}
 		}
 

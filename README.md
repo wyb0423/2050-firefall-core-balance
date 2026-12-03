@@ -1,25 +1,27 @@
 # 2050 Firefall — Core Balance Adapter
 
-面向 `2050: The Fire Falls` 与 `[1.13] Tech & Res` 的个人核心平衡适配。该 Mod 从旧版 `2050 Firefall — Personal Preferences Adapter`（现 `FFPA — Firefall Flavor Pack`）中独立拆出，只拥有统一战争、AI 宣称收复、AI 经济发展、殖民塑形和通用平衡五组功能。
+面向 Victoria 3 1.15、`2050: The Fire Falls` 与 `[1.15] Tech & Res` 的个人核心平衡适配。该 Mod 从旧版 `2050 Firefall — Personal Preferences Adapter`（现 `FFPA — Firefall Flavor Pack`）中独立拆出，只拥有统一战争、AI 宣称收复、AI 经济发展、殖民塑形和通用平衡五组功能。
 
 ## 依赖与加载顺序
 
 必需依赖：
 
 - `2050: The Fire Falls`
-- `[1.13] Tech & Res`
+- `[1.15] Tech & Res`
+- `2050 Firefall — Victoria 3 1.15 Compatibility`
 
 推荐完整加载顺序：
 
-1. `[1.13] Tech & Res`
+1. `[1.15] Tech & Res`
 2. `Auto-Apply PMs`
 3. `Auto-Apply Automation PMs`
 4. `2050: The Fire Falls`
-5. `2050 Firefall — Core Balance Adapter`
-6. `FFPA — Low-Workforce Building Pruning`
-7. `FFPA — Building Pruning: Tech & Res Compatibility`
-8. `FFPA — Tech & Res Auto PM Adapter`
-9. `FFPA — Firefall Flavor Pack`
+5. `2050 Firefall — Victoria 3 1.15 Compatibility`
+6. `2050 Firefall — Core Balance Adapter`
+7. `FFPA — Low-Workforce Building Pruning`
+8. `FFPA — Building Pruning: Tech & Res Compatibility`
+9. `FFPA — Tech & Res Auto PM Adapter`
+10. `FFPA — Firefall Flavor Pack`
 
 本 Mod 本身不依赖两个 Auto-Apply Mod 或 FFPA Firefall Flavor Pack。将本 Mod 放在 Firefall 与 Tech & Res 之后，是为了让覆盖和注入针对完整上游数据库生效。
 
@@ -29,6 +31,7 @@
 - 新增 `dp_union_war_tenth` 与 `ffpa_union_war_annex_country_tenth`。
 - 把 10% 分支接入 Firefall 的 AI 恶名估值和四种统一战争开战流程。
 - 不修改 Firefall 原有的 0%、25%、50% 与 100% 分支。
+- 10% 分支从基础兼容包读取原有的总人口倍率上限 50。征服与归还州的恶名计算继续使用原有公式和折扣。
 
 ## AI 宣称收复
 
