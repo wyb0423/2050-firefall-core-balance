@@ -1,0 +1,66 @@
+﻿# State scope. A new project competes for one opening bonus per building type.
+ffpa_opening_investment_candidate = {
+	year >= 2050
+	year < 2055
+	owner = {
+		is_ai = yes
+		num_states <= 2
+		OR = {
+			has_modifier = tff_startup_income_city_state
+			has_modifier = tff_startup_income_state_regime
+			has_modifier = tff_startup_income_survivor
+		}
+	}
+	OR = {
+		state_unemployment_rate >= 0.05
+		"owner.pop_type_percent_country(pop_type:peasants)" >= 0.20
+	}
+	trigger_if = {
+		limit = { exists = b:$BUILDING$ }
+		b:$BUILDING$ = { level_after_queued_constructions = 0 }
+	}
+	exists = sg:$OUTPUT$
+	sg:$OUTPUT$ = {
+		state_goods_pricier > 0.15
+		state_goods_consumption >= {
+			value = state_goods_production
+			add = 7.5 # One quarter of a basic level's output.
+		}
+	}
+}
+
+# State scope. Require actual supply, including goods available through the market.
+ffpa_opening_input_available = {
+	exists = sg:$GOOD$
+	sg:$GOOD$ = { state_goods_pricier <= 0.15 }
+	OR = {
+		sg:$GOOD$ = { state_goods_production > 0 }
+		AND = {
+			market_access > 0
+			exists = owner.market.mg:$GOOD$
+			owner.market.mg:$GOOD$ = { market_goods_sell_orders > 0 }
+		}
+	}
+}
+
+# Opening workshops in the sample use crude tools without automation. Where domestic
+# practice differs, leave input and hiring estimates to native scoring.
+ffpa_opening_tool_inputs_available = {
+	ffpa_opening_input_available = { GOOD = wood }
+	owner = {
+		NOT = {
+			any_scope_state = {
+				exists = b:building_tooling_workshop
+				b:building_tooling_workshop = {
+					NOT = {
+						AND = {
+							has_active_production_method = pm_crude_tools
+							has_active_production_method = pm_automation_disabled
+							has_active_production_method = pm_manual_data_reporting_heavy_industry
+						}
+					}
+				}
+			}
+		}
+	}
+}

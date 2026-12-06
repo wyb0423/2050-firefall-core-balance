@@ -78,6 +78,7 @@ AI 地区评分只控制殖民区域；`NDiplomacy` 只控制殖民地内部省�
 
 - `common/ai_strategies/zzzz_ffpa_ai_development.txt` 仅接管资源/工业战略的 `weight`、`building_group_weights` 及默认战略的 `wanted_construction_output`。
 - `common/scripted_triggers/ffpa_ai_supply_triggers.txt` 补齐上游稳定调用名 `kai_has_high_supply`；它是有意保留的非 ffpa 前缀兼容入口，不引入 Kuromi 依赖。
+- `common/buildings/zzzz_ffpa_opening_investment.txt` 仅接管首级投资候选的 `ai_value`。保留上游基值和日志分支。对应州级触发器在 `common/scripted_triggers/ffpa_ai_opening_investment.txt`。更新上游时按完整加载栈运行 README 中的 `check_opening_investment.py` 命令，复核缺口、投入和排重。
 - `common/defines/zzzz_ffpa_ai_development_defines.txt` 拥有四项原生经济/PM参数；不改变债务停建门槛、原生盈利/短缺评分或全局战略刷新。
 - 更新上游时复核上述完整子表、供应 trigger 的原生市场商品 scope 和 define；不得扩展成世界扫描、强制切换战略或 PM 状态机。
 - 运行 `python3 scripts/check_ai_development.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL`。静态场景不能证明原生评分、Auto-Apply 后写和实际发展结果。

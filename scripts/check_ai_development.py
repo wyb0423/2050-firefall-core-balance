@@ -46,17 +46,19 @@ def mapping(block):
     return {key: value for key, op, value in entries(block) if op == '='}
 
 
-def merged(roots):
+def merged(roots, directory='ai_strategies', targets=None):
     # Resolve same-relative-path shadowing before applying targeted top-level
     # replacements and whole-child-table INJECT operations used by this stack.
     files = {}
     for root in roots:
-        for p in sorted((root / 'common/ai_strategies').glob('*.txt')):
+        for p in sorted((root / 'common' / directory).glob('*.txt')):
             files[p.name] = p
     db = {}
     for name, p in sorted(files.items()):
         for key, op, value in entries(parse(p)):
             mode, sep, target = key.partition(':')
+            if targets is not None and (target if sep else key) not in targets:
+                continue
             if not sep:
                 db[key] = mapping(value)
             elif mode == 'INJECT':

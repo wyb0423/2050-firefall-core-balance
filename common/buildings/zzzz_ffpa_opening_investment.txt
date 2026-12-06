@@ -1,0 +1,37 @@
+﻿INJECT:building_logging_camp = {
+	ai_value = {
+		value = define:NAI|PRODUCTION_BUILDING_BASE_VALUE
+		if = {
+			limit = {
+				ffpa_opening_investment_candidate = { BUILDING = building_logging_camp OUTPUT = wood }
+				"num_potential_resources(bt:building_logging_camp)" > 0
+			}
+			add = 250
+		}
+	}
+}
+
+INJECT:building_tooling_workshop = {
+	ai_value = {
+		value = 2000
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_five_year_plan
+					je:je_five_year_plan ?= {
+						has_variable = five_year_plan_light_industry_var
+					}
+					five_year_plan_light_industry_goal_met = no
+				}
+			}
+			add = 2500
+		}
+		if = {
+			limit = {
+				ffpa_opening_investment_candidate = { BUILDING = building_tooling_workshop OUTPUT = tools }
+				ffpa_opening_tool_inputs_available = yes
+			}
+			add = 250
+		}
+	}
+}
