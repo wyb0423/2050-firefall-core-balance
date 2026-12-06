@@ -1,6 +1,8 @@
 ﻿l_simp_chinese:
  ffpa_postwar_population_recovery: "战后人口恢复"
  ffpa_postwar_population_recovery_desc: "核战后的社会正在恢复。出生率、皈依和同化速度加成将在五十年内逐渐衰减。"
+ ffpa_postwar_reconstruction: "战后重建"
+ ffpa_postwar_reconstruction_desc: "战后重建初期，建造效率提高50%，建造商品花费降低50%。两项效果在十年内线性衰减至零。"
  ffpa_double_innovation_cap: "创新力上限翻倍"
  ffpa_double_innovation_cap_desc: "最大创新力投入提高至未应用此修正时的两倍。"
  ffpa_double_technology_spread: "科技扩散翻倍"

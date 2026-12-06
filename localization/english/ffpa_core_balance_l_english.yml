@@ -1,6 +1,8 @@
 ﻿l_english:
  ffpa_postwar_population_recovery: "Postwar Population Recovery"
  ffpa_postwar_population_recovery_desc: "Society is recovering after the nuclear war. The birth-rate, conversion, and assimilation bonuses decay gradually over fifty years."
+ ffpa_postwar_reconstruction: "Postwar Reconstruction"
+ ffpa_postwar_reconstruction_desc: "Rebuilding after the war raises construction efficiency by 50% and lowers construction goods costs by 50%. Both effects decline linearly to zero over ten years."
  ffpa_double_innovation_cap: "Doubled Innovation Cap"
  ffpa_double_innovation_cap_desc: "Maximum Innovation Investment is doubled relative to its value without this modifier."
  ffpa_double_technology_spread: "Doubled Technology Spread"
