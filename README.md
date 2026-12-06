@@ -25,6 +25,8 @@
 
 本 Mod 本身不依赖两个 Auto-Apply Mod 或 FFPA Firefall Flavor Pack。将本 Mod 放在 Firefall 与 Tech & Res 之后，是为了让覆盖和注入针对完整上游数据库生效。
 
+启用 Tech&Res-真实资源兼容包时，使用相邻 `2050-firefall-v115-compat` 仓库的 `tools/build_resources.py` 同步本地地图与本包阿拉斯加资源。阿拉斯加仍保留 140 耕地和安克雷奇农场枢纽；`generate_sparse_survivor_borders.py --check` 在相邻兼容包有生成地图时，以该地图为资源基准，否则以 Firefall 为基准。生成方法和旧存档限制见兼容包 README。
+
 ## 统一战争 10% 恶名
 
 - 为 Firefall 的 `uw_infamy_cost` 增加 10% 规则选项。

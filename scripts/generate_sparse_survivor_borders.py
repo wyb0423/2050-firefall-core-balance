@@ -108,7 +108,10 @@ def state_region_block(directory: Path, state: str) -> str:
 
 
 def assert_alaska_compensation(firefall_root: Path) -> None:
-    source = state_region_block(firefall_root / "map_data/state_regions", "STATE_ALASKA")
+    compatibility_map = ROOT.parent / "2050-firefall-v115-compat/map_data/state_regions"
+    source_map = (compatibility_map if (compatibility_map / "05_north_america.txt").is_file()
+                  else firefall_root / "map_data/state_regions")
+    source = state_region_block(source_map, "STATE_ALASKA")
     compensated = state_region_block(ALASKA_REGION.parent, "STATE_ALASKA")
     compensated = compensated.replace(
         "    # Concentrate displaced Yukon subsistence capacity in the Anchorage enclave.\n",
@@ -116,7 +119,7 @@ def assert_alaska_compensation(firefall_root: Path) -> None:
     ).replace('farm = "x2BABD1"', 'farm = "x63763A"').replace(
         "arable_land = 140", "arable_land = 30"
     )
-    assert compensated == source, "Alaska state-region override drifted from Firefall"
+    assert compensated == source, "Alaska state-region override drifted from the effective Firefall map"
 
     levels = dict(re.findall(
         r'building\s*=\s*"([^"]+)".*?levels\s*=\s*(\d+)',
