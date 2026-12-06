@@ -3,7 +3,7 @@
 		value = define:NAI|PRODUCTION_BUILDING_BASE_VALUE
 		if = {
 			limit = {
-				ffpa_opening_investment_candidate = { BUILDING = building_logging_camp OUTPUT = wood }
+				ffpa_opening_investment_candidate = { BUILDING = building_logging_camp OUTPUT = wood MIN_GAP = 7.5 }
 				"num_potential_resources(bt:building_logging_camp)" > 0
 			}
 			add = 250
@@ -28,8 +28,240 @@ INJECT:building_tooling_workshop = {
 		}
 		if = {
 			limit = {
-				ffpa_opening_investment_candidate = { BUILDING = building_tooling_workshop OUTPUT = tools }
+				ffpa_opening_investment_candidate = { BUILDING = building_tooling_workshop OUTPUT = tools MIN_GAP = 7.5 }
 				ffpa_opening_tool_inputs_available = yes
+			}
+			add = 250
+		}
+	}
+}
+
+INJECT:building_fishing_wharf = {
+	ai_value = {
+		value = define:NAI|PRODUCTION_BUILDING_BASE_VALUE
+		if = {
+			limit = {
+				ffpa_opening_investment_candidate = { BUILDING = building_fishing_wharf OUTPUT = fish MIN_GAP = 6.25 }
+				"num_potential_resources(bt:building_fishing_wharf)" > 0
+			}
+			add = 250
+		}
+	}
+}
+
+INJECT:building_rye_farm = {
+	ai_value = {
+		value = 1000
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_five_year_plan
+					je:je_five_year_plan ?= {
+						has_variable = five_year_plan_agriculture_var
+					}
+					five_year_plan_agriculture_goal_met = no
+				}
+			}
+			add = 2500
+		}
+		if = {
+			limit = {
+				ffpa_opening_investment_candidate = { BUILDING = building_rye_farm OUTPUT = grain MIN_GAP = 5 }
+				ffpa_opening_grain_site = yes
+			}
+			add = 250
+		}
+	}
+}
+
+INJECT:building_wheat_farm = {
+	ai_value = {
+		value = 1000
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_five_year_plan
+					je:je_five_year_plan ?= {
+						has_variable = five_year_plan_agriculture_var
+					}
+					five_year_plan_agriculture_goal_met = no
+				}
+			}
+			add = 2500
+		}
+		if = {
+			limit = {
+				ffpa_opening_investment_candidate = { BUILDING = building_wheat_farm OUTPUT = grain MIN_GAP = 5 }
+				ffpa_opening_grain_site = yes
+			}
+			add = 250
+		}
+	}
+}
+
+INJECT:building_rice_farm = {
+	ai_value = {
+		value = 1000
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_five_year_plan
+					je:je_five_year_plan ?= {
+						has_variable = five_year_plan_agriculture_var
+					}
+					five_year_plan_agriculture_goal_met = no
+				}
+			}
+			add = 2500
+		}
+		if = {
+			limit = {
+				ffpa_opening_investment_candidate = { BUILDING = building_rice_farm OUTPUT = grain MIN_GAP = 8.75 }
+				ffpa_opening_grain_site = yes
+			}
+			add = 250
+		}
+	}
+}
+
+INJECT:building_maize_farm = {
+	ai_value = {
+		value = 1000
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_five_year_plan
+					je:je_five_year_plan ?= {
+						has_variable = five_year_plan_agriculture_var
+					}
+					five_year_plan_agriculture_goal_met = no
+				}
+			}
+			add = 2500
+		}
+		if = {
+			limit = {
+				ffpa_opening_investment_candidate = { BUILDING = building_maize_farm OUTPUT = grain MIN_GAP = 5 }
+				ffpa_opening_grain_site = yes
+			}
+			add = 250
+		}
+	}
+}
+
+INJECT:building_millet_farm = {
+	ai_value = {
+		value = 1000
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_five_year_plan
+					je:je_five_year_plan ?= {
+						has_variable = five_year_plan_agriculture_var
+					}
+					five_year_plan_agriculture_goal_met = no
+				}
+			}
+			add = 2500
+		}
+		if = {
+			limit = {
+				ffpa_opening_investment_candidate = { BUILDING = building_millet_farm OUTPUT = grain MIN_GAP = 5 }
+				ffpa_opening_grain_site = yes
+			}
+			add = 250
+		}
+	}
+}
+
+INJECT:building_cotton_plantation = {
+	ai_value = {
+		value = 1000
+
+		if = { # British dictates
+			limit = {
+				owner = {
+					has_journal_entry = je_british_dictate_plantations
+					var:dictate_plantation_type ?= 4
+				}
+			}
+			add = 2000
+		}
+
+		if = { # Colonisation of Korea
+			limit = {
+				owner ?= {
+					c:JAP ?= this
+					has_journal_entry = je_colonize_korea
+				}
+				is_in_geographic_region = geographic_region_korea
+			}
+			add = 2000
+		}
+		if = {
+			limit = {
+				ffpa_opening_investment_candidate = { BUILDING = building_cotton_plantation OUTPUT = fabric MIN_GAP = 11.25 }
+				free_arable_land > 0
+			}
+			add = 250
+		}
+	}
+}
+
+INJECT:building_textile_mill = {
+	ai_value = {
+		value = 1000
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_five_year_plan
+					je:je_five_year_plan ?= {
+						has_variable = five_year_plan_light_industry_var
+					}
+					five_year_plan_light_industry_goal_met = no
+				}
+			}
+			add = 2500
+		}
+		if = {
+			limit = {
+				ffpa_opening_investment_candidate = { BUILDING = building_textile_mill OUTPUT = clothes MIN_GAP = 11.25 }
+				ffpa_opening_input_available = { GOOD = fabric }
+				ffpa_opening_domestic_recipe_matches = { BUILDING = building_textile_mill RECIPE = ffpa_opening_basic_clothes }
+			}
+			add = 250
+		}
+	}
+}
+
+INJECT:building_furniture_manufactory = {
+	ai_value = {
+		value = 1000
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_five_year_plan
+					je:je_five_year_plan ?= {
+						has_variable = five_year_plan_light_industry_var
+					}
+					five_year_plan_light_industry_goal_met = no
+				}
+			}
+			add = 2500
+		}
+		if = {
+			limit = {
+				ffpa_opening_investment_candidate = { BUILDING = building_furniture_manufactory OUTPUT = furniture MIN_GAP = 11.25 }
+				ffpa_opening_input_available = { GOOD = wood }
+				ffpa_opening_input_available = { GOOD = fabric }
+				ffpa_opening_domestic_recipe_matches = { BUILDING = building_furniture_manufactory RECIPE = ffpa_opening_basic_furniture }
 			}
 			add = 250
 		}

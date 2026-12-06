@@ -24,7 +24,7 @@ ffpa_opening_investment_candidate = {
 		state_goods_pricier > 0.15
 		state_goods_consumption >= {
 			value = state_goods_production
-			add = 7.5 # One quarter of a basic level's output.
+			add = $MIN_GAP$ # One quarter of a basic level's output.
 		}
 	}
 }
@@ -43,24 +43,50 @@ ffpa_opening_input_available = {
 	}
 }
 
-# Opening workshops in the sample use crude tools without automation. Where domestic
-# practice differs, leave input and hiring estimates to native scoring.
-ffpa_opening_tool_inputs_available = {
-	ffpa_opening_input_available = { GOOD = wood }
+# Check at most two owned states after the opening and demand gates have passed.
+ffpa_opening_domestic_recipe_matches = {
 	owner = {
 		NOT = {
 			any_scope_state = {
-				exists = b:building_tooling_workshop
-				b:building_tooling_workshop = {
-					NOT = {
-						AND = {
-							has_active_production_method = pm_crude_tools
-							has_active_production_method = pm_automation_disabled
-							has_active_production_method = pm_manual_data_reporting_heavy_industry
-						}
-					}
-				}
+				exists = b:$BUILDING$
+				b:$BUILDING$ = { $RECIPE$ = no }
 			}
+		}
+	}
+}
+
+ffpa_opening_basic_tools = {
+	has_active_production_method = pm_crude_tools
+	has_active_production_method = pm_automation_disabled
+	has_active_production_method = pm_manual_data_reporting_heavy_industry
+}
+
+ffpa_opening_basic_clothes = {
+	has_active_production_method = pm_handsewn_clothes
+	has_active_production_method = pm_no_luxury_clothes
+	has_active_production_method = pm_traditional_looms
+	has_active_production_method = pm_manual_data_reporting_light_industry
+}
+
+ffpa_opening_basic_furniture = {
+	has_active_production_method = pm_handcrafted_furniture
+	has_active_production_method = pm_no_luxuries
+	has_active_production_method = pm_automation_disabled
+	has_active_production_method = pm_manual_data_reporting_heavy_industry
+}
+
+ffpa_opening_tool_inputs_available = {
+	ffpa_opening_input_available = { GOOD = wood }
+	ffpa_opening_domestic_recipe_matches = { BUILDING = building_tooling_workshop RECIPE = ffpa_opening_basic_tools }
+}
+
+# A second eligible crop in a split region would fill the same grain orders.
+ffpa_opening_grain_site = {
+	free_arable_land > 0
+	NOT = {
+		any_scope_building = {
+			is_building_group = bg_staple_crops
+			level_after_queued_constructions > 0
 		}
 	}
 }

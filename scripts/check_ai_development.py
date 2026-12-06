@@ -64,8 +64,8 @@ def merged(roots, directory='ai_strategies', targets=None):
             elif mode == 'INJECT':
                 assert target in db, (p, target)
                 db[target].update(mapping(value))
-            elif mode == 'REPLACE':
-                assert target in db, (p, target)
+            elif mode in ('REPLACE', 'REPLACE_OR_CREATE'):
+                assert mode == 'REPLACE_OR_CREATE' or target in db, (p, target)
                 db[target] = mapping(value)
             else:
                 raise AssertionError((p, key))
