@@ -1,12 +1,12 @@
 ffpa_postwar_population_recovery = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	icon = gfx/interface/icons/ffcb_icons/ffcb_icon_population_recovery.dds
 	state_birth_rate_mult = 0.5
 	state_conversion_mult = 0.5
 	state_assimilation_mult = 0.5
 }
 
 ffpa_postwar_reconstruction = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	icon = gfx/interface/icons/ffcb_icons/ffcb_icon_postwar_reconstruction.dds
 	state_construction_mult = 0.5
 	country_construction_goods_cost_mult = -0.5
 }
@@ -15,13 +15,13 @@ ffpa_postwar_reconstruction = {
 # unmodified maximum Innovation Investment. Adding that amount makes the final
 # cap exactly twice the original cap.
 ffpa_double_innovation_cap = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	icon = gfx/interface/icons/ffcb_icons/ffcb_icon_knowledge_surge.dds
 	country_weekly_innovation_max_add = 1
 }
 
 # A separate unscaled modifier is required: ffpa_double_innovation_cap is
 # applied with a dynamic multiplier and must not carry percentage effects.
 ffpa_double_technology_spread = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	icon = gfx/interface/icons/ffcb_icons/ffcb_icon_knowledge_surge.dds
 	country_tech_spread_mult = 1.0
 }
