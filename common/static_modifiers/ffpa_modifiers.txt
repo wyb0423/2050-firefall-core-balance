@@ -25,3 +25,8 @@ ffpa_double_technology_spread = {
 	icon = gfx/interface/icons/ffcb_icons/ffcb_icon_knowledge_surge.dds
 	country_tech_spread_mult = 1.0
 }
+
+# Give units a recovery bonus even without medical mobilization options.
+INJECT:base_values = {
+	unit_recovery_rate_add = 0.20
+}
