@@ -67,10 +67,10 @@ AI 地区评分只控制殖民区域；`NDiplomacy` 只控制殖民地内部省�
 所有文件或定义：
 
 - `common/scripted_triggers/ffpa_ai_claim_triggers.txt`
-- `common/ai_strategies/zzzz_ffpa_claim_reclamation_strategy.txt`
+- `common/ai_strategies/uw_homeland_strategies.txt`
 - 两份本地化中的 `ai_strategy_uw_reclaim_homelands_desc`
 
-`INJECT:ai_strategy_uw_reclaim_homelands` 完整接管 Firefall 战略的 `possible`、`weight`、`diplomatic_play_boldness`、`aggression`、`state_value`、`secret_goal_scores`、`wargoal_weights` 和 `wargoal_scores` 八个子表。Firefall 更新后必须逐段比较，其他顶层字段继续由上游拥有。
+同路径提供 `ai_strategy_uw_reclaim_homelands`，只调整 Firefall 战略的 `possible`、`weight`、`diplomatic_play_boldness`、`aggression`、`state_value`、`secret_goal_scores`、`wargoal_weights` 和 `wargoal_scores` 八个子表。Firefall 更新后必须逐段比较，其他顶层字段须与上游逐项一致。
 
 实际宣称优先于无宣称文化故土，但普通征服不得被写成绝对禁令。分权国家持有的宣称不属于可执行收复目标。本模块不拥有全局战略刷新 define，不使用周期 on_action 或持久变量强制 `set_strategy`。
 
@@ -104,7 +104,7 @@ AI 地区评分只控制殖民区域；`NDiplomacy` 只控制殖民地内部省�
 | `uw_estimated_union_war_infamy` | `REPLACE:` | Firefall |
 | `uw_start_union_war` | `REPLACE:` | Firefall |
 | `ai_strategy_default` | `INJECT:` | 原版、Tech & Res、Firefall |
-| `ai_strategy_uw_reclaim_homelands` | `INJECT:` | Firefall |
+| `ai_strategy_uw_reclaim_homelands` | 同路径单对象替换 | Firefall |
 | `NDiplomacy` | define 覆盖 | 原版及所有 define Mod |
 | `institution_*` | 同名顶层定义 | 原版、Firefall |
 | `pm_trade_center*` | `INJECT:` | 原版、Tech & Res、Firefall |

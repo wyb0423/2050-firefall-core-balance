@@ -107,7 +107,7 @@ AI 宣称收复不新增持久变量。新游戏在初始外交战略选择时�
 - `REPLACE:uw_estimated_union_war_infamy`
 - `REPLACE:uw_start_union_war`
 - `INJECT:ai_strategy_default`
-- `INJECT:ai_strategy_uw_reclaim_homelands` 的八个子表
+- 同路径覆盖 `uw_homeland_strategies.txt`，仅调整 `ai_strategy_uw_reclaim_homelands` 的八个子表
 - Firefall 的 `uw_has_unowned_primary_culture_homeland` 与 `uw_has_adjacent_unowned_primary_culture_homeland`
 - 资源/工业战略的 `weight`、`building_group_weights` 与默认战略的 `wanted_construction_output`
 - `kai_has_high_supply` 与四项 `NAI` 经济/PM define

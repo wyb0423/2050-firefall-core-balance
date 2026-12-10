@@ -134,11 +134,29 @@ def main():
             assert after[target][field] == mapping(own['INJECT:' + target])[field]
         if target != 'ai_strategy_default':
             assert {k: v for k, v in after[target].items() if k not in allowed} == {k: v for k, v in before[target].items() if k not in allowed}
-    # Existing colonial and claim-reclamation injections must survive unchanged.
-    for name in ('zzzz_ffpa_colonial_region_stances.txt', 'zzzz_ffpa_claim_reclamation_strategy.txt'):
+    # Both the colonial injection and the same-path homeland strategy must survive.
+    for name in ('zzzz_ffpa_colonial_region_stances.txt', 'uw_homeland_strategies.txt'):
         for key, _, value in entries(parse(ROOT / 'common/ai_strategies' / name)):
             for field, content in mapping(value).items():
                 assert after[key.removeprefix('INJECT:')][field] == content
+    key = 'ai_strategy_uw_reclaim_homelands'
+    strategy = after[key]
+    changed = {'possible', 'weight', 'diplomatic_play_boldness', 'aggression', 'state_value',
+               'secret_goal_scores', 'wargoal_weights', 'wargoal_scores'}
+    assert strategy.keys() == before[key].keys()
+    assert all(strategy[k] == before[key][k] for k in strategy.keys() - changed)
+    possible = mapping(strategy['possible'])
+    assert possible['is_subject'] == 'no' and mapping(possible['NOT']) == {'is_country_type': 'decentralized'}
+    assert mapping(possible['OR']) == {'uw_has_unowned_primary_culture_homeland': 'yes',
+                                       'ffpa_has_unowned_claimed_state': 'yes'}
+    scores = mapping(strategy['wargoal_scores'])
+    for score in (strategy['state_value'], scores['return_state'], scores['conquer_state']):
+        first = next(value for field, _, value in entries(score) if field == 'if')
+        limit = mapping(mapping(first)['limit'])
+        assert mapping(limit['can_reach_target_state_to_conquer']) == {'TARGET_STATE': 'scope:target_state'}
+    conquer = mapping(mapping(strategy['secret_goal_scores'])['conquer'])
+    assert mapping(mapping(conquer['trigger'])['can_reach_target_country_to_conquer']) == {
+        'TARGET_COUNTRY': 'scope:target_country'}
     for literacy, powerful in itertools.product((0, .1, .2, .4, .6, .8, 1), (False, True)):
         state = {'literacy_rate': literacy, 'industrialists': powerful}
         resource = calc(after['ai_strategy_resource_expansion']['weight'], state)
