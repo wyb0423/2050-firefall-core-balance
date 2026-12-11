@@ -85,7 +85,7 @@ AI 地区评分只控制殖民区域；`NDiplomacy` 只控制殖民地内部省�
 
 ### 3.6 开局历史和州恶名
 
-用 `scripts/opening_spec.py` 维护配额、保护标签、新城邦与文化。用 `scripts/generate_opening_rebalance.py` 同步三份开局历史、国家定义、国家历史及双语本地化。保留省色、持久标签与稀疏幸存者边界，完整命令见 README。工业与资源战略要对照上游完整子表。通过启动器加载清单检查下游机构表是否覆盖本包。
+用 `scripts/opening_spec.py` 维护配额、保护标签、新城邦与文化。用 `scripts/generate_opening_rebalance.py` 同步三份开局历史、国家定义、国家历史、双语本地化与推荐目标。推荐目标从 1.15 基础兼容包的 `common/objectives/tff_objectives.txt` 同路径生成，只移除已撤销标签，保留插图和其余卡片顺序。保留省色、持久标签与稀疏幸存者边界，完整命令见 README。工业与资源战略要对照上游完整子表。通过启动器加载清单检查下游机构表是否覆盖本包。
 
 `ffpa_state_wargoal_infamy.txt` 仅注入普通征服与归还的恶名。运行 `scripts/validate_state_wargoal_infamy.py --game-root GAME` 对照原版附庸修正与各档人口费用。统一战争继续独立维护。
 

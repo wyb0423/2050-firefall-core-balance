@@ -1,0 +1,77 @@
+# The Fire Falls recommended starts (auto-generated)
+
+objective_tff_survivors = {
+	illustration = "gfx/interface/illustrations/journal/game_obj_illu_hegemony.dds"
+	enabled_background = "gfx/interface/icons/objectives/hegemon_illu.dds"
+	icon = "gfx/interface/icons/objectives/hegemon.dds"
+
+	recommended_tags = {
+		WNZ
+		WIS
+		WTS
+		WAK
+		WPT
+		WMG
+		WHY
+		WPX
+		WMN
+		WGL
+		WFI
+		WUY
+	}
+
+	objective_subgoals = {
+	}
+
+	on_start = {
+	}
+}
+
+objective_tff_state_regimes = {
+	illustration = "gfx/interface/illustrations/journal/game_obj_illu_egalitarian_society.dds"
+	enabled_background = "gfx/interface/icons/objectives/great_game_illu.dds"
+	icon = "gfx/interface/icons/objectives/great_game.dds"
+
+	recommended_tags = {
+		ZZZSOUTHERNMANCHURIA
+		ZZZBUENOSAIRES
+		ZZZBUNDELKHAND
+		ZZZILEDEFRANCE
+		ZZZGEORGIA
+		ZZZALEPPO
+		ZZZQUEENSLAND
+		ZZZYANGHO
+	}
+
+	objective_subgoals = {
+	}
+
+	on_start = {
+	}
+}
+
+objective_tff_city_states = {
+	illustration = "gfx/interface/illustrations/journal/game_obj_illu_economic_dominance.dds"
+	enabled_background = "gfx/interface/icons/objectives/economic_dominance_illu.dds"
+	icon = "gfx/interface/icons/objectives/economic_dominance.dds"
+
+	recommended_tags = {
+		ZZZSHANDONGWOOD
+		ZZZWESTBENGALPORT
+		ZZZSHAOZHOUPORT
+		ZZZMADRASCITY
+		ZZZLOWEREGYPTFARM
+		ZZZRAJPUTANAWOOD
+		ZZZMYSOREFARM
+		ZZZGUJARATPORT
+		ZZZZHILIWOOD
+		ZZZGUANGDONGFARM
+		ZZZLUZONMINE
+	}
+
+	objective_subgoals = {
+	}
+
+	on_start = {
+	}
+}

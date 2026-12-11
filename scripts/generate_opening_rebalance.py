@@ -14,6 +14,28 @@ from opening_world import (ROOT, SPARSE_FILE, Geography, History, distribute, en
 
 COUNTRY_DEFS = Path("common/country_definitions/zzzz_ffpa_opening_countries.txt")
 COUNTRY_HISTORY = Path("common/history/countries/zzzz_ffpa_new_countries.txt")
+OBJECTIVES = Path("common/objectives/tff_objectives.txt")
+
+
+def recommended_tag_spans(source):
+    """Yield each recommended tag and its removable byte range in the compat file."""
+    # Include indentation and newline for a standalone tag. For inline tags or
+    # tags with trailing comments, remove only the token.
+    pattern = rb'(?m)#[^\r\n]*|"(?:\\.|[^"\\])*"|^[ \t]*[\w-]+[ \t]*\r?\n|[{}=]|[^\s{}=#"]+'
+    tokens = (m for m in re.finditer(pattern, source) if not m[0].startswith(b"#"))
+    for field in tokens:
+        if field[0].strip() != b"recommended_tags":
+            continue
+        operator, opening = next(tokens)[0], next(tokens)[0]
+        assert (operator, opening) == (b"=", b"{"), "expected recommended_tags list"
+        for token in tokens:
+            tag = token[0].strip()
+            if tag == b"}":
+                break
+            assert re.fullmatch(rb"[\w-]+", tag), ("invalid recommended tag", tag)
+            yield tag.decode("ascii"), token.span()
+        else:
+            raise ValueError("unclosed recommended_tags list")
 
 
 def arguments(check_loaded=False):
@@ -280,8 +302,9 @@ def compile_opening(args):
     world, defs = History(ff), read_defs(ff)
     original = deepcopy(defs)
     geo = Geography(args.game_root, ff, args.compat_root)
-    recommendations = read(args.compat_root / "common/objectives/tff_objectives.txt")
-    recommended = set(re.findall(r"\bZZZ\w+", recommendations))
+    objectives = (args.compat_root / OBJECTIVES).read_bytes()
+    tag_spans = list(recommended_tag_spans(objectives))
+    recommended = {tag for tag, _ in tag_spans}
     retained, removed = choose_retained(world, defs, geo, recommended)
     retire(world, defs, removed)
     clash = "xC02050"
@@ -300,6 +323,10 @@ def compile_opening(args):
     smooth(world, defs, geo, retained)
     fix_ports(world, defs, geo)
     files = {history_path(k): render_history(world, k).encode() for k in ("states", "pops", "buildings")}
+    for tag, (start, end) in reversed(tag_spans):
+        if tag in removed:
+            objectives = objectives[:start] + objectives[end:]
+    files[OBJECTIVES] = objectives
     for st, tags in sparse.items():
         world.lands[st].update(tags)
     # Validate / augment nearby culture coverage against the final borders.

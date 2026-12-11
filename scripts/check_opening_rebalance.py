@@ -6,9 +6,9 @@ import re
 import json
 
 import opening_spec as spec
-from generate_opening_rebalance import COUNTRY_DEFS, COUNTRY_HISTORY, arguments, connected
-from opening_world import (ROOT, SPARSE_FILE, Geography, History, entries, mapping,
-                           parse, read, read_defs)
+from generate_opening_rebalance import COUNTRY_DEFS, COUNTRY_HISTORY, OBJECTIVES, arguments, connected
+from opening_world import (ROOT, SPARSE_FILE, Geography, History, entries, history_path,
+                           layered_files, mapping, parse, read, read_defs)
 
 
 def check_localization(tags):
@@ -31,27 +31,71 @@ def check_localization(tags):
     return len(collections[0])
 
 
-def check_playset(path, game, firefall, new, files):
-    roots = [game] + [Path(m["path"]).resolve() for m in json.loads(read(path))["enabledMods"]]
-    assert all(r.is_dir() for r in roots) and roots.index(firefall.resolve()) < roots.index(ROOT)
-    for relative in files:
-        providers = [r for r in roots if (r / relative).is_file()]
-        assert providers[-1] == ROOT, (relative, providers)
-    # Firefall's replace_paths reset earlier history and country definitions.
-    reset = json.loads(read(firefall / ".metadata/metadata.json"))["game_custom_data"]["replace_paths"]
-    for directory in ("common/country_definitions", "common/history/states", "common/history/pops", "common/history/buildings"):
-        assert directory in reset
-        visible = {}
-        for r in roots[roots.index(firefall.resolve()):]:
-            visible.update({p.name: p for p in (r / directory).glob("*.txt")})
-        if directory == "common/country_definitions":
-            for p in visible.values():
+def check_objectives(compat, active, visible):
+    expected = parse(compat / OBJECTIVES)
+    for key, _, body in entries(expected):
+        fields = mapping(body)
+        assert fields.get("illustration"), (key, "missing 1.15 illustration")
+        tags = fields["recommended_tags"]
+        tags[:] = [tag for tag in tags if tag in active]
+    assert ROOT / OBJECTIVES in visible, f"shadowed {OBJECTIVES}"
+    assert parse(ROOT / OBJECTIVES) == expected, f"{OBJECTIVES} differs from filtered compatibility objectives"
+    city_tags = mapping(mapping(expected)["objective_tff_city_states"])["recommended_tags"]
+    assert "ZZZSHAOZHOUPORT" in city_tags and "ZZZSHAOZHOUMINE" not in city_tags
+
+    owned = mapping(expected)
+    seen = set()
+    total = 0
+    for path in visible:
+        for key, _, body in entries(parse(path)):
+            target = key.split(":")[-1]
+            if target in owned:
+                assert path == ROOT / OBJECTIVES and key == target and key not in seen, (path, key)
+                seen.add(key)
+            for field, _, tags in entries(body):
+                if field == "recommended_tags":
+                    inactive = set(tags) - active
+                    assert not inactive, (path, key, sorted(inactive))
+                    total += len(tags)
+    print(f"PASS {len(seen)} Firefall objectives with compatibility illustrations; "
+          f"all {total} recommended starts own land and are recognized")
+
+
+def check_playset(args, new, active):
+    mods = [Path(m["path"]).resolve() for m in json.loads(read(args.load_order))["enabledMods"]]
+    roots = [args.game_root] + mods
+    firefall, compat = args.firefall_root.resolve(), args.compat_root.resolve()
+    assert all(r.is_dir() for r in roots) and roots.index(firefall) < roots.index(compat) < roots.index(ROOT)
+    after_firefall = roots[roots.index(firefall):]
+    resets = [json.loads(read(r / ".metadata/metadata.json")).get("game_custom_data", {}).get("replace_paths", [])
+              for r in after_firefall]
+    required = [COUNTRY_DEFS, COUNTRY_HISTORY, Path(SPARSE_FILE), OBJECTIVES]
+    required.extend(history_path(kind) for kind in ("states", "pops", "buildings"))
+    for directory in sorted({str(path.parent) for path in required}):
+        assert directory in resets[0]
+        start = max(i for i, paths in enumerate(resets)
+                    if any(directory == p or directory.startswith(p + "/") for p in paths))
+        visible = layered_files(after_firefall[start:], directory)
+        for path in required:
+            if str(path.parent) == directory:
+                assert ROOT / path in visible, f"shadowed {path}"
+        if directory == "common/objectives":
+            check_objectives(compat, active, visible)
+        elif directory == "common/country_definitions":
+            base = firefall / "common/country_definitions/tff_countries.txt"
+            assert base in visible, base
+            for p in visible:
                 if p == ROOT / COUNTRY_DEFS:
                     continue
-                keys = {k.split(":")[-1] for k, _, _ in entries(parse(p))}
-                assert not keys & new, (p, keys & new)
-        else:
-            for p in visible.values():
+                for key, _, body in entries(parse(p)):
+                    tag = key.split(":")[-1]
+                    assert tag not in new, (p, tag)
+                    if p != base and tag in active:
+                        fields = mapping(body)
+                        if not key.startswith("INJECT:") or "country_type" in fields:
+                            assert fields.get("country_type") == "recognized", (p, tag)
+        elif directory != "common/history/countries":
+            for p in visible:
                 if ROOT in p.parents:
                     continue
                 assert not re.search(r"(?m)^\s*(create_(state|pop|building)|region_state:)", read(p)), p
@@ -172,10 +216,9 @@ def main():
                 mapping(b)["years"] == "100" and mapping(b)["is_decaying"] == "yes"} == {
                     "tff_startup_colonization", "tff_startup_income_city_state", "tff_startup_construction_city_state"}
     if args.load_order:
-        files = [COUNTRY_DEFS, COUNTRY_HISTORY, SPARSE_FILE]
-        for kind in ("states", "pops", "buildings"):
-            files.append(f"common/history/{kind}/00_{kind}.txt")
-        check_playset(args.load_order, args.game_root, args.firefall_root, new, files)
+        check_playset(args, new, active)
+    else:
+        check_objectives(args.compat_root, active, [ROOT / OBJECTIVES])
     keys = check_localization(new)
     for path in (ROOT / "common").rglob("*.txt"):
         parse(path)

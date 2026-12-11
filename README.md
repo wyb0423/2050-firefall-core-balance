@@ -57,7 +57,9 @@ python3 scripts/check_ai_development.py --game-root GAME --techres-root TECHRES 
 python3 scripts/validate_state_wargoal_infamy.py --game-root GAME
 ```
 
-更新上游时重新生成三份同路径历史表，复查 `tff_countries.txt`、州表、枢纽与保护标签。1.15 基础兼容包的 `common/objectives/tff_objectives.txt` 仍推荐已撤销的 `ZZZSHAOZHOUMINE`。可将该项换成 `ZZZSICHUANCITY`（仅限依赖本包的组合），或在独立兼容包中直接删除该项。香港港邦 `ZZZSHAOZHOUPORT` 仍在推荐列表。
+开局推荐沿用 1.15 基础兼容包的三张目标插图和推荐顺序。生成器从兼容包读取 `common/objectives/tff_objectives.txt`，在本包的同路径文件中移除已撤销政权的卡片。当前只移除 `ZZZSHAOZHOUMINE`，保留香港港邦 `ZZZSHAOZHOUPORT`。加载顺序检查会核对每张推荐卡片对应的政权在开局拥有领土且为认可政权。
+
+更新上游时重新生成三份同路径历史表与推荐目标文件，复查 `tff_countries.txt`、州表、枢纽与保护标签。
 
 ## AI 宣称收复
 
