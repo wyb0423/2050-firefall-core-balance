@@ -1,0 +1,12934 @@
+POPS = {
+
+	s:STATE_ABRUZZO = {
+		region_state:L49 = {
+			create_pop = {
+				culture = italian
+				size = 79247
+			}
+		}
+	}
+
+	s:STATE_ABU_DHABI = {
+		region_state:L60 = {
+			create_pop = {
+				culture = arab
+				size = 539430
+			}
+			create_pop = {
+				culture = hindustani
+				size = 112745
+			}
+			create_pop = {
+				culture = panjabi
+				size = 72872
+			}
+		}
+	}
+
+	s:STATE_ACEH = {
+		region_state:L43 = {
+			create_pop = {
+				culture = malay
+				size = 996562
+			}
+		}
+	}
+
+	s:STATE_ACRE = {
+		region_state:L26 = {
+			create_pop = {
+				culture = brazilian
+				size = 17370
+			}
+			create_pop = {
+				culture = german
+				size = 3224
+			}
+			create_pop = {
+				culture = portuguese
+				size = 1137
+			}
+		}
+	}
+
+	s:STATE_ADANA = {
+		region_state:L85 = {
+			create_pop = {
+				culture = kurdish
+				size = 22990
+			}
+			create_pop = {
+				culture = turkish
+				size = 360169
+			}
+		}
+	}
+
+	s:STATE_AGRA = {
+		region_state:L25 = {
+			create_pop = {
+				culture = anglo_indian
+				size = 868619
+			}
+			create_pop = {
+				culture = hindustani
+				size = 2427321
+			}
+			create_pop = {
+				culture = rajput
+				size = 73476
+			}
+		}
+	}
+
+	s:STATE_AKMOLINSK = {
+		region_state:N50 = {
+			create_pop = {
+				culture = german
+				size = 6874
+			}
+			create_pop = {
+				culture = kazak
+				size = 85782
+			}
+			create_pop = {
+				culture = russian
+				size = 47409
+			}
+		}
+		region_state:ZZZAKMOLINSKWOOD = {
+			create_pop = {
+				culture = german
+				size = 11552
+			}
+			create_pop = {
+				culture = kazak
+				size = 144166
+			}
+			create_pop = {
+				culture = russian
+				size = 79676
+			}
+		}
+	}
+
+	s:STATE_AKTOBE = {
+		region_state:L24 = {
+			create_pop = {
+				culture = german
+				size = 3289
+			}
+			create_pop = {
+				culture = kazak
+				size = 41025
+			}
+			create_pop = {
+				culture = russian
+				size = 22673
+			}
+		}
+	}
+
+	s:STATE_ALABAMA = {
+		region_state:K36 = {
+			create_pop = {
+				culture = afro_american
+				size = 5757
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 203897
+			}
+			create_pop = {
+				culture = german_american
+				size = 52016
+			}
+		}
+	}
+
+	s:STATE_ALAND = {
+		region_state:L58 = {
+			create_pop = {
+				culture = finnish
+				size = 2294
+			}
+		}
+	}
+
+	s:STATE_ALASKA = {
+		region_state:WAK = {
+			create_pop = {
+				culture = anglo_american
+				size = 23123
+			}
+			create_pop = {
+				culture = german_american
+				size = 684514
+			}
+			create_pop = {
+				culture = russian
+				size = 75153
+			}
+		}
+	}
+
+	s:STATE_ALBANIA = {
+		region_state:K64 = {
+			create_pop = {
+				culture = albanian
+				size = 137845
+			}
+			create_pop = {
+				culture = greek
+				size = 3165
+			}
+			create_pop = {
+				culture = italian
+				size = 2879
+			}
+		}
+	}
+
+	s:STATE_ALBERTA = {
+		region_state:M25 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 106044
+			}
+		}
+		region_state:M26 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 365
+			}
+		}
+		region_state:ZZZALBERTAMINE = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 177615
+			}
+		}
+	}
+
+	s:STATE_ALENTEJO = {
+		region_state:J40 = {
+			create_pop = {
+				culture = portuguese
+				size = 5051
+			}
+		}
+		region_state:J41 = {
+			create_pop = {
+				culture = portuguese
+				size = 154259
+			}
+		}
+	}
+
+	s:STATE_ALEPPO = {
+		region_state:ZZZALEPPO = {
+			create_pop = {
+				culture = arab
+				size = 4001846
+			}
+			create_pop = {
+				culture = kurdish
+				size = 155213
+			}
+			create_pop = {
+				culture = turkish
+				size = 633207
+			}
+		}
+	}
+
+	s:STATE_ALGIERS = {
+		region_state:J37 = {
+			create_pop = {
+				culture = african_arab
+				size = 759437
+			}
+			create_pop = {
+				culture = french
+				size = 10276
+			}
+		}
+		region_state:ZZZALGIERSFARM = {
+			create_pop = {
+				culture = african_arab
+				size = 1574168
+			}
+			create_pop = {
+				culture = french
+				size = 21300
+			}
+		}
+	}
+
+	s:STATE_ALSACE_LORRAINE = {
+		region_state:L89 = {
+			create_pop = {
+				culture = french
+				size = 34550
+			}
+			create_pop = {
+				culture = german
+				size = 88422
+			}
+		}
+	}
+
+	s:STATE_ALTAI = {
+		region_state:J15 = {
+			create_pop = {
+				culture = russian
+				size = 7638
+			}
+		}
+		region_state:J16 = {
+			create_pop = {
+				culture = russian
+				size = 325
+			}
+		}
+		region_state:ZZZALTAIFARM = {
+			create_pop = {
+				culture = russian
+				size = 175000
+			}
+		}
+	}
+
+	s:STATE_ALTO_PARAGUAY = {
+		region_state:M79 = {
+			create_pop = {
+				culture = german
+				size = 4162
+			}
+			create_pop = {
+				culture = paraguayan
+				size = 216374
+			}
+			create_pop = {
+				culture = spanish
+				size = 5085
+			}
+		}
+		region_state:ZZZALTOPARAGUAYWOOD = {
+			create_pop = {
+				culture = german
+				size = 7379
+			}
+			create_pop = {
+				culture = paraguayan
+				size = 383698
+			}
+			create_pop = {
+				culture = spanish
+				size = 9018
+			}
+		}
+	}
+
+	s:STATE_ALXA = {
+		region_state:L00 = {
+			create_pop = {
+				culture = han
+				size = 6065
+			}
+			create_pop = {
+				culture = hui
+				size = 329
+			}
+			create_pop = {
+				culture = mongol
+				size = 1269
+			}
+		}
+	}
+
+	s:STATE_AL_RIF = {
+		region_state:N99 = {
+			create_pop = {
+				culture = moroccan
+				size = 7791
+			}
+			create_pop = {
+				culture = spanish
+				size = 6701
+			}
+		}
+		region_state:ZZZALRIFCITY = {
+			create_pop = {
+				culture = moroccan
+				size = 94092
+			}
+			create_pop = {
+				culture = spanish
+				size = 80908
+			}
+		}
+	}
+
+	s:STATE_AMAZONAS = {
+		region_state:L26 = {
+			create_pop = {
+				culture = brazilian
+				size = 201267
+			}
+			create_pop = {
+				culture = german
+				size = 37360
+			}
+			create_pop = {
+				culture = portuguese
+				size = 13156
+			}
+		}
+	}
+
+	s:STATE_AMHARA = {
+		region_state:L32 = {
+			create_pop = {
+				culture = amhara
+				size = 1295793
+			}
+			create_pop = {
+				culture = oromo
+				size = 293888
+			}
+			create_pop = {
+				culture = sidama
+				size = 66475
+			}
+		}
+	}
+
+	s:STATE_AMUR = {
+		region_state:M23 = {
+			create_pop = {
+				culture = russian
+				size = 221170
+			}
+		}
+		region_state:ZZZAMURWOOD = {
+			create_pop = {
+				culture = russian
+				size = 370107
+			}
+		}
+	}
+
+	s:STATE_ANHALT = {
+		region_state:L05 = {
+			create_pop = {
+				culture = german
+				size = 362459
+			}
+		}
+	}
+
+	s:STATE_ANKARA = {
+		region_state:L85 = {
+			create_pop = {
+				culture = turkish
+				size = 565317
+			}
+		}
+	}
+
+	s:STATE_ANNAM = {
+		region_state:K90 = {
+			create_pop = {
+				culture = han
+				size = 528
+			}
+			create_pop = {
+				culture = miao
+				size = 354
+			}
+			create_pop = {
+				culture = vietnamese
+				size = 87147
+			}
+		}
+		region_state:K91 = {
+			create_pop = {
+				culture = han
+				size = 528
+			}
+			create_pop = {
+				culture = miao
+				size = 354
+			}
+			create_pop = {
+				culture = vietnamese
+				size = 87147
+			}
+		}
+		region_state:K92 = {
+			create_pop = {
+				culture = han
+				size = 8171
+			}
+			create_pop = {
+				culture = miao
+				size = 5449
+			}
+			create_pop = {
+				culture = vietnamese
+				size = 1346282
+			}
+		}
+		region_state:ZZZANNAMFARM = {
+			create_pop = {
+				culture = han
+				size = 7378
+			}
+			create_pop = {
+				culture = miao
+				size = 4919
+			}
+			create_pop = {
+				culture = vietnamese
+				size = 1215561
+			}
+		}
+	}
+
+	s:STATE_ANTIOQUIA = {
+		region_state:K68 = {
+			create_pop = {
+				culture = colombian
+				size = 253987
+			}
+			create_pop = {
+				culture = german
+				size = 2096
+			}
+			create_pop = {
+				culture = spanish
+				size = 164413
+			}
+		}
+		region_state:ZZZANTIOQUIACITY = {
+			create_pop = {
+				culture = colombian
+				size = 241606
+			}
+			create_pop = {
+				culture = german
+				size = 1994
+			}
+			create_pop = {
+				culture = spanish
+				size = 156400
+			}
+		}
+	}
+
+	s:STATE_ANTOFAGASTA = {
+		region_state:K14 = {
+			create_pop = {
+				culture = chilean
+				size = 28037
+			}
+			create_pop = {
+				culture = german
+				size = 12254
+			}
+			create_pop = {
+				culture = spanish
+				size = 8727
+			}
+		}
+	}
+
+	s:STATE_APULIA = {
+		region_state:L49 = {
+			create_pop = {
+				culture = italian
+				size = 214183
+			}
+		}
+	}
+
+	s:STATE_AQUITAINE = {
+		region_state:J85 = {
+			create_pop = {
+				culture = basque
+				size = 1817
+			}
+			create_pop = {
+				culture = catalan
+				size = 888
+			}
+			create_pop = {
+				culture = french
+				size = 804704
+			}
+		}
+	}
+
+	s:STATE_ARAGON = {
+		region_state:L28 = {
+			create_pop = {
+				culture = basque
+				size = 35359
+			}
+			create_pop = {
+				culture = spanish
+				size = 138594
+			}
+		}
+	}
+
+	s:STATE_ARAKAN = {
+		region_state:K00 = {
+			create_pop = {
+				culture = burmese
+				size = 54081
+			}
+		}
+	}
+
+	s:STATE_ARAUCANIA = {
+		region_state:WPT = {
+			create_pop = {
+				culture = chilean
+				size = 1535011
+			}
+		}
+	}
+
+	s:STATE_AREQUIPA = {
+		region_state:L04 = {
+			create_pop = {
+				culture = peruvian
+				size = 74250
+			}
+			create_pop = {
+				culture = quechua
+				size = 15176
+			}
+			create_pop = {
+				culture = spanish
+				size = 14631
+			}
+		}
+	}
+
+	s:STATE_ARIZONA = {
+		region_state:L52 = {
+			create_pop = {
+				culture = anglo_american
+				size = 240754
+			}
+			create_pop = {
+				culture = german_american
+				size = 130097
+			}
+			create_pop = {
+				culture = spanish
+				size = 17592
+			}
+		}
+	}
+
+	s:STATE_ARKANSAS = {
+		region_state:L22 = {
+			create_pop = {
+				culture = anglo_american
+				size = 91582
+			}
+			create_pop = {
+				culture = french
+				size = 47663
+			}
+			create_pop = {
+				culture = german_american
+				size = 21470
+			}
+		}
+	}
+
+	s:STATE_ARKHANGELSK = {
+		region_state:J34 = {
+			create_pop = {
+				culture = russian
+				size = 62399
+			}
+			create_pop = {
+				culture = ugrian
+				size = 5872
+			}
+		}
+	}
+
+	s:STATE_ARMENIA = {
+		region_state:M49 = {
+			create_pop = {
+				culture = armenian
+				size = 41527
+			}
+			create_pop = {
+				culture = kurdish
+				size = 592
+			}
+			create_pop = {
+				culture = russian
+				size = 213
+			}
+		}
+		region_state:ZZZARMENIACITY = {
+			create_pop = {
+				culture = armenian
+				size = 238510
+			}
+			create_pop = {
+				culture = kurdish
+				size = 3403
+			}
+			create_pop = {
+				culture = russian
+				size = 1216
+			}
+		}
+	}
+
+	s:STATE_ASSAM = {
+		region_state:L91 = {
+			create_pop = {
+				culture = assamese
+				size = 591128
+			}
+			create_pop = {
+				culture = hindustani
+				size = 867716
+			}
+			create_pop = {
+				culture = manipuri
+				size = 78818
+			}
+		}
+	}
+
+	s:STATE_ASTRAKHAN = {
+		region_state:L59 = {
+			create_pop = {
+				culture = russian
+				size = 120762
+			}
+		}
+	}
+
+	s:STATE_ASTURIAS = {
+		region_state:L46 = {
+			create_pop = {
+				culture = spanish
+				size = 104836
+			}
+		}
+	}
+
+	s:STATE_ATTICA = {
+		region_state:J32 = {
+			create_pop = {
+				culture = german
+				size = 652
+			}
+			create_pop = {
+				culture = greek
+				size = 51128
+			}
+		}
+		region_state:J33 = {
+			create_pop = {
+				culture = german
+				size = 326
+			}
+			create_pop = {
+				culture = greek
+				size = 25564
+			}
+		}
+		region_state:ZZZATTICAPORT = {
+			create_pop = {
+				culture = german
+				size = 6290
+			}
+			create_pop = {
+				culture = greek
+				size = 493710
+			}
+		}
+	}
+
+	s:STATE_AUSTRIA = {
+		region_state:K63 = {
+			create_pop = {
+				culture = german
+				size = 290953
+			}
+		}
+	}
+
+	s:STATE_AUVERGNE_LIMOUSIN = {
+		region_state:N06 = {
+			create_pop = {
+				culture = french
+				size = 3590
+			}
+		}
+		region_state:N07 = {
+			create_pop = {
+				culture = french
+				size = 101740
+			}
+		}
+	}
+
+	s:STATE_AWADH = {
+		region_state:L73 = {
+			create_pop = {
+				culture = anglo_indian
+				size = 657334
+			}
+			create_pop = {
+				culture = hindustani
+				size = 1836891
+			}
+			create_pop = {
+				culture = rajput
+				size = 55603
+			}
+		}
+	}
+
+	s:STATE_AYDIN = {
+		region_state:L38 = {
+			create_pop = {
+				culture = turkish
+				size = 410378
+			}
+		}
+	}
+
+	s:STATE_AZERBAIJAN = {
+		region_state:K51 = {
+			create_pop = {
+				culture = azerbaijani
+				size = 196034
+			}
+			create_pop = {
+				culture = kurdish
+				size = 3517
+			}
+			create_pop = {
+				culture = russian
+				size = 3928
+			}
+		}
+	}
+
+	s:STATE_AZORES = {
+		region_state:ZZZAZORESFARM = {
+			create_pop = {
+				culture = portuguese
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_BADEN = {
+		region_state:ZZZBADENCITY = {
+			create_pop = {
+				culture = german
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_BAGHDAD = {
+		region_state:L51 = {
+			create_pop = {
+				culture = arab
+				size = 1060909
+			}
+		}
+	}
+
+	s:STATE_BAHAMAS = {
+		region_state:K74 = {
+			create_pop = {
+				culture = british
+				size = 19662
+			}
+		}
+	}
+
+	s:STATE_BAHIA = {
+		region_state:M99 = {
+			create_pop = {
+				culture = brazilian
+				size = 554590
+			}
+			create_pop = {
+				culture = german
+				size = 97874
+			}
+			create_pop = {
+				culture = portuguese
+				size = 23009
+			}
+		}
+		region_state:N00 = {
+			create_pop = {
+				culture = brazilian
+				size = 33610
+			}
+			create_pop = {
+				culture = german
+				size = 5931
+			}
+			create_pop = {
+				culture = portuguese
+				size = 1396
+			}
+		}
+		region_state:ZZZBAHIAPORT = {
+			create_pop = {
+				culture = brazilian
+				size = 1011188
+			}
+			create_pop = {
+				culture = german
+				size = 178455
+			}
+			create_pop = {
+				culture = portuguese
+				size = 41950
+			}
+		}
+	}
+
+	s:STATE_BAJA_CALIFORNIA = {
+		region_state:L53 = {
+			create_pop = {
+				culture = german
+				size = 5967
+			}
+			create_pop = {
+				culture = mexican
+				size = 161962
+			}
+			create_pop = {
+				culture = spanish
+				size = 53029
+			}
+		}
+	}
+
+	s:STATE_BAJIO = {
+		region_state:L10 = {
+			create_pop = {
+				culture = mexican
+				size = 591774
+			}
+			create_pop = {
+				culture = spanish
+				size = 65753
+			}
+		}
+	}
+
+	s:STATE_BAJO_PARAGUAY = {
+		region_state:L82 = {
+			create_pop = {
+				culture = german
+				size = 2082
+			}
+			create_pop = {
+				culture = paraguayan
+				size = 108186
+			}
+			create_pop = {
+				culture = spanish
+				size = 2542
+			}
+		}
+	}
+
+	s:STATE_BALEARIC_ISLANDS = {
+		region_state:ZZZBALEARICISLANDSPORT = {
+			create_pop = {
+				culture = spanish
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_BALKH = {
+		region_state:L14 = {
+			create_pop = {
+				culture = hazara
+				size = 74565
+			}
+			create_pop = {
+				culture = pashtun
+				size = 555407
+			}
+			create_pop = {
+				culture = tajik
+				size = 38689
+			}
+			create_pop = {
+				culture = uzbek
+				size = 34788
+			}
+		}
+	}
+
+	s:STATE_BALUCHISTAN = {
+		region_state:L06 = {
+			create_pop = {
+				culture = anglo_indian
+				size = 12081
+			}
+			create_pop = {
+				culture = baluchi
+				size = 239692
+			}
+			create_pop = {
+				culture = panjabi
+				size = 126229
+			}
+		}
+	}
+
+	s:STATE_BANAT = {
+		region_state:L27 = {
+			create_pop = {
+				culture = german
+				size = 34805
+			}
+			create_pop = {
+				culture = hungarian
+				size = 21234
+			}
+			create_pop = {
+				culture = romanian
+				size = 19438
+			}
+		}
+	}
+
+	s:STATE_BANGKOK = {
+		region_state:N48 = {
+			create_pop = {
+				culture = british
+				size = 19540
+			}
+			create_pop = {
+				culture = han
+				size = 132626
+			}
+			create_pop = {
+				culture = thai
+				size = 2484087
+			}
+		}
+		region_state:ZZZBANGKOKFARM = {
+			create_pop = {
+				culture = british
+				size = 14811
+			}
+			create_pop = {
+				culture = han
+				size = 100535
+			}
+			create_pop = {
+				culture = thai
+				size = 1883017
+			}
+		}
+	}
+
+	s:STATE_BASQUE_COUNTRY = {
+		region_state:K73 = {
+			create_pop = {
+				culture = basque
+				size = 16072
+			}
+			create_pop = {
+				culture = spanish
+				size = 29520
+			}
+		}
+	}
+
+	s:STATE_BASRA = {
+		region_state:L51 = {
+			create_pop = {
+				culture = arab
+				size = 545465
+			}
+			create_pop = {
+				culture = hindustani
+				size = 19361
+			}
+			create_pop = {
+				culture = persian
+				size = 8606
+			}
+		}
+	}
+
+	s:STATE_BAS_CONGO = {
+		region_state:L34 = {
+			create_pop = {
+				culture = bakongo
+				size = 587254
+			}
+			create_pop = {
+				culture = flemish
+				size = 107407
+			}
+			create_pop = {
+				culture = fluvian_bantu
+				size = 13909
+			}
+			create_pop = {
+				culture = wallonian
+				size = 83539
+			}
+		}
+	}
+
+	s:STATE_BAVARIA = {
+		region_state:N08 = {
+			create_pop = {
+				culture = german
+				size = 20165
+			}
+		}
+		region_state:N09 = {
+			create_pop = {
+				culture = german
+				size = 80663
+			}
+		}
+		region_state:N10 = {
+			create_pop = {
+				culture = german
+				size = 141160
+			}
+		}
+		region_state:ZZZBAVARIACITY = {
+			create_pop = {
+				culture = german
+				size = 562556
+			}
+		}
+	}
+
+	s:STATE_BEIJING = {
+		region_state:L00 = {
+			create_pop = {
+				culture = han
+				size = 1742008
+			}
+			create_pop = {
+				culture = hui
+				size = 10980
+			}
+			create_pop = {
+				culture = manchu
+				size = 52824
+			}
+			create_pop = {
+				culture = mongol
+				size = 4954
+			}
+		}
+	}
+
+	s:STATE_BEIRA = {
+		region_state:L46 = {
+			create_pop = {
+				culture = portuguese
+				size = 95051
+			}
+		}
+	}
+
+	s:STATE_BEKES = {
+		region_state:L27 = {
+			create_pop = {
+				culture = german
+				size = 5563
+			}
+			create_pop = {
+				culture = hungarian
+				size = 15889
+			}
+			create_pop = {
+				culture = romanian
+				size = 57998
+			}
+		}
+	}
+
+	s:STATE_BENIN = {
+		region_state:L12 = {
+			create_pop = {
+				culture = british
+				size = 217540
+			}
+			create_pop = {
+				culture = edo
+				size = 343415
+			}
+			create_pop = {
+				culture = ibo
+				size = 656070
+			}
+			create_pop = {
+				culture = yoruba
+				size = 91180
+			}
+		}
+	}
+
+	s:STATE_BERMUDA = {
+		region_state:ZZZBERMUDACITY = {
+			create_pop = {
+				culture = british
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_BESSARABIA = {
+		region_state:J12 = {
+			create_pop = {
+				culture = romanian
+				size = 715991
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 3599
+			}
+		}
+	}
+
+	s:STATE_BIHAR = {
+		region_state:L73 = {
+			create_pop = {
+				culture = bihari
+				size = 1669731
+			}
+			create_pop = {
+				culture = hindustani
+				size = 1878615
+			}
+		}
+		region_state:ZZZBIHARCITY = {
+			create_pop = {
+				culture = bihari
+				size = 705849
+			}
+			create_pop = {
+				culture = hindustani
+				size = 794151
+			}
+		}
+	}
+
+	s:STATE_BLUE_NILE = {
+		region_state:L32 = {
+			create_pop = {
+				culture = beja
+				size = 142643
+			}
+			create_pop = {
+				culture = dinka
+				size = 343291
+			}
+			create_pop = {
+				culture = sudanese
+				size = 572271
+			}
+		}
+	}
+
+	s:STATE_BOHEMIA = {
+		region_state:L64 = {
+			create_pop = {
+				culture = czech
+				size = 306592
+			}
+		}
+	}
+
+	s:STATE_BOLIVAR = {
+		region_state:N74 = {
+			create_pop = {
+				culture = afro_caribbean
+				size = 51484
+			}
+			create_pop = {
+				culture = british
+				size = 45366
+			}
+			create_pop = {
+				culture = venezuelan
+				size = 371918
+			}
+		}
+		region_state:N75 = {
+			create_pop = {
+				culture = afro_caribbean
+				size = 649
+			}
+			create_pop = {
+				culture = british
+				size = 573
+			}
+			create_pop = {
+				culture = venezuelan
+				size = 4689
+			}
+		}
+		region_state:ZZZBOLIVARFARM = {
+			create_pop = {
+				culture = afro_caribbean
+				size = 33738
+			}
+			create_pop = {
+				culture = british
+				size = 29728
+			}
+			create_pop = {
+				culture = venezuelan
+				size = 243721
+			}
+		}
+	}
+
+	s:STATE_BOMBAY = {
+		region_state:K38 = {
+			create_pop = {
+				culture = anglo_indian
+				size = 236786
+			}
+			create_pop = {
+				culture = marathi
+				size = 3217208
+			}
+		}
+		region_state:ZZZBOMBAYPORT = {
+			create_pop = {
+				culture = anglo_indian
+				size = 102831
+			}
+			create_pop = {
+				culture = marathi
+				size = 1397169
+			}
+		}
+	}
+
+	s:STATE_BORNU = {
+		region_state:L12 = {
+			create_pop = {
+				culture = equatorial_bantu
+				size = 29475
+			}
+			create_pop = {
+				culture = hausa
+				size = 161988
+			}
+			create_pop = {
+				culture = kanuri
+				size = 455155
+			}
+		}
+	}
+
+	s:STATE_BOSNIA = {
+		region_state:J18 = {
+			create_pop = {
+				culture = bosniak
+				size = 266109
+			}
+			create_pop = {
+				culture = croat
+				size = 15389
+			}
+			create_pop = {
+				culture = serb
+				size = 93832
+			}
+		}
+		region_state:J19 = {
+			create_pop = {
+				culture = bosniak
+				size = 6841
+			}
+			create_pop = {
+				culture = croat
+				size = 396
+			}
+			create_pop = {
+				culture = serb
+				size = 2412
+			}
+		}
+	}
+
+	s:STATE_BOTSWANA = {
+		region_state:N11 = {
+			create_pop = {
+				culture = british
+				size = 31837
+			}
+			create_pop = {
+				culture = herero
+				size = 3071
+			}
+			create_pop = {
+				culture = tswana
+				size = 78115
+			}
+		}
+		region_state:ZZZBOTSWANAFARM = {
+			create_pop = {
+				culture = british
+				size = 54351
+			}
+			create_pop = {
+				culture = herero
+				size = 5241
+			}
+			create_pop = {
+				culture = tswana
+				size = 133355
+			}
+		}
+	}
+
+	s:STATE_BOUGAINVILLE = {
+		region_state:L07 = {
+			create_pop = {
+				culture = french
+				size = 112
+			}
+		}
+	}
+
+	s:STATE_BRANDENBURG = {
+		region_state:L05 = {
+			create_pop = {
+				culture = german
+				size = 395573
+			}
+			create_pop = {
+				culture = polish
+				size = 1244
+			}
+		}
+	}
+
+	s:STATE_BREST = {
+		region_state:L40 = {
+			create_pop = {
+				culture = byelorussian
+				size = 151744
+			}
+			create_pop = {
+				culture = russian
+				size = 12152
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 330
+			}
+		}
+	}
+
+	s:STATE_BRITISH_COLUMBIA = {
+		region_state:K13 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 114322
+			}
+			create_pop = {
+				culture = german
+				size = 29552
+			}
+			create_pop = {
+				culture = han
+				size = 1174
+			}
+		}
+	}
+
+	s:STATE_BRITTANY = {
+		region_state:N64 = {
+			create_pop = {
+				culture = breton
+				size = 50810
+			}
+			create_pop = {
+				culture = french
+				size = 166362
+			}
+		}
+		region_state:N65 = {
+			create_pop = {
+				culture = breton
+				size = 14517
+			}
+			create_pop = {
+				culture = french
+				size = 47532
+			}
+		}
+		region_state:ZZZBRITTANYMINE = {
+			create_pop = {
+				culture = breton
+				size = 166754
+			}
+			create_pop = {
+				culture = french
+				size = 545993
+			}
+		}
+	}
+
+	s:STATE_BRUNSWICK = {
+		region_state:L05 = {
+			create_pop = {
+				culture = german
+				size = 101104
+			}
+		}
+	}
+
+	s:STATE_BUENOS_AIRES = {
+		region_state:ZZZBUENOSAIRES = {
+			create_pop = {
+				culture = argentine
+				size = 3145614
+			}
+			create_pop = {
+				culture = english
+				size = 116785
+			}
+			create_pop = {
+				culture = french
+				size = 10616
+			}
+			create_pop = {
+				culture = german
+				size = 620407
+			}
+			create_pop = {
+				culture = italian
+				size = 850007
+			}
+			create_pop = {
+				culture = portuguese
+				size = 26754
+			}
+			create_pop = {
+				culture = spanish
+				size = 229817
+			}
+		}
+	}
+
+	s:STATE_BUKOVINA = {
+		region_state:ZZZBUKOVINACITY = {
+			create_pop = {
+				culture = ukrainian
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_BULGARIA = {
+		region_state:K28 = {
+			create_pop = {
+				culture = bulgarian
+				size = 160378
+			}
+			create_pop = {
+				culture = romanian
+				size = 695
+			}
+		}
+	}
+
+	s:STATE_BUNDELKHAND = {
+		region_state:ZZZBUNDELKHAND = {
+			create_pop = {
+				culture = gujarati
+				size = 1136791
+			}
+			create_pop = {
+				culture = hindustani
+				size = 4102584
+			}
+			create_pop = {
+				culture = rajput
+				size = 484361
+			}
+		}
+	}
+
+	s:STATE_BURGUNDY = {
+		region_state:N36 = {
+			create_pop = {
+				culture = french
+				size = 170310
+			}
+		}
+		region_state:N37 = {
+			create_pop = {
+				culture = french
+				size = 13794
+			}
+		}
+	}
+
+	s:STATE_BURYATIA = {
+		region_state:H12 = {
+			create_pop = {
+				culture = russian
+				size = 66231
+			}
+		}
+		region_state:H13 = {
+			create_pop = {
+				culture = russian
+				size = 4875
+			}
+		}
+	}
+
+	s:STATE_BUSAN = {
+		region_state:L20 = {
+			create_pop = {
+				culture = korean
+				size = 745945
+			}
+		}
+	}
+
+	s:STATE_CAJAMARCA = {
+		region_state:K44 = {
+			create_pop = {
+				culture = german
+				size = 50530
+			}
+			create_pop = {
+				culture = peruvian
+				size = 195613
+			}
+			create_pop = {
+				culture = quechua
+				size = 48842
+			}
+			create_pop = {
+				culture = spanish
+				size = 47087
+			}
+		}
+	}
+
+	s:STATE_CALABRIA = {
+		region_state:K02 = {
+			create_pop = {
+				culture = italian
+				size = 134935
+			}
+		}
+	}
+
+	s:STATE_CALIFORNIA = {
+		region_state:L53 = {
+			create_pop = {
+				culture = afro_american
+				size = 130049
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 1025290
+			}
+			create_pop = {
+				culture = german_american
+				size = 842800
+			}
+			create_pop = {
+				culture = spanish
+				size = 110516
+			}
+		}
+	}
+
+	s:STATE_CAMBODIA = {
+		region_state:L48 = {
+			create_pop = {
+				culture = khmer
+				size = 605938
+			}
+			create_pop = {
+				culture = thai
+				size = 26817
+			}
+			create_pop = {
+				culture = vietnamese
+				size = 3193
+			}
+		}
+	}
+
+	s:STATE_CAMPANIA = {
+		region_state:L49 = {
+			create_pop = {
+				culture = italian
+				size = 318419
+			}
+		}
+	}
+
+	s:STATE_CANARY_ISLANDS = {
+		region_state:K72 = {
+			create_pop = {
+				culture = spanish
+				size = 105710
+			}
+		}
+	}
+
+	s:STATE_CAPE_COLONY = {
+		region_state:L50 = {
+			create_pop = {
+				culture = anglo_african
+				size = 188129
+			}
+			create_pop = {
+				culture = boer
+				size = 91066
+			}
+			create_pop = {
+				culture = xhosa
+				size = 134735
+			}
+		}
+	}
+
+	s:STATE_CAPE_VERDE = {
+		region_state:K40 = {
+			create_pop = {
+				culture = portuguese
+				size = 27521
+			}
+		}
+	}
+
+	s:STATE_CATALONIA = {
+		region_state:K33 = {
+			create_pop = {
+				culture = catalan
+				size = 226760
+			}
+			create_pop = {
+				culture = spanish
+				size = 154145
+			}
+		}
+	}
+
+	s:STATE_CAUCA = {
+		region_state:K68 = {
+			create_pop = {
+				culture = colombian
+				size = 82404
+			}
+			create_pop = {
+				culture = spanish
+				size = 52908
+			}
+		}
+	}
+
+	s:STATE_CEARA = {
+		region_state:L19 = {
+			create_pop = {
+				culture = brazilian
+				size = 352626
+			}
+			create_pop = {
+				culture = german
+				size = 67849
+			}
+			create_pop = {
+				culture = portuguese
+				size = 47783
+			}
+		}
+	}
+
+	s:STATE_CELEBES = {
+		region_state:N79 = {
+			create_pop = {
+				culture = melanesian
+				size = 428095
+			}
+			create_pop = {
+				culture = moluccan
+				size = 1890037
+			}
+		}
+		region_state:ZZZCELEBESWOOD = {
+			create_pop = {
+				culture = melanesian
+				size = 299333
+			}
+			create_pop = {
+				culture = moluccan
+				size = 1321556
+			}
+		}
+	}
+
+	s:STATE_CENTRAL_CUBA = {
+		region_state:N77 = {
+			create_pop = {
+				culture = cuban
+				size = 102969
+			}
+		}
+		region_state:N78 = {
+			create_pop = {
+				culture = cuban
+				size = 25742
+			}
+		}
+		region_state:ZZZCENTRALCUBAFARM = {
+			create_pop = {
+				culture = cuban
+				size = 422424
+			}
+		}
+	}
+
+	s:STATE_CENTRAL_HIGHLANDS = {
+		region_state:L61 = {
+			create_pop = {
+				culture = hazara
+				size = 31382
+			}
+			create_pop = {
+				culture = pashtun
+				size = 137267
+			}
+			create_pop = {
+				culture = persian
+				size = 83554
+			}
+		}
+	}
+
+	s:STATE_CENTRAL_HUNGARY = {
+		region_state:L27 = {
+			create_pop = {
+				culture = german
+				size = 66212
+			}
+			create_pop = {
+				culture = hungarian
+				size = 230928
+			}
+			create_pop = {
+				culture = romanian
+				size = 968
+			}
+			create_pop = {
+				culture = slovak
+				size = 1498
+			}
+		}
+	}
+
+	s:STATE_CENTRAL_JAVA = {
+		region_state:L88 = {
+			create_pop = {
+				culture = dutch
+				size = 136693
+			}
+			create_pop = {
+				culture = han
+				size = 54382
+			}
+			create_pop = {
+				culture = javan
+				size = 1803851
+			}
+		}
+	}
+
+	s:STATE_CENTRAL_PROVINCES = {
+		region_state:L57 = {
+			create_pop = {
+				culture = gujarati
+				size = 181935
+			}
+			create_pop = {
+				culture = hindustani
+				size = 1246468
+			}
+			create_pop = {
+				culture = rajput
+				size = 77519
+			}
+		}
+		region_state:ZZZCENTRALPROVINCESCITY = {
+			create_pop = {
+				culture = gujarati
+				size = 113709
+			}
+			create_pop = {
+				culture = hindustani
+				size = 779042
+			}
+			create_pop = {
+				culture = rajput
+				size = 48450
+			}
+		}
+	}
+
+	s:STATE_CEYLON = {
+		region_state:K81 = {
+			create_pop = {
+				culture = maldivian
+				size = 17246
+			}
+			create_pop = {
+				culture = sinhala
+				size = 622373
+			}
+			create_pop = {
+				culture = tamil
+				size = 58070
+			}
+		}
+		region_state:ZZZCEYLONPORT = {
+			create_pop = {
+				culture = maldivian
+				size = 9888
+			}
+			create_pop = {
+				culture = sinhala
+				size = 356820
+			}
+			create_pop = {
+				culture = tamil
+				size = 33292
+			}
+		}
+	}
+
+	s:STATE_CHACO = {
+		region_state:K14 = {
+			create_pop = {
+				culture = german
+				size = 19067
+			}
+			create_pop = {
+				culture = italian
+				size = 97429
+			}
+			create_pop = {
+				culture = spanish
+				size = 26121
+			}
+		}
+	}
+
+	s:STATE_CHAD = {
+		region_state:ZZZCHAD = {
+			create_pop = {
+				culture = african_arab
+				size = 787001
+			}
+			create_pop = {
+				culture = fur
+				size = 225874
+			}
+			create_pop = {
+				culture = tuareg
+				size = 624182
+			}
+		}
+	}
+
+	s:STATE_CHAMPAGNE = {
+		region_state:L18 = {
+			create_pop = {
+				culture = french
+				size = 89890
+			}
+			create_pop = {
+				culture = wallonian
+				size = 1550
+			}
+		}
+	}
+
+	s:STATE_CHELYABINSK = {
+		region_state:K54 = {
+			create_pop = {
+				culture = russian
+				size = 105576
+			}
+			create_pop = {
+				culture = ugrian
+				size = 2708
+			}
+		}
+	}
+
+	s:STATE_CHERNIHIV = {
+		region_state:N57 = {
+			create_pop = {
+				culture = german
+				size = 17599
+			}
+			create_pop = {
+				culture = russian
+				size = 177635
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 432688
+			}
+		}
+	}
+
+	s:STATE_CHERSON = {
+		region_state:K45 = {
+			create_pop = {
+				culture = romanian
+				size = 5650
+			}
+			create_pop = {
+				culture = russian
+				size = 29374
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 337151
+			}
+		}
+	}
+
+	s:STATE_CHIANG_MAI = {
+		region_state:N40 = {
+			create_pop = {
+				culture = han
+				size = 11416
+			}
+			create_pop = {
+				culture = lao
+				size = 40963
+			}
+			create_pop = {
+				culture = thai
+				size = 207670
+			}
+		}
+		region_state:ZZZCHIANGMAIMINE = {
+			create_pop = {
+				culture = han
+				size = 23661
+			}
+			create_pop = {
+				culture = lao
+				size = 84909
+			}
+			create_pop = {
+				culture = thai
+				size = 430461
+			}
+		}
+	}
+
+	s:STATE_CHIAPAS = {
+		region_state:K88 = {
+			create_pop = {
+				culture = mexican
+				size = 288785
+			}
+			create_pop = {
+				culture = spanish
+				size = 32088
+			}
+		}
+	}
+
+	s:STATE_CHIHUAHUA = {
+		region_state:L68 = {
+			create_pop = {
+				culture = german
+				size = 6907
+			}
+			create_pop = {
+				culture = mexican
+				size = 182371
+			}
+			create_pop = {
+				culture = spanish
+				size = 61387
+			}
+		}
+	}
+
+	s:STATE_CHONGQING = {
+		region_state:H10 = {
+			create_pop = {
+				culture = han
+				size = 910696
+			}
+			create_pop = {
+				culture = miao
+				size = 17977
+			}
+			create_pop = {
+				culture = tujia
+				size = 51892
+			}
+		}
+		region_state:ZZZCHONGQINGMINE = {
+			create_pop = {
+				culture = han
+				size = 2134897
+			}
+			create_pop = {
+				culture = miao
+				size = 42140
+			}
+			create_pop = {
+				culture = tujia
+				size = 121649
+			}
+		}
+	}
+
+	s:STATE_CHUGOKU = {
+		region_state:L65 = {
+			create_pop = {
+				culture = japanese
+				size = 377879
+			}
+		}
+	}
+
+	s:STATE_CHUKOTKA = {
+		region_state:L93 = {
+			create_pop = {
+				culture = russian
+				size = 3796
+			}
+			create_pop = {
+				culture = yakut
+				size = 3505
+			}
+		}
+	}
+
+	s:STATE_CHUVASHIA = {
+		region_state:K97 = {
+			create_pop = {
+				culture = russian
+				size = 227265
+			}
+			create_pop = {
+				culture = tatar
+				size = 36087
+			}
+			create_pop = {
+				culture = ugrian
+				size = 7273
+			}
+		}
+		region_state:K98 = {
+			create_pop = {
+				culture = russian
+				size = 20329
+			}
+			create_pop = {
+				culture = tatar
+				size = 3228
+			}
+			create_pop = {
+				culture = ugrian
+				size = 651
+			}
+		}
+		region_state:K99 = {
+			create_pop = {
+				culture = russian
+				size = 6776
+			}
+			create_pop = {
+				culture = tatar
+				size = 1075
+			}
+			create_pop = {
+				culture = ugrian
+				size = 218
+			}
+		}
+		region_state:ZZZCHUVASHIACITY = {
+			create_pop = {
+				culture = russian
+				size = 200160
+			}
+			create_pop = {
+				culture = tatar
+				size = 31783
+			}
+			create_pop = {
+				culture = ugrian
+				size = 6405
+			}
+		}
+	}
+
+	s:STATE_CIRCARS = {
+		region_state:K05 = {
+			create_pop = {
+				culture = telegu
+				size = 285108
+			}
+		}
+	}
+
+	s:STATE_COLORADO = {
+		region_state:L96 = {
+			create_pop = {
+				culture = anglo_american
+				size = 205066
+			}
+			create_pop = {
+				culture = german_american
+				size = 166760
+			}
+		}
+	}
+
+	s:STATE_CONGO = {
+		region_state:M10 = {
+			create_pop = {
+				culture = bakongo
+				size = 267960
+			}
+			create_pop = {
+				culture = equatorial_bantu
+				size = 7670
+			}
+			create_pop = {
+				culture = french
+				size = 16870
+			}
+		}
+		region_state:ZZZCONGOCITY = {
+			create_pop = {
+				culture = bakongo
+				size = 474614
+			}
+			create_pop = {
+				culture = equatorial_bantu
+				size = 13583
+			}
+			create_pop = {
+				culture = french
+				size = 29881
+			}
+		}
+	}
+
+	s:STATE_CONGO_ORIENTALE = {
+		region_state:L34 = {
+			create_pop = {
+				culture = azande
+				size = 264693
+			}
+			create_pop = {
+				culture = bakongo
+				size = 299640
+			}
+			create_pop = {
+				culture = fluvian_bantu
+				size = 592286
+			}
+		}
+	}
+
+	s:STATE_CONNAUGHT = {
+		region_state:K56 = {
+			create_pop = {
+				culture = irish
+				size = 49229
+			}
+		}
+	}
+
+	s:STATE_CONNECTICUT = {
+		region_state:ZZZCONNECTICUT = {
+			create_pop = {
+				culture = anglo_american
+				size = 1168052
+			}
+			create_pop = {
+				culture = german_american
+				size = 516406
+			}
+			create_pop = {
+				culture = irish
+				size = 32796
+			}
+		}
+	}
+
+	s:STATE_CONSTANTINE = {
+		region_state:L44 = {
+			create_pop = {
+				culture = african_arab
+				size = 590576
+			}
+			create_pop = {
+				culture = french
+				size = 4035
+			}
+		}
+	}
+
+	s:STATE_CORRIENTES = {
+		region_state:L82 = {
+			create_pop = {
+				culture = german
+				size = 19472
+			}
+			create_pop = {
+				culture = italian
+				size = 91228
+			}
+			create_pop = {
+				culture = portuguese
+				size = 8279
+			}
+			create_pop = {
+				culture = spanish
+				size = 26678
+			}
+		}
+	}
+
+	s:STATE_CORSICA = {
+		region_state:ZZZCORSICACITY = {
+			create_pop = {
+				culture = french
+				size = 497896
+			}
+			create_pop = {
+				culture = italian
+				size = 2104
+			}
+		}
+	}
+
+	s:STATE_COSTA_RICA = {
+		region_state:J46 = {
+			create_pop = {
+				culture = costa_rican
+				size = 101618
+			}
+			create_pop = {
+				culture = german
+				size = 33213
+			}
+			create_pop = {
+				culture = spanish
+				size = 4099
+			}
+		}
+		region_state:ZZZCOSTARICAWOOD = {
+			create_pop = {
+				culture = costa_rican
+				size = 305713
+			}
+			create_pop = {
+				culture = german
+				size = 99920
+			}
+			create_pop = {
+				culture = spanish
+				size = 12331
+			}
+		}
+	}
+
+	s:STATE_COURLAND = {
+		region_state:L40 = {
+			create_pop = {
+				culture = latvian
+				size = 35752
+			}
+			create_pop = {
+				culture = russian
+				size = 3797
+			}
+		}
+	}
+
+	s:STATE_CRETE = {
+		region_state:K50 = {
+			create_pop = {
+				culture = greek
+				size = 34979
+			}
+			create_pop = {
+				culture = italian
+				size = 1564
+			}
+		}
+	}
+
+	s:STATE_CRIMEA = {
+		region_state:K31 = {
+			create_pop = {
+				culture = russian
+				size = 43325
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 8131
+			}
+		}
+	}
+
+	s:STATE_CROATIA = {
+		region_state:J06 = {
+			create_pop = {
+				culture = croat
+				size = 24607
+			}
+			create_pop = {
+				culture = italian
+				size = 4205
+			}
+			create_pop = {
+				culture = serb
+				size = 8313
+			}
+		}
+		region_state:ZZZCROATIAWOOD = {
+			create_pop = {
+				culture = croat
+				size = 331412
+			}
+			create_pop = {
+				culture = italian
+				size = 56625
+			}
+			create_pop = {
+				culture = serb
+				size = 111963
+			}
+		}
+	}
+
+	s:STATE_CUNDINAMARCA = {
+		region_state:K68 = {
+			create_pop = {
+				culture = colombian
+				size = 25194
+			}
+			create_pop = {
+				culture = spanish
+				size = 16176
+			}
+		}
+		region_state:ZZZCUNDINAMARCACITY = {
+			create_pop = {
+				culture = colombian
+				size = 243600
+			}
+			create_pop = {
+				culture = spanish
+				size = 156400
+			}
+		}
+	}
+
+	s:STATE_CYPRUS = {
+		region_state:K53 = {
+			create_pop = {
+				culture = british
+				size = 17694
+			}
+			create_pop = {
+				culture = greek
+				size = 58979
+			}
+		}
+	}
+
+	s:STATE_DAGESTAN = {
+		region_state:K43 = {
+			create_pop = {
+				culture = north_caucasian
+				size = 39362
+			}
+			create_pop = {
+				culture = russian
+				size = 73100
+			}
+		}
+	}
+
+	s:STATE_DAHOMEY = {
+		region_state:L12 = {
+			create_pop = {
+				culture = fon
+				size = 495602
+			}
+			create_pop = {
+				culture = french
+				size = 38760
+			}
+			create_pop = {
+				culture = yoruba
+				size = 71798
+			}
+		}
+	}
+
+	s:STATE_DALMATIA = {
+		region_state:K86 = {
+			create_pop = {
+				culture = croat
+				size = 26528
+			}
+			create_pop = {
+				culture = italian
+				size = 8444
+			}
+			create_pop = {
+				culture = serb
+				size = 5015
+			}
+		}
+	}
+
+	s:STATE_DARFUR = {
+		region_state:L32 = {
+			create_pop = {
+				culture = fur
+				size = 205975
+			}
+			create_pop = {
+				culture = nuba
+				size = 26631
+			}
+			create_pop = {
+				culture = sudanese
+				size = 311194
+			}
+		}
+	}
+
+	s:STATE_DEIR_EZ_ZOR = {
+		region_state:M94 = {
+			create_pop = {
+				culture = arab
+				size = 495203
+			}
+			create_pop = {
+				culture = kurdish
+				size = 18977
+			}
+		}
+		region_state:ZZZDEIREZZORCITY = {
+			create_pop = {
+				culture = arab
+				size = 365334
+			}
+			create_pop = {
+				culture = kurdish
+				size = 14000
+			}
+		}
+	}
+
+	s:STATE_DELAWARE = {
+		region_state:ZZZDELAWARECITY = {
+			create_pop = {
+				culture = afro_american
+				size = 57805
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 327398
+			}
+			create_pop = {
+				culture = german_american
+				size = 114797
+			}
+		}
+	}
+
+	s:STATE_DELHI = {
+		region_state:H11 = {
+			create_pop = {
+				culture = anglo_indian
+				size = 165893
+			}
+			create_pop = {
+				culture = hindustani
+				size = 448780
+			}
+			create_pop = {
+				culture = panjabi
+				size = 70728
+			}
+		}
+		region_state:ZZZDELHIFARM = {
+			create_pop = {
+				culture = anglo_indian
+				size = 623851
+			}
+			create_pop = {
+				culture = hindustani
+				size = 1687668
+			}
+			create_pop = {
+				culture = panjabi
+				size = 265974
+			}
+		}
+	}
+
+	s:STATE_DELVIDEK = {
+		region_state:ZZZDELVIDEK = {
+			create_pop = {
+				culture = croat
+				size = 39979
+			}
+			create_pop = {
+				culture = hungarian
+				size = 183896
+			}
+			create_pop = {
+				culture = serb
+				size = 276125
+			}
+		}
+	}
+
+	s:STATE_DISTRICT_OF_COLUMBIA = {
+		region_state:L29 = {
+			create_pop = {
+				culture = anglo_american
+				size = 3967
+			}
+			create_pop = {
+				culture = german_american
+				size = 1571
+			}
+			create_pop = {
+				culture = jew
+				size = 123
+			}
+		}
+	}
+
+	s:STATE_DIYARBAKIR = {
+		region_state:H01 = {
+			create_pop = {
+				culture = arab
+				size = 1228
+			}
+			create_pop = {
+				culture = kurdish
+				size = 219254
+			}
+			create_pop = {
+				culture = turkish
+				size = 170166
+			}
+		}
+		region_state:ZZZDIYARBAKIRCITY = {
+			create_pop = {
+				culture = arab
+				size = 2491
+			}
+			create_pop = {
+				culture = kurdish
+				size = 445456
+			}
+			create_pop = {
+				culture = turkish
+				size = 345725
+			}
+		}
+	}
+
+	s:STATE_DOBRUDJA = {
+		region_state:K28 = {
+			create_pop = {
+				culture = romanian
+				size = 49340
+			}
+		}
+	}
+
+	s:STATE_DONGOLA = {
+		region_state:L32 = {
+			create_pop = {
+				culture = british
+				size = 15397
+			}
+			create_pop = {
+				culture = sudanese
+				size = 275098
+			}
+		}
+	}
+
+	s:STATE_DURANGO = {
+		region_state:L68 = {
+			create_pop = {
+				culture = mexican
+				size = 90349
+			}
+			create_pop = {
+				culture = spanish
+				size = 28532
+			}
+		}
+	}
+
+	s:STATE_DZUNGARIA = {
+		region_state:L25 = {
+			create_pop = {
+				culture = han
+				size = 209143
+			}
+			create_pop = {
+				culture = hui
+				size = 90566
+			}
+			create_pop = {
+				culture = uighur
+				size = 239535
+			}
+		}
+	}
+
+	s:STATE_EASTERN_CAPE = {
+		region_state:L50 = {
+			create_pop = {
+				culture = anglo_african
+				size = 294377
+			}
+			create_pop = {
+				culture = boer
+				size = 83030
+			}
+		}
+	}
+
+	s:STATE_EASTERN_CUBA = {
+		region_state:L62 = {
+			create_pop = {
+				culture = cuban
+				size = 154453
+			}
+		}
+	}
+
+	s:STATE_EASTERN_HIMALAYAS = {
+		region_state:L91 = {
+			create_pop = {
+				culture = bhutanese
+				size = 9357
+			}
+			create_pop = {
+				culture = nepali
+				size = 6093
+			}
+			create_pop = {
+				culture = tibetan
+				size = 1911
+			}
+		}
+	}
+
+	s:STATE_EASTERN_HUBEI = {
+		region_state:L45 = {
+			create_pop = {
+				culture = han
+				size = 1227802
+			}
+			create_pop = {
+				culture = miao
+				size = 5445
+			}
+			create_pop = {
+				culture = tujia
+				size = 47962
+			}
+		}
+	}
+
+	s:STATE_EASTERN_MALI = {
+		region_state:K06 = {
+			create_pop = {
+				culture = bambara
+				size = 242854
+			}
+			create_pop = {
+				culture = fulbe
+				size = 119928
+			}
+			create_pop = {
+				culture = tuareg
+				size = 103820
+			}
+		}
+	}
+
+	s:STATE_EASTERN_NEW_GUINEA = {
+		region_state:WPX = {
+			create_pop = {
+				culture = british
+				size = 180054
+			}
+			create_pop = {
+				culture = melanesian
+				size = 678975
+			}
+			create_pop = {
+				culture = micronesian
+				size = 341
+			}
+			create_pop = {
+				culture = moluccan
+				size = 8947
+			}
+			create_pop = {
+				culture = polynesian
+				size = 1448
+			}
+		}
+	}
+
+	s:STATE_EASTERN_NORWAY = {
+		region_state:M83 = {
+			create_pop = {
+				culture = norwegian
+				size = 264140
+			}
+		}
+		region_state:M84 = {
+			create_pop = {
+				culture = norwegian
+				size = 2650
+			}
+		}
+	}
+
+	s:STATE_EASTERN_SERBIA = {
+		region_state:ZZZEASTERNSERBIA = {
+			create_pop = {
+				culture = croat
+				size = 48450
+			}
+			create_pop = {
+				culture = hungarian
+				size = 222868
+			}
+			create_pop = {
+				culture = serb
+				size = 334642
+			}
+		}
+	}
+
+	s:STATE_EASTERN_THRACE = {
+		region_state:J94 = {
+			create_pop = {
+				culture = greek
+				size = 24700
+			}
+			create_pop = {
+				culture = turkish
+				size = 64434
+			}
+		}
+		region_state:J95 = {
+			create_pop = {
+				culture = greek
+				size = 24700
+			}
+			create_pop = {
+				culture = turkish
+				size = 64434
+			}
+		}
+		region_state:ZZZEASTERNTHRACEWOOD = {
+			create_pop = {
+				culture = greek
+				size = 283716
+			}
+			create_pop = {
+				culture = turkish
+				size = 740157
+			}
+		}
+	}
+
+	s:STATE_EAST_AEGEAN_ISLANDS = {
+		region_state:L90 = {
+			create_pop = {
+				culture = greek
+				size = 13271
+			}
+		}
+	}
+
+	s:STATE_EAST_ANGLIA = {
+		region_state:K12 = {
+			create_pop = {
+				culture = british
+				size = 351704
+			}
+		}
+	}
+
+	s:STATE_EAST_ANGOLA = {
+		region_state:ZZZEASTANGOLA = {
+			create_pop = {
+				culture = bambundu
+				size = 1238726
+			}
+			create_pop = {
+				culture = lunda
+				size = 982912
+			}
+			create_pop = {
+				culture = ovimbundu
+				size = 1666313
+			}
+		}
+	}
+
+	s:STATE_EAST_BENGAL = {
+		region_state:L91 = {
+			create_pop = {
+				culture = anglo_indian
+				size = 7576
+			}
+			create_pop = {
+				culture = bengali
+				size = 3711823
+			}
+			create_pop = {
+				culture = panjabi
+				size = 68176
+			}
+		}
+	}
+
+	s:STATE_EAST_BORNEO = {
+		region_state:L86 = {
+			create_pop = {
+				culture = dayak
+				size = 90743
+			}
+			create_pop = {
+				culture = han
+				size = 25837
+			}
+			create_pop = {
+				culture = malay
+				size = 307449
+			}
+		}
+	}
+
+	s:STATE_EAST_GALICIA = {
+		region_state:ZZZEASTGALICIA = {
+			create_pop = {
+				culture = german
+				size = 76966
+			}
+			create_pop = {
+				culture = romanian
+				size = 94466
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 1308669
+			}
+		}
+	}
+
+	s:STATE_EAST_HAUSALAND = {
+		region_state:L12 = {
+			create_pop = {
+				culture = fulbe
+				size = 271474
+			}
+			create_pop = {
+				culture = hausa
+				size = 1996926
+			}
+			create_pop = {
+				culture = ibo
+				size = 106663
+			}
+			create_pop = {
+				culture = yoruba
+				size = 121602
+			}
+		}
+	}
+
+	s:STATE_EAST_JAVA = {
+		region_state:L88 = {
+			create_pop = {
+				culture = dutch
+				size = 74560
+			}
+			create_pop = {
+				culture = han
+				size = 12085
+			}
+			create_pop = {
+				culture = javan
+				size = 1259223
+			}
+		}
+		region_state:ZZZEASTJAVAPORT = {
+			create_pop = {
+				culture = dutch
+				size = 37280
+			}
+			create_pop = {
+				culture = han
+				size = 6043
+			}
+			create_pop = {
+				culture = javan
+				size = 629610
+			}
+		}
+	}
+
+	s:STATE_EAST_KARELIA = {
+		region_state:J38 = {
+			create_pop = {
+				culture = russian
+				size = 146329
+			}
+			create_pop = {
+				culture = ugrian
+				size = 43710
+			}
+		}
+	}
+
+	s:STATE_EAST_MICRONESIA = {
+		region_state:L99 = {
+			create_pop = {
+				culture = british
+				size = 9191
+			}
+			create_pop = {
+				culture = german
+				size = 2415
+			}
+			create_pop = {
+				culture = japanese
+				size = 2844
+			}
+		}
+	}
+
+	s:STATE_EAST_PRUSSIA = {
+		region_state:K46 = {
+			create_pop = {
+				culture = polish
+				size = 77246
+			}
+			create_pop = {
+				culture = russian
+				size = 63536
+			}
+		}
+	}
+
+	s:STATE_EAST_SAHARA = {
+		region_state:L44 = {
+			create_pop = {
+				culture = african_arab
+				size = 47492
+			}
+		}
+	}
+
+	s:STATE_EAST_SWITZERLAND = {
+		region_state:L89 = {
+			create_pop = {
+				culture = alemannic
+				size = 191006
+			}
+			create_pop = {
+				culture = german
+				size = 6924
+			}
+		}
+	}
+
+	s:STATE_ECUADOR = {
+		region_state:K68 = {
+			create_pop = {
+				culture = ecuadorian
+				size = 599863
+			}
+			create_pop = {
+				culture = german
+				size = 2647
+			}
+			create_pop = {
+				culture = spanish
+				size = 279642
+			}
+		}
+	}
+
+	s:STATE_EGYPTIAN_DESERT = {
+		region_state:J88 = {
+			create_pop = {
+				culture = egyptian
+				size = 22823
+			}
+		}
+		region_state:ZZZEGYPTIANDESERTMINE = {
+			create_pop = {
+				culture = egyptian
+				size = 175000
+			}
+		}
+	}
+
+	s:STATE_ELBE = {
+		region_state:L05 = {
+			create_pop = {
+				culture = dutch
+				size = 109
+			}
+			create_pop = {
+				culture = german
+				size = 90523
+			}
+		}
+	}
+
+	s:STATE_ELIZAVETPOL = {
+		region_state:L42 = {
+			create_pop = {
+				culture = azerbaijani
+				size = 196034
+			}
+			create_pop = {
+				culture = kurdish
+				size = 3517
+			}
+			create_pop = {
+				culture = russian
+				size = 3928
+			}
+		}
+	}
+
+	s:STATE_EMILIA = {
+		region_state:ZZZEMILIAPORT = {
+			create_pop = {
+				culture = italian
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_ENTRE_DOURO_E_MINHO = {
+		region_state:M90 = {
+			create_pop = {
+				culture = portuguese
+				size = 15841
+			}
+		}
+		region_state:ZZZENTREDOUROEMINHOPORT = {
+			create_pop = {
+				culture = portuguese
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_EQUATEUR = {
+		region_state:L34 = {
+			create_pop = {
+				culture = bakongo
+				size = 56940
+			}
+			create_pop = {
+				culture = fluvian_bantu
+				size = 18745
+			}
+			create_pop = {
+				culture = mongo
+				size = 351913
+			}
+		}
+	}
+
+	s:STATE_EQUATORIA = {
+		region_state:L83 = {
+			create_pop = {
+				culture = dinka
+				size = 300240
+			}
+			create_pop = {
+				culture = luo
+				size = 93093
+			}
+			create_pop = {
+				culture = nuer
+				size = 130831
+			}
+			create_pop = {
+				culture = sudanese
+				size = 105671
+			}
+		}
+	}
+
+	s:STATE_ERITREA = {
+		region_state:M07 = {
+			create_pop = {
+				culture = afar
+				size = 13523
+			}
+			create_pop = {
+				culture = somali
+				size = 23317
+			}
+			create_pop = {
+				culture = tigray
+				size = 133200
+			}
+		}
+		region_state:M08 = {
+			create_pop = {
+				culture = afar
+				size = 1289
+			}
+			create_pop = {
+				culture = somali
+				size = 2220
+			}
+			create_pop = {
+				culture = tigray
+				size = 12685
+			}
+		}
+		region_state:ZZZERITREAFARM = {
+			create_pop = {
+				culture = afar
+				size = 29586
+			}
+			create_pop = {
+				culture = somali
+				size = 51018
+			}
+			create_pop = {
+				culture = tigray
+				size = 291439
+			}
+		}
+	}
+
+	s:STATE_ERZURUM = {
+		region_state:L85 = {
+			create_pop = {
+				culture = kurdish
+				size = 77391
+			}
+			create_pop = {
+				culture = turkish
+				size = 94589
+			}
+		}
+	}
+
+	s:STATE_ESTREMADURA = {
+		region_state:L46 = {
+			create_pop = {
+				culture = portuguese
+				size = 62348
+			}
+		}
+	}
+
+	s:STATE_EXTREMADURA = {
+		region_state:L28 = {
+			create_pop = {
+				culture = spanish
+				size = 187046
+			}
+		}
+	}
+
+	s:STATE_FARS = {
+		region_state:K70 = {
+			create_pop = {
+				culture = persian
+				size = 315271
+			}
+		}
+	}
+
+	s:STATE_FERGANA = {
+		region_state:M76 = {
+			create_pop = {
+				culture = russian
+				size = 762
+			}
+			create_pop = {
+				culture = tajik
+				size = 2418
+			}
+			create_pop = {
+				culture = uzbek
+				size = 10393
+			}
+		}
+		region_state:M77 = {
+			create_pop = {
+				culture = russian
+				size = 3422
+			}
+			create_pop = {
+				culture = tajik
+				size = 10884
+			}
+			create_pop = {
+				culture = uzbek
+				size = 46773
+			}
+		}
+		region_state:ZZZFERGANAFARM = {
+			create_pop = {
+				culture = russian
+				size = 9980
+			}
+			create_pop = {
+				culture = tajik
+				size = 31754
+			}
+			create_pop = {
+				culture = uzbek
+				size = 136451
+			}
+		}
+	}
+
+	s:STATE_FEZ = {
+		region_state:M68 = {
+			create_pop = {
+				culture = french
+				size = 66221
+			}
+			create_pop = {
+				culture = moroccan
+				size = 1155694
+			}
+			create_pop = {
+				culture = spanish
+				size = 102487
+			}
+		}
+		region_state:ZZZFEZPORT = {
+			create_pop = {
+				culture = french
+				size = 56400
+			}
+			create_pop = {
+				culture = moroccan
+				size = 984314
+			}
+			create_pop = {
+				culture = spanish
+				size = 87289
+			}
+		}
+	}
+
+	s:STATE_FIJI = {
+		region_state:WFI = {
+			create_pop = {
+				culture = british
+				size = 915314
+			}
+			create_pop = {
+				culture = french
+				size = 4090
+			}
+			create_pop = {
+				culture = melanesian
+				size = 719176
+			}
+		}
+	}
+
+	s:STATE_FLANDERS = {
+		region_state:M56 = {
+			create_pop = {
+				culture = dutch
+				size = 97
+			}
+			create_pop = {
+				culture = flemish
+				size = 27829
+			}
+			create_pop = {
+				culture = wallonian
+				size = 5263
+			}
+		}
+		region_state:ZZZFLANDERSPORT = {
+			create_pop = {
+				culture = dutch
+				size = 1457
+			}
+			create_pop = {
+				culture = flemish
+				size = 419252
+			}
+			create_pop = {
+				culture = wallonian
+				size = 79291
+			}
+		}
+	}
+
+	s:STATE_FLORIDA = {
+		region_state:M51 = {
+			create_pop = {
+				culture = afro_american
+				size = 67013
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 289500
+			}
+			create_pop = {
+				culture = german_american
+				size = 466184
+			}
+		}
+		region_state:M52 = {
+			create_pop = {
+				culture = afro_american
+				size = 13404
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 57899
+			}
+			create_pop = {
+				culture = german_american
+				size = 93236
+			}
+		}
+		region_state:ZZZFLORIDACITY = {
+			create_pop = {
+				culture = afro_american
+				size = 153953
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 665086
+			}
+			create_pop = {
+				culture = german_american
+				size = 1070994
+			}
+		}
+	}
+
+	s:STATE_FORMOSA = {
+		region_state:M78 = {
+			create_pop = {
+				culture = han
+				size = 237906
+			}
+		}
+		region_state:ZZZFORMOSACITY = {
+			create_pop = {
+				culture = han
+				size = 1707988
+			}
+		}
+	}
+
+	s:STATE_FRANCHE_COMTE = {
+		region_state:H00 = {
+			create_pop = {
+				culture = french
+				size = 21389
+			}
+			create_pop = {
+				culture = german
+				size = 945
+			}
+		}
+		region_state:ZZZFRANCHECOMTEFARM = {
+			create_pop = {
+				culture = french
+				size = 478845
+			}
+			create_pop = {
+				culture = german
+				size = 21155
+			}
+		}
+	}
+
+	s:STATE_FRANCONIA = {
+		region_state:K03 = {
+			create_pop = {
+				culture = german
+				size = 338533
+			}
+		}
+	}
+
+	s:STATE_FRENCH_LOW_COUNTRIES = {
+		region_state:J87 = {
+			create_pop = {
+				culture = flemish
+				size = 1048
+			}
+			create_pop = {
+				culture = french
+				size = 301832
+			}
+			create_pop = {
+				culture = wallonian
+				size = 57084
+			}
+		}
+	}
+
+	s:STATE_FRIESLAND = {
+		region_state:K15 = {
+			create_pop = {
+				culture = dutch
+				size = 216019
+			}
+			create_pop = {
+				culture = german
+				size = 8580
+			}
+		}
+	}
+
+	s:STATE_FUJIAN = {
+		region_state:L45 = {
+			create_pop = {
+				culture = han
+				size = 1451585
+			}
+			create_pop = {
+				culture = miao
+				size = 399
+			}
+			create_pop = {
+				culture = tujia
+				size = 299
+			}
+		}
+	}
+
+	s:STATE_GABON = {
+		region_state:N56 = {
+			create_pop = {
+				culture = fang
+				size = 75118
+			}
+			create_pop = {
+				culture = french
+				size = 25040
+			}
+		}
+		region_state:ZZZGABONMINE = {
+			create_pop = {
+				culture = fang
+				size = 136963
+			}
+			create_pop = {
+				culture = french
+				size = 45654
+			}
+		}
+	}
+
+	s:STATE_GALICH = {
+		region_state:M43 = {
+			create_pop = {
+				culture = russian
+				size = 148407
+			}
+			create_pop = {
+				culture = ugrian
+				size = 44329
+			}
+		}
+	}
+
+	s:STATE_GALICIA = {
+		region_state:L46 = {
+			create_pop = {
+				culture = spanish
+				size = 137161
+			}
+		}
+	}
+
+	s:STATE_GANSU = {
+		region_state:J58 = {
+			create_pop = {
+				culture = han
+				size = 543520
+			}
+			create_pop = {
+				culture = hui
+				size = 31315
+			}
+			create_pop = {
+				culture = tibetan
+				size = 8311
+			}
+		}
+		region_state:J59 = {
+			create_pop = {
+				culture = han
+				size = 212681
+			}
+			create_pop = {
+				culture = hui
+				size = 12254
+			}
+			create_pop = {
+				culture = tibetan
+				size = 3252
+			}
+		}
+		region_state:ZZZGANSUFARM = {
+			create_pop = {
+				culture = han
+				size = 1672316
+			}
+			create_pop = {
+				culture = hui
+				size = 96350
+			}
+			create_pop = {
+				culture = tibetan
+				size = 25570
+			}
+		}
+	}
+
+	s:STATE_GELRE = {
+		region_state:K18 = {
+			create_pop = {
+				culture = dutch
+				size = 177928
+			}
+			create_pop = {
+				culture = flemish
+				size = 229
+			}
+			create_pop = {
+				culture = german
+				size = 1701
+			}
+		}
+	}
+
+	s:STATE_GEORGIA = {
+		region_state:ZZZGEORGIA = {
+			create_pop = {
+				culture = afro_american
+				size = 962367
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 3633298
+			}
+			create_pop = {
+				culture = german_american
+				size = 518288
+			}
+		}
+	}
+
+	s:STATE_GOIAS = {
+		region_state:M11 = {
+			create_pop = {
+				culture = brazilian
+				size = 452531
+			}
+			create_pop = {
+				culture = german
+				size = 87072
+			}
+			create_pop = {
+				culture = portuguese
+				size = 61319
+			}
+		}
+		region_state:ZZZGOIASWOOD = {
+			create_pop = {
+				culture = brazilian
+				size = 776042
+			}
+			create_pop = {
+				culture = german
+				size = 149319
+			}
+			create_pop = {
+				culture = portuguese
+				size = 105155
+			}
+		}
+	}
+
+	s:STATE_GOLD_COAST = {
+		region_state:J77 = {
+			create_pop = {
+				culture = akan
+				size = 1005340
+			}
+			create_pop = {
+				culture = british
+				size = 94812
+			}
+			create_pop = {
+				culture = mossi
+				size = 18963
+			}
+		}
+		region_state:ZZZGOLDCOASTWOOD = {
+			create_pop = {
+				culture = akan
+				size = 1892344
+			}
+			create_pop = {
+				culture = british
+				size = 178464
+			}
+			create_pop = {
+				culture = mossi
+				size = 35693
+			}
+		}
+	}
+
+	s:STATE_GONDER = {
+		region_state:L32 = {
+			create_pop = {
+				culture = amhara
+				size = 706169
+			}
+			create_pop = {
+				culture = oromo
+				size = 198374
+			}
+			create_pop = {
+				culture = tigray
+				size = 249989
+			}
+		}
+	}
+
+	s:STATE_GOTALAND = {
+		region_state:J86 = {
+			create_pop = {
+				culture = swedish
+				size = 88563
+			}
+		}
+		region_state:ZZZGOTALANDWOOD = {
+			create_pop = {
+				culture = swedish
+				size = 178360
+			}
+		}
+	}
+
+	s:STATE_GOTLAND = {
+		region_state:L54 = {
+			create_pop = {
+				culture = swedish
+				size = 8051
+			}
+		}
+	}
+
+	s:STATE_GREATER_CAUCASUS = {
+		region_state:K43 = {
+			create_pop = {
+				culture = armenian
+				size = 11369
+			}
+			create_pop = {
+				culture = azerbaijani
+				size = 12964
+			}
+			create_pop = {
+				culture = georgian
+				size = 167145
+			}
+			create_pop = {
+				culture = north_caucasian
+				size = 4986
+			}
+			create_pop = {
+				culture = russian
+				size = 2994
+			}
+		}
+	}
+
+	s:STATE_GREATER_POLAND = {
+		region_state:L64 = {
+			create_pop = {
+				culture = polish
+				size = 396120
+			}
+		}
+	}
+
+	s:STATE_GREENLAND = {
+		region_state:WGL = {
+			create_pop = {
+				culture = danish
+				size = 717138
+			}
+			create_pop = {
+				culture = inuit
+				size = 923834
+			}
+		}
+	}
+
+	s:STATE_GUANGDONG = {
+		region_state:M41 = {
+			create_pop = {
+				culture = han
+				size = 919607
+			}
+			create_pop = {
+				culture = miao
+				size = 5967
+			}
+			create_pop = {
+				culture = zhuang
+				size = 14291
+			}
+		}
+		region_state:M42 = {
+			create_pop = {
+				culture = han
+				size = 689704
+			}
+			create_pop = {
+				culture = miao
+				size = 4476
+			}
+			create_pop = {
+				culture = zhuang
+				size = 10718
+			}
+		}
+		region_state:ZZZGUANGDONGFARM = {
+			create_pop = {
+				culture = han
+				size = 2690728
+			}
+			create_pop = {
+				culture = miao
+				size = 17458
+			}
+			create_pop = {
+				culture = zhuang
+				size = 41814
+			}
+		}
+	}
+
+	s:STATE_GUANGXI = {
+		region_state:M48 = {
+			create_pop = {
+				culture = han
+				size = 1069195
+			}
+			create_pop = {
+				culture = miao
+				size = 21363
+			}
+			create_pop = {
+				culture = zhuang
+				size = 518279
+			}
+		}
+		region_state:ZZZGUANGXIFARM = {
+			create_pop = {
+				culture = han
+				size = 1827585
+			}
+			create_pop = {
+				culture = miao
+				size = 36515
+			}
+			create_pop = {
+				culture = zhuang
+				size = 885900
+			}
+		}
+	}
+
+	s:STATE_GUATEMALA = {
+		region_state:N96 = {
+			create_pop = {
+				culture = british
+				size = 41669
+			}
+			create_pop = {
+				culture = guatemalan
+				size = 1182295
+			}
+			create_pop = {
+				culture = mayan
+				size = 214508
+			}
+		}
+		region_state:N97 = {
+			create_pop = {
+				culture = british
+				size = 772
+			}
+			create_pop = {
+				culture = guatemalan
+				size = 21884
+			}
+			create_pop = {
+				culture = mayan
+				size = 3970
+			}
+		}
+		region_state:N98 = {
+			create_pop = {
+				culture = british
+				size = 772
+			}
+			create_pop = {
+				culture = guatemalan
+				size = 21884
+			}
+			create_pop = {
+				culture = mayan
+				size = 3970
+			}
+		}
+		region_state:ZZZGUATEMALAPORT = {
+			create_pop = {
+				culture = british
+				size = 31641
+			}
+			create_pop = {
+				culture = guatemalan
+				size = 897797
+			}
+			create_pop = {
+				culture = mayan
+				size = 162891
+			}
+		}
+	}
+
+	s:STATE_GUAVIARE = {
+		region_state:K68 = {
+			create_pop = {
+				culture = colombian
+				size = 373560
+			}
+			create_pop = {
+				culture = quechua
+				size = 20442
+			}
+			create_pop = {
+				culture = spanish
+				size = 252963
+			}
+		}
+	}
+
+	s:STATE_GUAYANA = {
+		region_state:L26 = {
+			create_pop = {
+				culture = afro_caribbean
+				size = 42452
+			}
+			create_pop = {
+				culture = british
+				size = 21734
+			}
+			create_pop = {
+				culture = dutch
+				size = 16323
+			}
+			create_pop = {
+				culture = german
+				size = 608
+			}
+		}
+	}
+
+	s:STATE_GUERRERO = {
+		region_state:K69 = {
+			create_pop = {
+				culture = mexican
+				size = 155046
+			}
+			create_pop = {
+				culture = spanish
+				size = 17228
+			}
+		}
+	}
+
+	s:STATE_GUINEA = {
+		region_state:M24 = {
+			create_pop = {
+				culture = french
+				size = 66605
+			}
+			create_pop = {
+				culture = fulbe
+				size = 241212
+			}
+			create_pop = {
+				culture = mande
+				size = 292215
+			}
+		}
+		region_state:ZZZGUINEAWOOD = {
+			create_pop = {
+				culture = french
+				size = 119606
+			}
+			create_pop = {
+				culture = fulbe
+				size = 433166
+			}
+			create_pop = {
+				culture = mande
+				size = 524756
+			}
+		}
+	}
+
+	s:STATE_GUIZHOU = {
+		region_state:J24 = {
+			create_pop = {
+				culture = han
+				size = 1136909
+			}
+			create_pop = {
+				culture = miao
+				size = 8422
+			}
+			create_pop = {
+				culture = tujia
+				size = 2049
+			}
+		}
+		region_state:J25 = {
+			create_pop = {
+				culture = han
+				size = 28422
+			}
+			create_pop = {
+				culture = miao
+				size = 210
+			}
+			create_pop = {
+				culture = tujia
+				size = 52
+			}
+		}
+		region_state:J26 = {
+			create_pop = {
+				culture = han
+				size = 28422
+			}
+			create_pop = {
+				culture = miao
+				size = 210
+			}
+			create_pop = {
+				culture = tujia
+				size = 52
+			}
+		}
+		region_state:ZZZGUIZHOUFARM = {
+			create_pop = {
+				culture = han
+				size = 2740155
+			}
+			create_pop = {
+				culture = miao
+				size = 20300
+			}
+			create_pop = {
+				culture = tujia
+				size = 4936
+			}
+		}
+	}
+
+	s:STATE_GUJARAT = {
+		region_state:J07 = {
+			create_pop = {
+				culture = gujarati
+				size = 1560183
+			}
+			create_pop = {
+				culture = sindi
+				size = 241173
+			}
+		}
+		region_state:J08 = {
+			create_pop = {
+				culture = gujarati
+				size = 42167
+			}
+			create_pop = {
+				culture = sindi
+				size = 6518
+			}
+		}
+		region_state:ZZZGUJARATPORT = {
+			create_pop = {
+				culture = gujarati
+				size = 2381820
+			}
+			create_pop = {
+				culture = sindi
+				size = 368180
+			}
+		}
+	}
+
+	s:STATE_GUYENNE = {
+		region_state:N88 = {
+			create_pop = {
+				culture = catalan
+				size = 67
+			}
+			create_pop = {
+				culture = french
+				size = 35469
+			}
+		}
+		region_state:N89 = {
+			create_pop = {
+				culture = catalan
+				size = 133
+			}
+			create_pop = {
+				culture = french
+				size = 70940
+			}
+		}
+		region_state:N90 = {
+			create_pop = {
+				culture = catalan
+				size = 34
+			}
+			create_pop = {
+				culture = french
+				size = 17734
+			}
+		}
+		region_state:ZZZGUYENNEFARM = {
+			create_pop = {
+				culture = catalan
+				size = 935
+			}
+			create_pop = {
+				culture = french
+				size = 499065
+			}
+		}
+	}
+
+	s:STATE_HAIL = {
+		region_state:L98 = {
+			create_pop = {
+				culture = arab
+				size = 551355
+			}
+		}
+	}
+
+	s:STATE_HAITI = {
+		region_state:M65 = {
+			create_pop = {
+				culture = haitian
+				size = 59957
+			}
+			create_pop = {
+				culture = spanish
+				size = 61
+			}
+		}
+		region_state:M66 = {
+			create_pop = {
+				culture = haitian
+				size = 59957
+			}
+			create_pop = {
+				culture = spanish
+				size = 61
+			}
+		}
+		region_state:ZZZHAITICITY = {
+			create_pop = {
+				culture = haitian
+				size = 688726
+			}
+			create_pop = {
+				culture = spanish
+				size = 689
+			}
+		}
+	}
+
+	s:STATE_HANNOVER = {
+		region_state:K15 = {
+			create_pop = {
+				culture = dutch
+				size = 133
+			}
+			create_pop = {
+				culture = german
+				size = 333070
+			}
+		}
+	}
+
+	s:STATE_HAUSALAND = {
+		region_state:L12 = {
+			create_pop = {
+				culture = fulbe
+				size = 139697
+			}
+			create_pop = {
+				culture = hausa
+				size = 558781
+			}
+			create_pop = {
+				culture = yoruba
+				size = 241513
+			}
+		}
+	}
+
+	s:STATE_HAWAIIAN_ISLANDS = {
+		region_state:WHY = {
+			create_pop = {
+				culture = anglo_american
+				size = 3312546
+			}
+			create_pop = {
+				culture = french
+				size = 46751
+			}
+			create_pop = {
+				culture = german_american
+				size = 890287
+			}
+		}
+	}
+
+	s:STATE_HEDJAZ = {
+		region_state:L76 = {
+			create_pop = {
+				culture = arab
+				size = 842420
+			}
+		}
+	}
+
+	s:STATE_HENAN = {
+		region_state:L23 = {
+			create_pop = {
+				culture = han
+				size = 2288896
+			}
+			create_pop = {
+				culture = hui
+				size = 25401
+			}
+			create_pop = {
+				culture = manchu
+				size = 1649
+			}
+		}
+		region_state:ZZZHENANCITY = {
+			create_pop = {
+				culture = han
+				size = 1430561
+			}
+			create_pop = {
+				culture = hui
+				size = 15875
+			}
+			create_pop = {
+				culture = manchu
+				size = 1030
+			}
+		}
+	}
+
+	s:STATE_HERAT = {
+		region_state:L06 = {
+			create_pop = {
+				culture = hazara
+				size = 37193
+			}
+			create_pop = {
+				culture = pashtun
+				size = 162687
+			}
+			create_pop = {
+				culture = persian
+				size = 99027
+			}
+		}
+	}
+
+	s:STATE_HEREROLAND = {
+		region_state:L41 = {
+			create_pop = {
+				culture = anglo_african
+				size = 1495
+			}
+			create_pop = {
+				culture = herero
+				size = 14053
+			}
+			create_pop = {
+				culture = khoisan
+				size = 2804
+			}
+		}
+	}
+
+	s:STATE_HESSE = {
+		region_state:J00 = {
+			create_pop = {
+				culture = german
+				size = 618496
+			}
+		}
+		region_state:J01 = {
+			create_pop = {
+				culture = german
+				size = 56097
+			}
+		}
+	}
+
+	s:STATE_HIGHLANDS = {
+		region_state:K41 = {
+			create_pop = {
+				culture = scottish
+				size = 28840
+			}
+		}
+	}
+
+	s:STATE_HILL_PUNJAB = {
+		region_state:M67 = {
+			create_pop = {
+				culture = hindustani
+				size = 35486
+			}
+			create_pop = {
+				culture = panjabi
+				size = 305598
+			}
+		}
+		region_state:ZZZHILLPUNJABFARM = {
+			create_pop = {
+				culture = hindustani
+				size = 90986
+			}
+			create_pop = {
+				culture = panjabi
+				size = 783560
+			}
+		}
+	}
+
+	s:STATE_HIMALAYAS = {
+		region_state:H02 = {
+			create_pop = {
+				culture = hindustani
+				size = 398785
+			}
+			create_pop = {
+				culture = nepali
+				size = 579041
+			}
+			create_pop = {
+				culture = panjabi
+				size = 95709
+			}
+		}
+		region_state:H03 = {
+			create_pop = {
+				culture = hindustani
+				size = 108759
+			}
+			create_pop = {
+				culture = nepali
+				size = 157920
+			}
+			create_pop = {
+				culture = panjabi
+				size = 26103
+			}
+		}
+		region_state:ZZZHIMALAYASCITY = {
+			create_pop = {
+				culture = hindustani
+				size = 981594
+			}
+			create_pop = {
+				culture = nepali
+				size = 1425287
+			}
+			create_pop = {
+				culture = panjabi
+				size = 235581
+			}
+		}
+	}
+
+	s:STATE_HINGGAN = {
+		region_state:L00 = {
+			create_pop = {
+				culture = han
+				size = 659396
+			}
+			create_pop = {
+				culture = hui
+				size = 35677
+			}
+			create_pop = {
+				culture = mongol
+				size = 138045
+			}
+		}
+	}
+
+	s:STATE_HOKKAIDO = {
+		region_state:L16 = {
+			create_pop = {
+				culture = japanese
+				size = 262349
+			}
+		}
+	}
+
+	s:STATE_HOKUSHINETSU = {
+		region_state:L16 = {
+			create_pop = {
+				culture = japanese
+				size = 506204
+			}
+		}
+	}
+
+	s:STATE_HOLLAND = {
+		region_state:ZZZHOLLANDPORT = {
+			create_pop = {
+				culture = dutch
+				size = 736089
+			}
+			create_pop = {
+				culture = flemish
+				size = 1033
+			}
+		}
+	}
+
+	s:STATE_HOME_COUNTIES = {
+		region_state:J68 = {
+			create_pop = {
+				culture = british
+				size = 2025436
+			}
+			create_pop = {
+				culture = german
+				size = 1365
+			}
+			create_pop = {
+				culture = hindustani
+				size = 1629
+			}
+		}
+		region_state:J69 = {
+			create_pop = {
+				culture = british
+				size = 113988
+			}
+			create_pop = {
+				culture = german
+				size = 78
+			}
+			create_pop = {
+				culture = hindustani
+				size = 91
+			}
+		}
+	}
+
+	s:STATE_HONDURAS = {
+		region_state:M44 = {
+			create_pop = {
+				culture = british
+				size = 5237
+			}
+			create_pop = {
+				culture = german
+				size = 3841
+			}
+			create_pop = {
+				culture = honduran
+				size = 339363
+			}
+		}
+		region_state:ZZZHONDURASPORT = {
+			create_pop = {
+				culture = british
+				size = 10981
+			}
+			create_pop = {
+				culture = german
+				size = 8053
+			}
+			create_pop = {
+				culture = honduran
+				size = 711576
+			}
+		}
+	}
+
+	s:STATE_HUDAVENDIGAR = {
+		region_state:L38 = {
+			create_pop = {
+				culture = turkish
+				size = 588349
+			}
+		}
+	}
+
+	s:STATE_HUNAN = {
+		region_state:L45 = {
+			create_pop = {
+				culture = han
+				size = 1438299
+			}
+			create_pop = {
+				culture = miao
+				size = 51350
+			}
+			create_pop = {
+				culture = tujia
+				size = 59004
+			}
+		}
+		region_state:ZZZHUNANCITY = {
+			create_pop = {
+				culture = han
+				size = 898937
+			}
+			create_pop = {
+				culture = miao
+				size = 32093
+			}
+			create_pop = {
+				culture = tujia
+				size = 36878
+			}
+		}
+	}
+
+	s:STATE_HYDERABAD = {
+		region_state:K05 = {
+			create_pop = {
+				culture = telegu
+				size = 1128038
+			}
+		}
+		region_state:ZZZHYDERABADCITY = {
+			create_pop = {
+				culture = telegu
+				size = 564018
+			}
+		}
+	}
+
+	s:STATE_ICA = {
+		region_state:M19 = {
+			create_pop = {
+				culture = peruvian
+				size = 160876
+			}
+			create_pop = {
+				culture = quechua
+				size = 32882
+			}
+			create_pop = {
+				culture = spanish
+				size = 31700
+			}
+		}
+		region_state:ZZZICAFARM = {
+			create_pop = {
+				culture = peruvian
+				size = 289377
+			}
+			create_pop = {
+				culture = quechua
+				size = 59147
+			}
+			create_pop = {
+				culture = spanish
+				size = 57020
+			}
+		}
+	}
+
+	s:STATE_ICELAND = {
+		region_state:WIS = {
+			create_pop = {
+				culture = icelandic
+				size = 341243
+			}
+			create_pop = {
+				culture = norwegian
+				size = 48497
+			}
+		}
+	}
+
+	s:STATE_IDAHO = {
+		region_state:M16 = {
+			create_pop = {
+				culture = anglo_american
+				size = 56807
+			}
+			create_pop = {
+				culture = german_american
+				size = 32056
+			}
+		}
+		region_state:M17 = {
+			create_pop = {
+				culture = anglo_american
+				size = 1695
+			}
+			create_pop = {
+				culture = german_american
+				size = 957
+			}
+		}
+		region_state:ZZZIDAHOWOOD = {
+			create_pop = {
+				culture = anglo_american
+				size = 319635
+			}
+			create_pop = {
+				culture = german_american
+				size = 180365
+			}
+		}
+	}
+
+	s:STATE_ILE_DE_FRANCE = {
+		region_state:ZZZILEDEFRANCE = {
+			create_pop = {
+				culture = arab
+				size = 7244
+			}
+			create_pop = {
+				culture = british
+				size = 3420
+			}
+			create_pop = {
+				culture = french
+				size = 2739336
+			}
+		}
+	}
+
+	s:STATE_ILLINOIS = {
+		region_state:J35 = {
+			create_pop = {
+				culture = anglo_american
+				size = 248092
+			}
+			create_pop = {
+				culture = german_american
+				size = 266659
+			}
+			create_pop = {
+				culture = irish
+				size = 19945
+			}
+		}
+		region_state:ZZZILLINOISCITY = {
+			create_pop = {
+				culture = anglo_american
+				size = 534335
+			}
+			create_pop = {
+				culture = german_american
+				size = 574325
+			}
+			create_pop = {
+				culture = irish
+				size = 42955
+			}
+		}
+		region_state:ZZZILLINOISWOOD = {
+			create_pop = {
+				culture = anglo_american
+				size = 534335
+			}
+			create_pop = {
+				culture = german_american
+				size = 574325
+			}
+			create_pop = {
+				culture = irish
+				size = 42955
+			}
+		}
+	}
+
+	s:STATE_INDIANA = {
+		region_state:K04 = {
+			create_pop = {
+				culture = afro_american
+				size = 7906
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 138948
+			}
+			create_pop = {
+				culture = german_american
+				size = 227621
+			}
+		}
+	}
+
+	s:STATE_INDIAN_OCEAN_TERRITORY = {
+		region_state:ZZZINDIANOCEANTERRITORY = {
+			create_pop = {
+				culture = australian
+				size = 29890
+			}
+			create_pop = {
+				culture = british
+				size = 22748
+			}
+			create_pop = {
+				culture = french
+				size = 198066
+			}
+		}
+	}
+
+	s:STATE_INGRIA = {
+		region_state:K79 = {
+			create_pop = {
+				culture = estonian
+				size = 36358
+			}
+			create_pop = {
+				culture = russian
+				size = 354830
+			}
+			create_pop = {
+				culture = ugrian
+				size = 9569
+			}
+		}
+	}
+
+	s:STATE_INNER_MAURITANIA = {
+		region_state:N47 = {
+			create_pop = {
+				culture = african_arab
+				size = 3877
+			}
+			create_pop = {
+				culture = french
+				size = 244
+			}
+			create_pop = {
+				culture = maures
+				size = 151078
+			}
+		}
+	}
+
+	s:STATE_INNER_MOROCCO = {
+		region_state:L63 = {
+			create_pop = {
+				culture = french
+				size = 12113
+			}
+			create_pop = {
+				culture = moroccan
+				size = 303160
+			}
+		}
+	}
+
+	s:STATE_IONIAN_ISLANDS = {
+		region_state:K22 = {
+			create_pop = {
+				culture = greek
+				size = 9896
+			}
+		}
+	}
+
+	s:STATE_IOWA = {
+		region_state:N49 = {
+			create_pop = {
+				culture = anglo_american
+				size = 10698
+			}
+			create_pop = {
+				culture = german_american
+				size = 14832
+			}
+		}
+		region_state:ZZZIOWAFARM = {
+			create_pop = {
+				culture = anglo_american
+				size = 209511
+			}
+			create_pop = {
+				culture = german_american
+				size = 290489
+			}
+		}
+	}
+
+	s:STATE_IRAKAJEMI = {
+		region_state:N32 = {
+			create_pop = {
+				culture = persian
+				size = 374050
+			}
+		}
+		region_state:N33 = {
+			create_pop = {
+				culture = persian
+				size = 29924
+			}
+		}
+		region_state:ZZZIRAKAJEMICITY = {
+			create_pop = {
+				culture = persian
+				size = 785672
+			}
+		}
+	}
+
+	s:STATE_IRKUTSK = {
+		region_state:L81 = {
+			create_pop = {
+				culture = russian
+				size = 192727
+			}
+		}
+	}
+
+	s:STATE_ISFAHAN = {
+		region_state:M15 = {
+			create_pop = {
+				culture = persian
+				size = 342312
+			}
+		}
+		region_state:ZZZISFAHANCITY = {
+			create_pop = {
+				culture = persian
+				size = 662034
+			}
+		}
+	}
+
+	s:STATE_ISTRIA = {
+		region_state:N85 = {
+			create_pop = {
+				culture = german
+				size = 43336
+			}
+			create_pop = {
+				culture = italian
+				size = 61815
+			}
+			create_pop = {
+				culture = slovene
+				size = 120
+			}
+		}
+	}
+
+	s:STATE_IVORY_COAST = {
+		region_state:J62 = {
+			create_pop = {
+				culture = akan
+				size = 277339
+			}
+			create_pop = {
+				culture = french
+				size = 18079
+			}
+			create_pop = {
+				culture = senufo
+				size = 114504
+			}
+		}
+		region_state:J63 = {
+			create_pop = {
+				culture = akan
+				size = 77038
+			}
+			create_pop = {
+				culture = french
+				size = 5023
+			}
+			create_pop = {
+				culture = senufo
+				size = 31806
+			}
+		}
+		region_state:ZZZIVORYCOASTCITY = {
+			create_pop = {
+				culture = akan
+				size = 707943
+			}
+			create_pop = {
+				culture = french
+				size = 46147
+			}
+			create_pop = {
+				culture = senufo
+				size = 292286
+			}
+		}
+	}
+
+	s:STATE_JALISCO = {
+		region_state:J20 = {
+			create_pop = {
+				culture = mexican
+				size = 1637980
+			}
+			create_pop = {
+				culture = spanish
+				size = 181998
+			}
+		}
+	}
+
+	s:STATE_JAMAICA = {
+		region_state:K29 = {
+			create_pop = {
+				culture = afro_caribbean
+				size = 62462
+			}
+			create_pop = {
+				culture = british
+				size = 35596
+			}
+		}
+	}
+
+	s:STATE_JETISY = {
+		region_state:L70 = {
+			create_pop = {
+				culture = kazak
+				size = 157452
+			}
+			create_pop = {
+				culture = russian
+				size = 35782
+			}
+			create_pop = {
+				culture = uighur
+				size = 14084
+			}
+		}
+	}
+
+	s:STATE_JIANGSU = {
+		region_state:L11 = {
+			create_pop = {
+				culture = han
+				size = 1128322
+			}
+		}
+		region_state:ZZZJIANGSUCITY = {
+			create_pop = {
+				culture = han
+				size = 705201
+			}
+		}
+	}
+
+	s:STATE_JIANGXI = {
+		region_state:L45 = {
+			create_pop = {
+				culture = han
+				size = 1578158
+			}
+			create_pop = {
+				culture = miao
+				size = 1020
+			}
+			create_pop = {
+				culture = tujia
+				size = 662
+			}
+		}
+	}
+
+	s:STATE_JUJUY = {
+		region_state:L15 = {
+			create_pop = {
+				culture = german
+				size = 17741
+			}
+			create_pop = {
+				culture = italian
+				size = 90655
+			}
+			create_pop = {
+				culture = spanish
+				size = 24305
+			}
+		}
+	}
+
+	s:STATE_JUTLAND = {
+		region_state:L47 = {
+			create_pop = {
+				culture = danish
+				size = 107611
+			}
+			create_pop = {
+				culture = german
+				size = 39735
+			}
+		}
+	}
+
+	s:STATE_KABUL = {
+		region_state:L03 = {
+			create_pop = {
+				culture = hazara
+				size = 11713
+			}
+			create_pop = {
+				culture = pashtun
+				size = 87249
+			}
+			create_pop = {
+				culture = tajik
+				size = 6078
+			}
+		}
+		region_state:ZZZKABULCITY = {
+			create_pop = {
+				culture = hazara
+				size = 44606
+			}
+			create_pop = {
+				culture = pashtun
+				size = 332249
+			}
+			create_pop = {
+				culture = tajik
+				size = 23145
+			}
+		}
+	}
+
+	s:STATE_KACHIN = {
+		region_state:K39 = {
+			create_pop = {
+				culture = burmese
+				size = 184094
+			}
+			create_pop = {
+				culture = kachin
+				size = 99922
+			}
+		}
+	}
+
+	s:STATE_KALMYKIA = {
+		region_state:M92 = {
+			create_pop = {
+				culture = russian
+				size = 77911
+			}
+		}
+		region_state:ZZZKALMYKIAFARM = {
+			create_pop = {
+				culture = russian
+				size = 175000
+			}
+		}
+	}
+
+	s:STATE_KAMCHATKA = {
+		region_state:L93 = {
+			create_pop = {
+				culture = russian
+				size = 18475
+			}
+			create_pop = {
+				culture = yakut
+				size = 6358
+			}
+		}
+	}
+
+	s:STATE_KANAK = {
+		region_state:L67 = {
+			create_pop = {
+				culture = french
+				size = 112
+			}
+		}
+	}
+
+	s:STATE_KANDAHAR = {
+		region_state:L03 = {
+			create_pop = {
+				culture = hazara
+				size = 23246
+			}
+			create_pop = {
+				culture = pashtun
+				size = 101679
+			}
+			create_pop = {
+				culture = persian
+				size = 61892
+			}
+		}
+	}
+
+	s:STATE_KANSAI = {
+		region_state:L08 = {
+			create_pop = {
+				culture = japanese
+				size = 682108
+			}
+		}
+	}
+
+	s:STATE_KANSAS = {
+		region_state:K01 = {
+			create_pop = {
+				culture = afro_american
+				size = 4743
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 103961
+			}
+			create_pop = {
+				culture = german_american
+				size = 96680
+			}
+		}
+	}
+
+	s:STATE_KANTO = {
+		region_state:L16 = {
+			create_pop = {
+				culture = japanese
+				size = 2155758
+			}
+		}
+	}
+
+	s:STATE_KARS = {
+		region_state:L85 = {
+			create_pop = {
+				culture = turkish
+				size = 94454
+			}
+		}
+	}
+
+	s:STATE_KASAI = {
+		region_state:L34 = {
+			create_pop = {
+				culture = bakongo
+				size = 501451
+			}
+			create_pop = {
+				culture = fluvian_bantu
+				size = 29025
+			}
+			create_pop = {
+				culture = luba
+				size = 207822
+			}
+			create_pop = {
+				culture = mongo
+				size = 88860
+			}
+		}
+	}
+
+	s:STATE_KASHMIR = {
+		region_state:L25 = {
+			create_pop = {
+				culture = hindustani
+				size = 22473
+			}
+			create_pop = {
+				culture = kashmiri
+				size = 158262
+			}
+			create_pop = {
+				culture = panjabi
+				size = 13254
+			}
+		}
+	}
+
+	s:STATE_KASTAMONU = {
+		region_state:K66 = {
+			create_pop = {
+				culture = turkish
+				size = 117259
+			}
+		}
+	}
+
+	s:STATE_KATANGA = {
+		region_state:L34 = {
+			create_pop = {
+				culture = bakongo
+				size = 95299
+			}
+			create_pop = {
+				culture = luba
+				size = 516185
+			}
+			create_pop = {
+				culture = lunda
+				size = 163100
+			}
+		}
+	}
+
+	s:STATE_KAUNAS = {
+		region_state:M57 = {
+			create_pop = {
+				culture = lithuanian
+				size = 47075
+			}
+			create_pop = {
+				culture = russian
+				size = 882
+			}
+		}
+		region_state:ZZZKAUNASCITY = {
+			create_pop = {
+				culture = lithuanian
+				size = 490806
+			}
+			create_pop = {
+				culture = russian
+				size = 9194
+			}
+		}
+	}
+
+	s:STATE_KAZAN = {
+		region_state:L24 = {
+			create_pop = {
+				culture = russian
+				size = 257506
+			}
+			create_pop = {
+				culture = tatar
+				size = 40889
+			}
+			create_pop = {
+				culture = ugrian
+				size = 8241
+			}
+		}
+	}
+
+	s:STATE_KAZEMBE = {
+		region_state:L77 = {
+			create_pop = {
+				culture = chewa
+				size = 498981
+			}
+			create_pop = {
+				culture = lacustrine_bantu
+				size = 197659
+			}
+			create_pop = {
+				culture = makua
+				size = 259857
+			}
+		}
+	}
+
+	s:STATE_KENTUCKY = {
+		region_state:K04 = {
+			create_pop = {
+				culture = afro_american
+				size = 3448
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 155189
+			}
+			create_pop = {
+				culture = german_american
+				size = 79791
+			}
+		}
+	}
+
+	s:STATE_KENYA = {
+		region_state:M27 = {
+			create_pop = {
+				culture = luo
+				size = 216236
+			}
+			create_pop = {
+				culture = somali
+				size = 311181
+			}
+			create_pop = {
+				culture = swahili
+				size = 307587
+			}
+		}
+		region_state:ZZZKENYACITY = {
+			create_pop = {
+				culture = luo
+				size = 380549
+			}
+			create_pop = {
+				culture = somali
+				size = 547644
+			}
+			create_pop = {
+				culture = swahili
+				size = 541318
+			}
+		}
+	}
+
+	s:STATE_KERMAN = {
+		region_state:K17 = {
+			create_pop = {
+				culture = arab
+				size = 8300
+			}
+			create_pop = {
+				culture = persian
+				size = 189320
+			}
+		}
+	}
+
+	s:STATE_KHARKOV = {
+		region_state:K45 = {
+			create_pop = {
+				culture = german
+				size = 11716
+			}
+			create_pop = {
+				culture = russian
+				size = 212774
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 282117
+			}
+		}
+	}
+
+	s:STATE_KHIVA = {
+		region_state:L36 = {
+			create_pop = {
+				culture = kazak
+				size = 82558
+			}
+			create_pop = {
+				culture = russian
+				size = 59484
+			}
+			create_pop = {
+				culture = uzbek
+				size = 30983
+			}
+		}
+	}
+
+	s:STATE_KHORASAN = {
+		region_state:K17 = {
+			create_pop = {
+				culture = persian
+				size = 80215
+			}
+			create_pop = {
+				culture = turkmen
+				size = 707
+			}
+		}
+		region_state:ZZZKHORASANCITY = {
+			create_pop = {
+				culture = persian
+				size = 396507
+			}
+			create_pop = {
+				culture = turkmen
+				size = 3493
+			}
+		}
+	}
+
+	s:STATE_KHUZESTAN = {
+		region_state:K70 = {
+			create_pop = {
+				culture = arab
+				size = 46452
+			}
+			create_pop = {
+				culture = persian
+				size = 200929
+			}
+		}
+	}
+
+	s:STATE_KIEV = {
+		region_state:J70 = {
+			create_pop = {
+				culture = german
+				size = 35198
+			}
+			create_pop = {
+				culture = russian
+				size = 355271
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 865376
+			}
+		}
+		region_state:ZZZKIEVWOOD = {
+			create_pop = {
+				culture = german
+				size = 23929
+			}
+			create_pop = {
+				culture = russian
+				size = 241534
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 588333
+			}
+		}
+	}
+
+	s:STATE_KIRGHIZIA = {
+		region_state:K58 = {
+			create_pop = {
+				culture = kazak
+				size = 31642
+			}
+			create_pop = {
+				culture = kirgiz
+				size = 270101
+			}
+			create_pop = {
+				culture = russian
+				size = 16636
+			}
+			create_pop = {
+				culture = uzbek
+				size = 7830
+			}
+		}
+	}
+
+	s:STATE_KOLA = {
+		region_state:K11 = {
+			create_pop = {
+				culture = russian
+				size = 22478
+			}
+			create_pop = {
+				culture = ugrian
+				size = 2116
+			}
+		}
+	}
+
+	s:STATE_KOLYMA = {
+		region_state:J54 = {
+			create_pop = {
+				culture = russian
+				size = 9625
+			}
+			create_pop = {
+				culture = yakut
+				size = 1807
+			}
+		}
+		region_state:ZZZKOLYMACITY = {
+			create_pop = {
+				culture = russian
+				size = 147350
+			}
+			create_pop = {
+				culture = yakut
+				size = 27650
+			}
+		}
+	}
+
+	s:STATE_KONYA = {
+		region_state:L38 = {
+			create_pop = {
+				culture = turkish
+				size = 498317
+			}
+		}
+	}
+
+	s:STATE_KORDOFAN = {
+		region_state:J13 = {
+			create_pop = {
+				culture = dinka
+				size = 266169
+			}
+			create_pop = {
+				culture = nuba
+				size = 186340
+			}
+			create_pop = {
+				culture = sudanese
+				size = 302646
+			}
+		}
+		region_state:ZZZKORDOFANFARM = {
+			create_pop = {
+				culture = dinka
+				size = 173495
+			}
+			create_pop = {
+				culture = nuba
+				size = 121460
+			}
+			create_pop = {
+				culture = sudanese
+				size = 197272
+			}
+		}
+	}
+
+	s:STATE_KOSOVO = {
+		region_state:K10 = {
+			create_pop = {
+				culture = albanian
+				size = 82789
+			}
+			create_pop = {
+				culture = serb
+				size = 5661
+			}
+		}
+	}
+
+	s:STATE_KRASNOYARSK = {
+		region_state:L81 = {
+			create_pop = {
+				culture = russian
+				size = 1563
+			}
+			create_pop = {
+				culture = yakut
+				size = 551
+			}
+		}
+	}
+
+	s:STATE_KUBAN = {
+		region_state:M73 = {
+			create_pop = {
+				culture = north_caucasian
+				size = 10133
+			}
+			create_pop = {
+				culture = russian
+				size = 139352
+			}
+		}
+		region_state:ZZZKUBANMINE = {
+			create_pop = {
+				culture = north_caucasian
+				size = 19953
+			}
+			create_pop = {
+				culture = russian
+				size = 274408
+			}
+		}
+	}
+
+	s:STATE_KUOPIO = {
+		region_state:M45 = {
+			create_pop = {
+				culture = finnish
+				size = 74252
+			}
+			create_pop = {
+				culture = swedish
+				size = 2460
+			}
+		}
+	}
+
+	s:STATE_KURNOOL = {
+		region_state:K38 = {
+			create_pop = {
+				culture = telegu
+				size = 166313
+			}
+		}
+	}
+
+	s:STATE_KURSK = {
+		region_state:K62 = {
+			create_pop = {
+				culture = byelorussian
+				size = 4365
+			}
+			create_pop = {
+				culture = russian
+				size = 494547
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 23789
+			}
+		}
+	}
+
+	s:STATE_KYOTO = {
+		region_state:ZZZKYOTOPORT = {
+			create_pop = {
+				culture = japanese
+				size = 746214
+			}
+		}
+	}
+
+	s:STATE_KYUSHU = {
+		region_state:J80 = {
+			create_pop = {
+				culture = japanese
+				size = 51146
+			}
+		}
+		region_state:J81 = {
+			create_pop = {
+				culture = japanese
+				size = 1058298
+			}
+		}
+		region_state:ZZZKYUSHUFARM = {
+			create_pop = {
+				culture = japanese
+				size = 1007152
+			}
+		}
+	}
+
+	s:STATE_LANCASHIRE = {
+		region_state:K57 = {
+			create_pop = {
+				culture = british
+				size = 427014
+			}
+		}
+	}
+
+	s:STATE_LANGUEDOC = {
+		region_state:K33 = {
+			create_pop = {
+				culture = catalan
+				size = 432
+			}
+			create_pop = {
+				culture = french
+				size = 230556
+			}
+		}
+	}
+
+	s:STATE_LAOS = {
+		region_state:L48 = {
+			create_pop = {
+				culture = han
+				size = 2930
+			}
+			create_pop = {
+				culture = khmer
+				size = 2201
+			}
+			create_pop = {
+				culture = lao
+				size = 346193
+			}
+			create_pop = {
+				culture = thai
+				size = 5128
+			}
+			create_pop = {
+				culture = vietnamese
+				size = 7326
+			}
+		}
+	}
+
+	s:STATE_LARISTAN = {
+		region_state:J71 = {
+			create_pop = {
+				culture = arab
+				size = 1916
+			}
+			create_pop = {
+				culture = persian
+				size = 43688
+			}
+		}
+		region_state:J72 = {
+			create_pop = {
+				culture = arab
+				size = 213
+			}
+			create_pop = {
+				culture = persian
+				size = 4854
+			}
+		}
+		region_state:J73 = {
+			create_pop = {
+				culture = arab
+				size = 639
+			}
+			create_pop = {
+				culture = persian
+				size = 14562
+			}
+		}
+		region_state:J74 = {
+			create_pop = {
+				culture = arab
+				size = 213
+			}
+			create_pop = {
+				culture = persian
+				size = 4854
+			}
+		}
+		region_state:ZZZLARISTANWOOD = {
+			create_pop = {
+				culture = arab
+				size = 7351
+			}
+			create_pop = {
+				culture = persian
+				size = 167649
+			}
+		}
+	}
+
+	s:STATE_LAZIO = {
+		region_state:L49 = {
+			create_pop = {
+				culture = arab
+				size = 730
+			}
+			create_pop = {
+				culture = british
+				size = 1274
+			}
+			create_pop = {
+				culture = italian
+				size = 303564
+			}
+		}
+	}
+
+	s:STATE_LA_PAMPA = {
+		region_state:K67 = {
+			create_pop = {
+				culture = german
+				size = 20148
+			}
+			create_pop = {
+				culture = italian
+				size = 110887
+			}
+			create_pop = {
+				culture = spanish
+				size = 27602
+			}
+		}
+	}
+
+	s:STATE_LA_PAZ = {
+		region_state:L04 = {
+			create_pop = {
+				culture = aimara
+				size = 68608
+			}
+			create_pop = {
+				culture = bolivian
+				size = 121775
+			}
+			create_pop = {
+				culture = quechua
+				size = 87043
+			}
+		}
+	}
+
+	s:STATE_LEBANON = {
+		region_state:K08 = {
+			create_pop = {
+				culture = arab
+				size = 341272
+			}
+		}
+	}
+
+	s:STATE_LEINSTER = {
+		region_state:M50 = {
+			create_pop = {
+				culture = irish
+				size = 260090
+			}
+		}
+	}
+
+	s:STATE_LEON = {
+		region_state:L46 = {
+			create_pop = {
+				culture = spanish
+				size = 43856
+			}
+		}
+	}
+
+	s:STATE_LESSER_POLAND = {
+		region_state:L40 = {
+			create_pop = {
+				culture = polish
+				size = 391930
+			}
+		}
+	}
+
+	s:STATE_LHASA = {
+		region_state:M91 = {
+			create_pop = {
+				culture = han
+				size = 18008
+			}
+			create_pop = {
+				culture = hui
+				size = 22221
+			}
+			create_pop = {
+				culture = tibetan
+				size = 88369
+			}
+		}
+		region_state:ZZZLHASAWOOD = {
+			create_pop = {
+				culture = han
+				size = 30958
+			}
+			create_pop = {
+				culture = hui
+				size = 38200
+			}
+			create_pop = {
+				culture = tibetan
+				size = 151917
+			}
+		}
+	}
+
+	s:STATE_LIBERIA = {
+		region_state:N94 = {
+			create_pop = {
+				culture = kru
+				size = 16344
+			}
+			create_pop = {
+				culture = liberian
+				size = 113528
+			}
+			create_pop = {
+				culture = mande
+				size = 43985
+			}
+		}
+		region_state:ZZZLIBERIAMINE = {
+			create_pop = {
+				culture = kru
+				size = 39008
+			}
+			create_pop = {
+				culture = liberian
+				size = 270979
+			}
+			create_pop = {
+				culture = mande
+				size = 104988
+			}
+		}
+	}
+
+	s:STATE_LIBYA = {
+		region_state:H16 = {
+			create_pop = {
+				culture = african_arab
+				size = 59511
+			}
+			create_pop = {
+				culture = italian
+				size = 1875
+			}
+			create_pop = {
+				culture = tuareg
+				size = 1139
+			}
+		}
+		region_state:H17 = {
+			create_pop = {
+				culture = african_arab
+				size = 359
+			}
+			create_pop = {
+				culture = italian
+				size = 20
+			}
+			create_pop = {
+				culture = tuareg
+				size = 20
+			}
+		}
+		region_state:ZZZLIBYAFARM = {
+			create_pop = {
+				culture = african_arab
+				size = 166565
+			}
+			create_pop = {
+				culture = italian
+				size = 5250
+			}
+			create_pop = {
+				culture = tuareg
+				size = 3185
+			}
+		}
+	}
+
+	s:STATE_LIBYAN_DESERT = {
+		region_state:M93 = {
+			create_pop = {
+				culture = african_arab
+				size = 194075
+			}
+			create_pop = {
+				culture = italian
+				size = 6115
+			}
+			create_pop = {
+				culture = tuareg
+				size = 3713
+			}
+		}
+	}
+
+	s:STATE_LIMA = {
+		region_state:K44 = {
+			create_pop = {
+				culture = peruvian
+				size = 581788
+			}
+			create_pop = {
+				culture = quechua
+				size = 134555
+			}
+			create_pop = {
+				culture = spanish
+				size = 129717
+			}
+		}
+	}
+
+	s:STATE_LINDI = {
+		region_state:L77 = {
+			create_pop = {
+				culture = makua
+				size = 181359
+			}
+			create_pop = {
+				culture = nyamwezi
+				size = 162544
+			}
+			create_pop = {
+				culture = sukuma
+				size = 422862
+			}
+		}
+	}
+
+	s:STATE_LOMBARDY = {
+		region_state:L80 = {
+			create_pop = {
+				culture = german
+				size = 49239
+			}
+			create_pop = {
+				culture = italian
+				size = 297024
+			}
+		}
+	}
+
+	s:STATE_LORRAINE = {
+		region_state:K37 = {
+			create_pop = {
+				culture = french
+				size = 127485
+			}
+		}
+	}
+
+	s:STATE_LOS_RIOS = {
+		region_state:K60 = {
+			create_pop = {
+				culture = chilean
+				size = 265990
+			}
+			create_pop = {
+				culture = german
+				size = 25059
+			}
+		}
+	}
+
+	s:STATE_LOUISIANA = {
+		region_state:K65 = {
+			create_pop = {
+				culture = anglo_american
+				size = 89645
+			}
+			create_pop = {
+				culture = french
+				size = 135460
+			}
+			create_pop = {
+				culture = german_american
+				size = 22988
+			}
+		}
+	}
+
+	s:STATE_LOURENCO_MARQUES = {
+		region_state:J39 = {
+			create_pop = {
+				culture = lacustrine_bantu
+				size = 37425
+			}
+			create_pop = {
+				culture = makua
+				size = 237767
+			}
+			create_pop = {
+				culture = portuguese
+				size = 84800
+			}
+		}
+		region_state:ZZZLOURENCOMARQUESPORT = {
+			create_pop = {
+				culture = lacustrine_bantu
+				size = 69710
+			}
+			create_pop = {
+				culture = makua
+				size = 442896
+			}
+			create_pop = {
+				culture = portuguese
+				size = 157960
+			}
+		}
+	}
+
+	s:STATE_LOWER_ANDALUSIA = {
+		region_state:L28 = {
+			create_pop = {
+				culture = british
+				size = 786
+			}
+			create_pop = {
+				culture = spanish
+				size = 124126
+			}
+		}
+	}
+
+	s:STATE_LOWER_EGYPT = {
+		region_state:J21 = {
+			create_pop = {
+				culture = british
+				size = 2694
+			}
+			create_pop = {
+				culture = egyptian
+				size = 1766347
+			}
+		}
+		region_state:ZZZLOWEREGYPTFARM = {
+			create_pop = {
+				culture = british
+				size = 4186
+			}
+			create_pop = {
+				culture = egyptian
+				size = 2745814
+			}
+		}
+	}
+
+	s:STATE_LOWER_SILESIA = {
+		region_state:L64 = {
+			create_pop = {
+				culture = polish
+				size = 291518
+			}
+		}
+	}
+
+	s:STATE_LOWLANDS = {
+		region_state:N51 = {
+			create_pop = {
+				culture = british
+				size = 3865
+			}
+			create_pop = {
+				culture = scottish
+				size = 189359
+			}
+		}
+		region_state:ZZZLOWLANDSPORT = {
+			create_pop = {
+				culture = british
+				size = 10000
+			}
+			create_pop = {
+				culture = scottish
+				size = 490000
+			}
+		}
+	}
+
+	s:STATE_LURISTAN = {
+		region_state:L51 = {
+			create_pop = {
+				culture = kurdish
+				size = 42405
+			}
+			create_pop = {
+				culture = persian
+				size = 260486
+			}
+		}
+	}
+
+	s:STATE_LUZON = {
+		region_state:M81 = {
+			create_pop = {
+				culture = filipino
+				size = 1042998
+			}
+			create_pop = {
+				culture = spanish
+				size = 149000
+			}
+		}
+		region_state:M82 = {
+			create_pop = {
+				culture = filipino
+				size = 695331
+			}
+			create_pop = {
+				culture = spanish
+				size = 99334
+			}
+		}
+		region_state:ZZZLUZONMINE = {
+			create_pop = {
+				culture = filipino
+				size = 2406250
+			}
+			create_pop = {
+				culture = spanish
+				size = 343750
+			}
+		}
+	}
+
+	s:STATE_MACEDONIA = {
+		region_state:L92 = {
+			create_pop = {
+				culture = bulgarian
+				size = 4852
+			}
+			create_pop = {
+				culture = greek
+				size = 92172
+			}
+		}
+	}
+
+	s:STATE_MADEIRA = {
+		region_state:K23 = {
+			create_pop = {
+				culture = brazilian
+				size = 510
+			}
+			create_pop = {
+				culture = portuguese
+				size = 12443
+			}
+		}
+	}
+
+	s:STATE_MADRAS = {
+		region_state:J64 = {
+			create_pop = {
+				culture = hindustani
+				size = 626302
+			}
+			create_pop = {
+				culture = tamil
+				size = 1345023
+			}
+			create_pop = {
+				culture = telegu
+				size = 473103
+			}
+		}
+		region_state:J65 = {
+			create_pop = {
+				culture = hindustani
+				size = 31315
+			}
+			create_pop = {
+				culture = tamil
+				size = 67250
+			}
+			create_pop = {
+				culture = telegu
+				size = 23656
+			}
+		}
+		region_state:ZZZMADRASCITY = {
+			create_pop = {
+				culture = hindustani
+				size = 704595
+			}
+			create_pop = {
+				culture = tamil
+				size = 1513162
+			}
+			create_pop = {
+				culture = telegu
+				size = 532243
+			}
+		}
+	}
+
+	s:STATE_MAINE = {
+		region_state:K42 = {
+			create_pop = {
+				culture = anglo_american
+				size = 55839
+			}
+			create_pop = {
+				culture = french
+				size = 13306
+			}
+			create_pop = {
+				culture = german_american
+				size = 3562
+			}
+		}
+	}
+
+	s:STATE_MAINE_ANJOU = {
+		region_state:L18 = {
+			create_pop = {
+				culture = french
+				size = 29087
+			}
+		}
+	}
+
+	s:STATE_MALAYA = {
+		region_state:K26 = {
+			create_pop = {
+				culture = british
+				size = 53566
+			}
+			create_pop = {
+				culture = han
+				size = 442706
+			}
+			create_pop = {
+				culture = malay
+				size = 1032089
+			}
+		}
+	}
+
+	s:STATE_MALTA = {
+		region_state:L31 = {
+			create_pop = {
+				culture = british
+				size = 5696
+			}
+			create_pop = {
+				culture = maltese
+				size = 16381
+			}
+		}
+	}
+
+	s:STATE_MALWA = {
+		region_state:J04 = {
+			create_pop = {
+				culture = gujarati
+				size = 58778
+			}
+			create_pop = {
+				culture = hindustani
+				size = 212128
+			}
+			create_pop = {
+				culture = rajput
+				size = 25046
+			}
+		}
+		region_state:J05 = {
+			create_pop = {
+				culture = gujarati
+				size = 46183
+			}
+			create_pop = {
+				culture = hindustani
+				size = 166672
+			}
+			create_pop = {
+				culture = rajput
+				size = 19679
+			}
+		}
+		region_state:ZZZMALWAMINE = {
+			create_pop = {
+				culture = gujarati
+				size = 258361
+			}
+			create_pop = {
+				culture = hindustani
+				size = 932405
+			}
+			create_pop = {
+				culture = rajput
+				size = 110082
+			}
+		}
+	}
+
+	s:STATE_MANDALAY = {
+		region_state:K39 = {
+			create_pop = {
+				culture = burmese
+				size = 207314
+			}
+		}
+	}
+
+	s:STATE_MANITOBA = {
+		region_state:L71 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 126235
+			}
+		}
+	}
+
+	s:STATE_MARANHAO = {
+		region_state:L26 = {
+			create_pop = {
+				culture = brazilian
+				size = 375136
+			}
+			create_pop = {
+				culture = german
+				size = 71971
+			}
+			create_pop = {
+				culture = portuguese
+				size = 49596
+			}
+		}
+	}
+
+	s:STATE_MARRAKECH = {
+		region_state:L63 = {
+			create_pop = {
+				culture = french
+				size = 36567
+			}
+			create_pop = {
+				culture = moroccan
+				size = 607975
+			}
+			create_pop = {
+				culture = spanish
+				size = 86789
+			}
+		}
+	}
+
+	s:STATE_MARYLAND = {
+		region_state:K16 = {
+			create_pop = {
+				culture = afro_american
+				size = 6469
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 261229
+			}
+			create_pop = {
+				culture = german_american
+				size = 71548
+			}
+			create_pop = {
+				culture = irish
+				size = 8870
+			}
+		}
+	}
+
+	s:STATE_MASSACHUSETTS = {
+		region_state:L13 = {
+			create_pop = {
+				culture = anglo_american
+				size = 249166
+			}
+			create_pop = {
+				culture = french
+				size = 10950
+			}
+			create_pop = {
+				culture = german_american
+				size = 94946
+			}
+			create_pop = {
+				culture = irish
+				size = 12771
+			}
+		}
+	}
+
+	s:STATE_MATO_GROSSO = {
+		region_state:L15 = {
+			create_pop = {
+				culture = bolivian
+				size = 1629
+			}
+			create_pop = {
+				culture = brazilian
+				size = 320348
+			}
+			create_pop = {
+				culture = german
+				size = 58020
+			}
+			create_pop = {
+				culture = portuguese
+				size = 20429
+			}
+		}
+	}
+
+	s:STATE_MATRUH = {
+		region_state:K21 = {
+			create_pop = {
+				culture = egyptian
+				size = 11787
+			}
+		}
+	}
+
+	s:STATE_MAURITANIA = {
+		region_state:M54 = {
+			create_pop = {
+				culture = african_arab
+				size = 2938
+			}
+			create_pop = {
+				culture = mande
+				size = 1514
+			}
+			create_pop = {
+				culture = maures
+				size = 155960
+			}
+		}
+		region_state:ZZZMAURITANIACITY = {
+			create_pop = {
+				culture = african_arab
+				size = 5199
+			}
+			create_pop = {
+				culture = mande
+				size = 2676
+			}
+			create_pop = {
+				culture = maures
+				size = 275921
+			}
+		}
+	}
+
+	s:STATE_MAZANDARAN = {
+		region_state:L42 = {
+			create_pop = {
+				culture = persian
+				size = 550388
+			}
+		}
+	}
+
+	s:STATE_MAZOVIA = {
+		region_state:K46 = {
+			create_pop = {
+				culture = polish
+				size = 256949
+			}
+		}
+	}
+
+	s:STATE_MECKLENBURG = {
+		region_state:J91 = {
+			create_pop = {
+				culture = german
+				size = 41832
+			}
+		}
+		region_state:ZZZMECKLENBURGFARM = {
+			create_pop = {
+				culture = german
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_MEKONG = {
+		region_state:K30 = {
+			create_pop = {
+				culture = han
+				size = 10976
+			}
+			create_pop = {
+				culture = khmer
+				size = 21961
+			}
+			create_pop = {
+				culture = vietnamese
+				size = 1785549
+			}
+		}
+	}
+
+	s:STATE_MERZ = {
+		region_state:N30 = {
+			create_pop = {
+				culture = persian
+				size = 1627
+			}
+			create_pop = {
+				culture = tajik
+				size = 4256
+			}
+			create_pop = {
+				culture = turkmen
+				size = 9870
+			}
+		}
+		region_state:N31 = {
+			create_pop = {
+				culture = persian
+				size = 23586
+			}
+			create_pop = {
+				culture = tajik
+				size = 61758
+			}
+			create_pop = {
+				culture = turkmen
+				size = 143213
+			}
+		}
+	}
+
+	s:STATE_MEXICO = {
+		region_state:J61 = {
+			create_pop = {
+				culture = german
+				size = 28756
+			}
+			create_pop = {
+				culture = mexican
+				size = 1210463
+			}
+			create_pop = {
+				culture = spanish
+				size = 191068
+			}
+		}
+		region_state:ZZZMEXICOCITY = {
+			create_pop = {
+				culture = german
+				size = 55287
+			}
+			create_pop = {
+				culture = mexican
+				size = 2327347
+			}
+			create_pop = {
+				culture = spanish
+				size = 367366
+			}
+		}
+	}
+
+	s:STATE_MICHIGAN = {
+		region_state:K52 = {
+			create_pop = {
+				culture = anglo_american
+				size = 213294
+			}
+			create_pop = {
+				culture = french
+				size = 81958
+			}
+			create_pop = {
+				culture = german_american
+				size = 237721
+			}
+		}
+	}
+
+	s:STATE_MIDDLE_EGYPT = {
+		region_state:K21 = {
+			create_pop = {
+				culture = egyptian
+				size = 1075209
+			}
+		}
+	}
+
+	s:STATE_MIDLANDS = {
+		region_state:N38 = {
+			create_pop = {
+				culture = british
+				size = 390029
+			}
+		}
+		region_state:ZZZMIDLANDSPORT = {
+			create_pop = {
+				culture = british
+				size = 1173385
+			}
+		}
+	}
+
+	s:STATE_MINAS_GERAIS = {
+		region_state:L02 = {
+			create_pop = {
+				culture = brazilian
+				size = 828935
+			}
+			create_pop = {
+				culture = german
+				size = 148698
+			}
+			create_pop = {
+				culture = portuguese
+				size = 48596
+			}
+		}
+	}
+
+	s:STATE_MINDANAO = {
+		region_state:K32 = {
+			create_pop = {
+				culture = filipino
+				size = 566786
+			}
+			create_pop = {
+				culture = moro
+				size = 37737
+			}
+		}
+		region_state:ZZZMINDANAOCITY = {
+			create_pop = {
+				culture = filipino
+				size = 375030
+			}
+			create_pop = {
+				culture = moro
+				size = 24970
+			}
+		}
+	}
+
+	s:STATE_MINNESOTA = {
+		region_state:K13 = {
+			create_pop = {
+				culture = anglo_american
+				size = 136386
+			}
+			create_pop = {
+				culture = german_american
+				size = 208350
+			}
+		}
+	}
+
+	s:STATE_MINSK = {
+		region_state:J82 = {
+			create_pop = {
+				culture = byelorussian
+				size = 404441
+			}
+			create_pop = {
+				culture = russian
+				size = 32389
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 877
+			}
+		}
+	}
+
+	s:STATE_MIRANDA = {
+		region_state:L95 = {
+			create_pop = {
+				culture = british
+				size = 50552
+			}
+			create_pop = {
+				culture = spanish
+				size = 58587
+			}
+			create_pop = {
+				culture = venezuelan
+				size = 709039
+			}
+		}
+	}
+
+	s:STATE_MISSISSIPPI = {
+		region_state:L22 = {
+			create_pop = {
+				culture = anglo_american
+				size = 73880
+			}
+			create_pop = {
+				culture = french
+				size = 60447
+			}
+			create_pop = {
+				culture = german_american
+				size = 23709
+			}
+		}
+	}
+
+	s:STATE_MISSOURI = {
+		region_state:K36 = {
+			create_pop = {
+				culture = anglo_american
+				size = 221628
+			}
+			create_pop = {
+				culture = french
+				size = 57950
+			}
+			create_pop = {
+				culture = german_american
+				size = 74704
+			}
+		}
+	}
+
+	s:STATE_MOCAMBIQUE = {
+		region_state:J27 = {
+			create_pop = {
+				culture = chewa
+				size = 147879
+			}
+			create_pop = {
+				culture = lacustrine_bantu
+				size = 178509
+			}
+			create_pop = {
+				culture = makua
+				size = 364837
+			}
+		}
+		region_state:J28 = {
+			create_pop = {
+				culture = chewa
+				size = 8574
+			}
+			create_pop = {
+				culture = lacustrine_bantu
+				size = 10348
+			}
+			create_pop = {
+				culture = makua
+				size = 21149
+			}
+		}
+		region_state:ZZZMOCAMBIQUEWOOD = {
+			create_pop = {
+				culture = chewa
+				size = 274316
+			}
+			create_pop = {
+				culture = lacustrine_bantu
+				size = 331138
+			}
+			create_pop = {
+				culture = makua
+				size = 676778
+			}
+		}
+	}
+
+	s:STATE_MOGILEV = {
+		region_state:M36 = {
+			create_pop = {
+				culture = byelorussian
+				size = 53524
+			}
+			create_pop = {
+				culture = russian
+				size = 4286
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 117
+			}
+		}
+		region_state:ZZZMOGILEVCITY = {
+			create_pop = {
+				culture = byelorussian
+				size = 462001
+			}
+			create_pop = {
+				culture = russian
+				size = 36999
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 1000
+			}
+		}
+	}
+
+	s:STATE_MOLDAVIA = {
+		region_state:M71 = {
+			create_pop = {
+				culture = german
+				size = 36164
+			}
+			create_pop = {
+				culture = hungarian
+				size = 30342
+			}
+			create_pop = {
+				culture = romanian
+				size = 362495
+			}
+		}
+	}
+
+	s:STATE_MOLUCCAS = {
+		region_state:K07 = {
+			create_pop = {
+				culture = melanesian
+				size = 93286
+			}
+			create_pop = {
+				culture = moluccan
+				size = 62191
+			}
+		}
+	}
+
+	s:STATE_MONTANA = {
+		region_state:K13 = {
+			create_pop = {
+				culture = anglo_american
+				size = 21638
+			}
+			create_pop = {
+				culture = french
+				size = 8775
+			}
+			create_pop = {
+				culture = german_american
+				size = 27447
+			}
+		}
+	}
+
+	s:STATE_MONTENEGRO = {
+		region_state:K10 = {
+			create_pop = {
+				culture = albanian
+				size = 440
+			}
+			create_pop = {
+				culture = bosniak
+				size = 4302
+			}
+			create_pop = {
+				culture = serb
+				size = 26661
+			}
+		}
+	}
+
+	s:STATE_MORAVIA = {
+		region_state:L64 = {
+			create_pop = {
+				culture = czech
+				size = 228856
+			}
+		}
+	}
+
+	s:STATE_MOSCOW = {
+		region_state:L66 = {
+			create_pop = {
+				culture = german
+				size = 1035
+			}
+			create_pop = {
+				culture = russian
+				size = 396995
+			}
+		}
+	}
+
+	s:STATE_MOSUL = {
+		region_state:K84 = {
+			create_pop = {
+				culture = arab
+				size = 425398
+			}
+			create_pop = {
+				culture = kurdish
+				size = 158878
+			}
+			create_pop = {
+				culture = turkish
+				size = 6035
+			}
+		}
+	}
+
+	s:STATE_MUNSTER = {
+		region_state:N60 = {
+			create_pop = {
+				culture = irish
+				size = 7294
+			}
+		}
+		region_state:N61 = {
+			create_pop = {
+				culture = irish
+				size = 14588
+			}
+		}
+		region_state:N62 = {
+			create_pop = {
+				culture = irish
+				size = 7294
+			}
+		}
+		region_state:N63 = {
+			create_pop = {
+				culture = irish
+				size = 7294
+			}
+		}
+		region_state:ZZZMUNSTERFARM = {
+			create_pop = {
+				culture = irish
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_MURCIA = {
+		region_state:L28 = {
+			create_pop = {
+				culture = spanish
+				size = 181250
+			}
+		}
+	}
+
+	s:STATE_MYSORE = {
+		region_state:J29 = {
+			create_pop = {
+				culture = kannada
+				size = 1359328
+			}
+			create_pop = {
+				culture = malayalam
+				size = 360641
+			}
+			create_pop = {
+				culture = marathi
+				size = 98620
+			}
+		}
+		region_state:ZZZMYSOREFARM = {
+			create_pop = {
+				culture = kannada
+				size = 2055525
+			}
+			create_pop = {
+				culture = malayalam
+				size = 545347
+			}
+			create_pop = {
+				culture = marathi
+				size = 149128
+			}
+		}
+	}
+
+	s:STATE_NAKHON_RATCHASIMA = {
+		region_state:L48 = {
+			create_pop = {
+				culture = han
+				size = 32483
+			}
+			create_pop = {
+				culture = khmer
+				size = 12028
+			}
+			create_pop = {
+				culture = lao
+				size = 122356
+			}
+			create_pop = {
+				culture = thai
+				size = 909917
+			}
+		}
+	}
+
+	s:STATE_NAMAQUALAND = {
+		region_state:L87 = {
+			create_pop = {
+				culture = ambo
+				size = 75597
+			}
+			create_pop = {
+				culture = anglo_african
+				size = 23732
+			}
+			create_pop = {
+				culture = khoisan
+				size = 9363
+			}
+		}
+	}
+
+	s:STATE_NANJING = {
+		region_state:L11 = {
+			create_pop = {
+				culture = han
+				size = 1070392
+			}
+		}
+	}
+
+	s:STATE_NAURU = {
+		region_state:K77 = {
+			create_pop = {
+				culture = british
+				size = 3627
+			}
+			create_pop = {
+				culture = german
+				size = 796
+			}
+			create_pop = {
+				culture = japanese
+				size = 935
+			}
+		}
+	}
+
+	s:STATE_NEBRASKA = {
+		region_state:K01 = {
+			create_pop = {
+				culture = anglo_american
+				size = 94547
+			}
+			create_pop = {
+				culture = german_american
+				size = 65797
+			}
+		}
+	}
+
+	s:STATE_NEJD = {
+		region_state:N73 = {
+			create_pop = {
+				culture = arab
+				size = 335481
+			}
+			create_pop = {
+				culture = british
+				size = 1692
+			}
+		}
+		region_state:ZZZNEJDFARM = {
+			create_pop = {
+				culture = arab
+				size = 566426
+			}
+			create_pop = {
+				culture = british
+				size = 2856
+			}
+		}
+	}
+
+	s:STATE_NENETSIA = {
+		region_state:K34 = {
+			create_pop = {
+				culture = russian
+				size = 9440
+			}
+			create_pop = {
+				culture = ugrian
+				size = 5084
+			}
+		}
+	}
+
+	s:STATE_NEVADA = {
+		region_state:L52 = {
+			create_pop = {
+				culture = anglo_american
+				size = 90780
+			}
+			create_pop = {
+				culture = german_american
+				size = 66979
+			}
+			create_pop = {
+				culture = spanish
+				size = 7924
+			}
+		}
+	}
+
+	s:STATE_NEWFOUNDLAND = {
+		region_state:K78 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 129585
+			}
+			create_pop = {
+				culture = irish
+				size = 8661
+			}
+			create_pop = {
+				culture = scottish
+				size = 2623
+			}
+		}
+	}
+
+	s:STATE_NEW_BRUNSWICK = {
+		region_state:K42 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 485777
+			}
+			create_pop = {
+				culture = franco_canadian
+				size = 25568
+			}
+		}
+	}
+
+	s:STATE_NEW_CASTILE = {
+		region_state:L28 = {
+			create_pop = {
+				culture = spanish
+				size = 577789
+			}
+		}
+	}
+
+	s:STATE_NEW_HAMPSHIRE = {
+		region_state:J83 = {
+			create_pop = {
+				culture = anglo_american
+				size = 16272
+			}
+			create_pop = {
+				culture = french
+				size = 3772
+			}
+			create_pop = {
+				culture = german_american
+				size = 4460
+			}
+		}
+		region_state:J84 = {
+			create_pop = {
+				culture = anglo_american
+				size = 5424
+			}
+			create_pop = {
+				culture = french
+				size = 1258
+			}
+			create_pop = {
+				culture = german_american
+				size = 1486
+			}
+		}
+		region_state:ZZZNEWHAMPSHIREWOOD = {
+			create_pop = {
+				culture = anglo_american
+				size = 332043
+			}
+			create_pop = {
+				culture = french
+				size = 76945
+			}
+			create_pop = {
+				culture = german_american
+				size = 91012
+			}
+		}
+	}
+
+	s:STATE_NEW_JERSEY = {
+		region_state:L94 = {
+			create_pop = {
+				culture = anglo_american
+				size = 384186
+			}
+			create_pop = {
+				culture = german_american
+				size = 163749
+			}
+			create_pop = {
+				culture = italian
+				size = 55856
+			}
+		}
+	}
+
+	s:STATE_NEW_MEXICO = {
+		region_state:K93 = {
+			create_pop = {
+				culture = anglo_american
+				size = 54649
+			}
+			create_pop = {
+				culture = german_american
+				size = 34542
+			}
+			create_pop = {
+				culture = spanish
+				size = 16661
+			}
+		}
+		region_state:ZZZNEWMEXICOFARM = {
+			create_pop = {
+				culture = anglo_american
+				size = 258139
+			}
+			create_pop = {
+				culture = german_american
+				size = 163163
+			}
+			create_pop = {
+				culture = spanish
+				size = 78698
+			}
+		}
+	}
+
+	s:STATE_NEW_SOUTH_WALES = {
+		region_state:M55 = {
+			create_pop = {
+				culture = australian
+				size = 2022069
+			}
+			create_pop = {
+				culture = irish
+				size = 17623
+			}
+			create_pop = {
+				culture = scottish
+				size = 8534
+			}
+		}
+		region_state:ZZZNEWSOUTHWALESMINE = {
+			create_pop = {
+				culture = australian
+				size = 1281167
+			}
+			create_pop = {
+				culture = irish
+				size = 11166
+			}
+			create_pop = {
+				culture = scottish
+				size = 5406
+			}
+		}
+	}
+
+	s:STATE_NEW_YORK = {
+		region_state:M58 = {
+			create_pop = {
+				culture = anglo_american
+				size = 273098
+			}
+			create_pop = {
+				culture = german_american
+				size = 328851
+			}
+			create_pop = {
+				culture = italian
+				size = 176689
+			}
+		}
+		region_state:ZZZNEWYORKFARM = {
+			create_pop = {
+				culture = anglo_american
+				size = 522839
+			}
+			create_pop = {
+				culture = german_american
+				size = 629576
+			}
+			create_pop = {
+				culture = italian
+				size = 338262
+			}
+		}
+	}
+
+	s:STATE_NGARI = {
+		region_state:L25 = {
+			create_pop = {
+				culture = han
+				size = 2105
+			}
+			create_pop = {
+				culture = hui
+				size = 2336
+			}
+			create_pop = {
+				culture = tibetan
+				size = 10099
+			}
+		}
+	}
+
+	s:STATE_NICARAGUA = {
+		region_state:K83 = {
+			create_pop = {
+				culture = british
+				size = 32121
+			}
+			create_pop = {
+				culture = german
+				size = 31086
+			}
+			create_pop = {
+				culture = nicaraguan
+				size = 268020
+			}
+		}
+	}
+
+	s:STATE_NIGER = {
+		region_state:K09 = {
+			create_pop = {
+				culture = african_arab
+				size = 27603
+			}
+			create_pop = {
+				culture = hausa
+				size = 67537
+			}
+			create_pop = {
+				culture = songhai
+				size = 25368
+			}
+			create_pop = {
+				culture = tuareg
+				size = 29812
+			}
+		}
+	}
+
+	s:STATE_NIGERIA = {
+		region_state:K89 = {
+			create_pop = {
+				culture = british
+				size = 244661
+			}
+			create_pop = {
+				culture = hausa
+				size = 394745
+			}
+			create_pop = {
+				culture = tiv
+				size = 266197
+			}
+		}
+		region_state:ZZZNIGERIAFARM = {
+			create_pop = {
+				culture = british
+				size = 460522
+			}
+			create_pop = {
+				culture = hausa
+				size = 743027
+			}
+			create_pop = {
+				culture = tiv
+				size = 501061
+			}
+		}
+	}
+
+	s:STATE_NIGER_DELTA = {
+		region_state:L79 = {
+			create_pop = {
+				culture = ibibio
+				size = 590469
+			}
+			create_pop = {
+				culture = ibo
+				size = 983581
+			}
+			create_pop = {
+				culture = ijaw
+				size = 527460
+			}
+		}
+	}
+
+	s:STATE_NINGXIA = {
+		region_state:J42 = {
+			create_pop = {
+				culture = han
+				size = 156512
+			}
+			create_pop = {
+				culture = hui
+				size = 66323
+			}
+			create_pop = {
+				culture = manchu
+				size = 998
+			}
+		}
+		region_state:J43 = {
+			create_pop = {
+				culture = han
+				size = 3260
+			}
+			create_pop = {
+				culture = hui
+				size = 1381
+			}
+			create_pop = {
+				culture = manchu
+				size = 21
+			}
+		}
+		region_state:ZZZNINGXIAWOOD = {
+			create_pop = {
+				culture = han
+				size = 361169
+			}
+			create_pop = {
+				culture = hui
+				size = 153048
+			}
+			create_pop = {
+				culture = manchu
+				size = 2303
+			}
+		}
+	}
+
+	s:STATE_NIZHNY_NOVGOROD = {
+		region_state:L66 = {
+			create_pop = {
+				culture = russian
+				size = 25178
+			}
+			create_pop = {
+				culture = ugrian
+				size = 646
+			}
+		}
+	}
+
+	s:STATE_NORMANDY = {
+		region_state:L18 = {
+			create_pop = {
+				culture = french
+				size = 148985
+			}
+		}
+	}
+
+	s:STATE_NORRLAND = {
+		region_state:K11 = {
+			create_pop = {
+				culture = swedish
+				size = 62685
+			}
+		}
+	}
+
+	s:STATE_NORTHERN_ANHUI = {
+		region_state:L11 = {
+			create_pop = {
+				culture = han
+				size = 1561150
+			}
+		}
+	}
+
+	s:STATE_NORTHERN_BALUCHISTAN = {
+		region_state:L06 = {
+			create_pop = {
+				culture = anglo_indian
+				size = 3845
+			}
+			create_pop = {
+				culture = baluchi
+				size = 76265
+			}
+			create_pop = {
+				culture = panjabi
+				size = 40163
+			}
+		}
+	}
+
+	s:STATE_NORTHERN_CAPE = {
+		region_state:L30 = {
+			create_pop = {
+				culture = anglo_african
+				size = 140457
+			}
+			create_pop = {
+				culture = boer
+				size = 103608
+			}
+			create_pop = {
+				culture = tswana
+				size = 166821
+			}
+		}
+	}
+
+	s:STATE_NORTHERN_MANCHURIA = {
+		region_state:L00 = {
+			create_pop = {
+				culture = han
+				size = 1256055
+			}
+			create_pop = {
+				culture = korean
+				size = 25177
+			}
+			create_pop = {
+				culture = manchu
+				size = 110657
+			}
+		}
+	}
+
+	s:STATE_NORTHERN_NORWAY = {
+		region_state:K11 = {
+			create_pop = {
+				culture = norwegian
+				size = 54673
+			}
+		}
+	}
+
+	s:STATE_NORTHERN_TERRITORY = {
+		region_state:K48 = {
+			create_pop = {
+				culture = australian
+				size = 22214
+			}
+		}
+	}
+
+	s:STATE_NORTHERN_THRACE = {
+		region_state:L92 = {
+			create_pop = {
+				culture = bulgarian
+				size = 184959
+			}
+			create_pop = {
+				culture = greek
+				size = 1390
+			}
+		}
+	}
+
+	s:STATE_NORTHERN_TRANSYLVANIA = {
+		region_state:H18 = {
+			create_pop = {
+				culture = german
+				size = 17042
+			}
+			create_pop = {
+				culture = hungarian
+				size = 73996
+			}
+			create_pop = {
+				culture = romanian
+				size = 35191
+			}
+		}
+	}
+
+	s:STATE_NORTHWEST_TERRITORIES = {
+		region_state:M32 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 68417
+			}
+		}
+		region_state:M33 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 20
+			}
+		}
+		region_state:M34 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 20
+			}
+		}
+		region_state:M35 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 20
+			}
+		}
+	}
+
+	s:STATE_NORTH_ANGOLA = {
+		region_state:M62 = {
+			create_pop = {
+				culture = bakongo
+				size = 127634
+			}
+			create_pop = {
+				culture = bambundu
+				size = 178992
+			}
+			create_pop = {
+				culture = ovimbundu
+				size = 244124
+			}
+		}
+		region_state:M64 = {
+			create_pop = {
+				culture = bakongo
+				size = 15955
+			}
+			create_pop = {
+				culture = bambundu
+				size = 22373
+			}
+			create_pop = {
+				culture = ovimbundu
+				size = 30515
+			}
+		}
+		region_state:ZZZNORTHANGOLACITY = {
+			create_pop = {
+				culture = bakongo
+				size = 301070
+			}
+			create_pop = {
+				culture = bambundu
+				size = 422229
+			}
+			create_pop = {
+				culture = ovimbundu
+				size = 575868
+			}
+		}
+	}
+
+	s:STATE_NORTH_BORNEO = {
+		region_state:L86 = {
+			create_pop = {
+				culture = han
+				size = 107088
+			}
+			create_pop = {
+				culture = malay
+				size = 275367
+			}
+		}
+	}
+
+	s:STATE_NORTH_CAMEROON = {
+		region_state:L79 = {
+			create_pop = {
+				culture = bamilek
+				size = 321648
+			}
+			create_pop = {
+				culture = equatorial_bantu
+				size = 127215
+			}
+			create_pop = {
+				culture = fulbe
+				size = 143906
+			}
+		}
+	}
+
+	s:STATE_NORTH_CAROLINA = {
+		region_state:L29 = {
+			create_pop = {
+				culture = afro_american
+				size = 5757
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 375009
+			}
+			create_pop = {
+				culture = german_american
+				size = 171042
+			}
+			create_pop = {
+				culture = irish
+				size = 7907
+			}
+		}
+	}
+
+	s:STATE_NORTH_CAUCASUS = {
+		region_state:K62 = {
+			create_pop = {
+				culture = north_caucasian
+				size = 54501
+			}
+			create_pop = {
+				culture = russian
+				size = 101215
+			}
+		}
+	}
+
+	s:STATE_NORTH_DAKOTA = {
+		region_state:L71 = {
+			create_pop = {
+				culture = anglo_american
+				size = 10951
+			}
+			create_pop = {
+				culture = german_american
+				size = 30627
+			}
+		}
+	}
+
+	s:STATE_NORTH_ISLAND = {
+		region_state:WNZ = {
+			create_pop = {
+				culture = irish
+				size = 17856
+			}
+			create_pop = {
+				culture = maori
+				size = 76749
+			}
+			create_pop = {
+				culture = new_zealander
+				size = 5229040
+			}
+			create_pop = {
+				culture = scottish
+				size = 9433
+			}
+		}
+	}
+
+	s:STATE_NORTH_MADAGASCAR = {
+		region_state:WMG = {
+			create_pop = {
+				culture = comorian
+				size = 86960
+			}
+			create_pop = {
+				culture = french
+				size = 266387
+			}
+			create_pop = {
+				culture = malagasy
+				size = 1469795
+			}
+		}
+	}
+
+	s:STATE_NORTH_RHINE = {
+		region_state:K18 = {
+			create_pop = {
+				culture = british
+				size = 402
+			}
+			create_pop = {
+				culture = german
+				size = 304706
+			}
+		}
+	}
+
+	s:STATE_NORTH_SUMATRA = {
+		region_state:L43 = {
+			create_pop = {
+				culture = dutch
+				size = 45523
+			}
+			create_pop = {
+				culture = malay
+				size = 193208
+			}
+			create_pop = {
+				culture = sumatran
+				size = 39909
+			}
+		}
+	}
+
+	s:STATE_NOVGOROD = {
+		region_state:M30 = {
+			create_pop = {
+				culture = russian
+				size = 116124
+			}
+			create_pop = {
+				culture = ugrian
+				size = 2977
+			}
+		}
+	}
+
+	s:STATE_NUNAVUT = {
+		region_state:N12 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 70233
+			}
+		}
+		region_state:N13 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 561
+			}
+		}
+		region_state:N14 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 149
+			}
+		}
+		region_state:N15 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 56
+			}
+		}
+		region_state:N16 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 20
+			}
+		}
+		region_state:N17 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 37
+			}
+		}
+		region_state:N18 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 299
+			}
+		}
+		region_state:N19 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 20
+			}
+		}
+		region_state:N20 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 20
+			}
+		}
+		region_state:N21 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 20
+			}
+		}
+		region_state:N22 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 37
+			}
+		}
+		region_state:N23 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 20
+			}
+		}
+		region_state:N24 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 20
+			}
+		}
+		region_state:N25 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 20
+			}
+		}
+	}
+
+	s:STATE_OAXACA = {
+		region_state:J44 = {
+			create_pop = {
+				culture = mexican
+				size = 540897
+			}
+			create_pop = {
+				culture = spanish
+				size = 60101
+			}
+		}
+		region_state:J45 = {
+			create_pop = {
+				culture = mexican
+				size = 11552
+			}
+			create_pop = {
+				culture = spanish
+				size = 1284
+			}
+		}
+	}
+
+	s:STATE_OB = {
+		region_state:K34 = {
+			create_pop = {
+				culture = russian
+				size = 60392
+			}
+			create_pop = {
+				culture = ugrian
+				size = 10026
+			}
+		}
+	}
+
+	s:STATE_OHIO = {
+		region_state:L94 = {
+			create_pop = {
+				culture = anglo_american
+				size = 260511
+			}
+			create_pop = {
+				culture = german_american
+				size = 349249
+			}
+			create_pop = {
+				culture = irish
+				size = 14054
+			}
+		}
+	}
+
+	s:STATE_OKHOTSK = {
+		region_state:N91 = {
+			create_pop = {
+				culture = russian
+				size = 3019
+			}
+			create_pop = {
+				culture = yakut
+				size = 567
+			}
+		}
+		region_state:ZZZOKHOTSKPORT = {
+			create_pop = {
+				culture = russian
+				size = 147350
+			}
+			create_pop = {
+				culture = yakut
+				size = 27650
+			}
+		}
+	}
+
+	s:STATE_OKLAHOMA = {
+		region_state:L96 = {
+			create_pop = {
+				culture = anglo_american
+				size = 38572
+			}
+			create_pop = {
+				culture = german_american
+				size = 3839
+			}
+		}
+	}
+
+	s:STATE_OLD_CASTILE = {
+		region_state:N03 = {
+			create_pop = {
+				culture = spanish
+				size = 70170
+			}
+		}
+		region_state:N04 = {
+			create_pop = {
+				culture = spanish
+				size = 4385
+			}
+		}
+		region_state:ZZZOLDCASTILEWOOD = {
+			create_pop = {
+				culture = spanish
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_OMAN = {
+		region_state:L60 = {
+			create_pop = {
+				culture = arab
+				size = 250615
+			}
+			create_pop = {
+				culture = british
+				size = 3320
+			}
+		}
+	}
+
+	s:STATE_ONTARIO = {
+		region_state:L71 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 675383
+			}
+			create_pop = {
+				culture = german
+				size = 42740
+			}
+			create_pop = {
+				culture = italian
+				size = 16791
+			}
+		}
+	}
+
+	s:STATE_ORAN = {
+		region_state:L17 = {
+			create_pop = {
+				culture = african_arab
+				size = 545872
+			}
+			create_pop = {
+				culture = french
+				size = 527
+			}
+		}
+	}
+
+	s:STATE_OREGON = {
+		region_state:N76 = {
+			create_pop = {
+				culture = anglo_american
+				size = 92883
+			}
+			create_pop = {
+				culture = german_american
+				size = 117775
+			}
+		}
+		region_state:ZZZOREGONMINE = {
+			create_pop = {
+				culture = anglo_american
+				size = 220459
+			}
+			create_pop = {
+				culture = german_american
+				size = 279541
+			}
+		}
+	}
+
+	s:STATE_ORISSA = {
+		region_state:L57 = {
+			create_pop = {
+				culture = hindustani
+				size = 630671
+			}
+			create_pop = {
+				culture = oriya
+				size = 823203
+			}
+		}
+	}
+
+	s:STATE_ORLEANS = {
+		region_state:K61 = {
+			create_pop = {
+				culture = french
+				size = 181541
+			}
+		}
+	}
+
+	s:STATE_OROMIA = {
+		region_state:J92 = {
+			create_pop = {
+				culture = amhara
+				size = 226503
+			}
+			create_pop = {
+				culture = oromo
+				size = 1476500
+			}
+			create_pop = {
+				culture = somali
+				size = 34057
+			}
+		}
+		region_state:J93 = {
+			create_pop = {
+				culture = amhara
+				size = 11615
+			}
+			create_pop = {
+				culture = oromo
+				size = 75717
+			}
+			create_pop = {
+				culture = somali
+				size = 1748
+			}
+		}
+		region_state:ZZZOROMIACITY = {
+			create_pop = {
+				culture = amhara
+				size = 358585
+			}
+			create_pop = {
+				culture = oromo
+				size = 2337500
+			}
+			create_pop = {
+				culture = somali
+				size = 53915
+			}
+		}
+	}
+
+	s:STATE_ORYOL = {
+		region_state:M37 = {
+			create_pop = {
+				culture = byelorussian
+				size = 12291
+			}
+			create_pop = {
+				culture = russian
+				size = 159432
+			}
+		}
+		region_state:M38 = {
+			create_pop = {
+				culture = byelorussian
+				size = 236
+			}
+			create_pop = {
+				culture = russian
+				size = 3059
+			}
+		}
+		region_state:ZZZORYOLCITY = {
+			create_pop = {
+				culture = byelorussian
+				size = 12525
+			}
+			create_pop = {
+				culture = russian
+				size = 162475
+			}
+		}
+	}
+
+	s:STATE_OSTROBOTHNIA = {
+		region_state:L72 = {
+			create_pop = {
+				culture = finnish
+				size = 70335
+			}
+			create_pop = {
+				culture = swedish
+				size = 1564
+			}
+		}
+	}
+
+	s:STATE_OULU = {
+		region_state:M12 = {
+			create_pop = {
+				culture = finnish
+				size = 117613
+			}
+			create_pop = {
+				culture = swedish
+				size = 3895
+			}
+		}
+		region_state:ZZZOULUPORT = {
+			create_pop = {
+				culture = finnish
+				size = 200482
+			}
+			create_pop = {
+				culture = swedish
+				size = 6638
+			}
+		}
+	}
+
+	s:STATE_OUTER_HAUSALAND = {
+		region_state:K09 = {
+			create_pop = {
+				culture = fulbe
+				size = 116663
+			}
+			create_pop = {
+				culture = hausa
+				size = 678865
+			}
+			create_pop = {
+				culture = songhai
+				size = 264483
+			}
+		}
+	}
+
+	s:STATE_OUTER_MANCHURIA = {
+		region_state:N87 = {
+			create_pop = {
+				culture = russian
+				size = 240352
+			}
+		}
+	}
+
+	s:STATE_PALESTINE = {
+		region_state:K08 = {
+			create_pop = {
+				culture = jew
+				size = 687847
+			}
+		}
+	}
+
+	s:STATE_PANAMA = {
+		region_state:K94 = {
+			create_pop = {
+				culture = british
+				size = 53811
+			}
+			create_pop = {
+				culture = panamanian
+				size = 271959
+			}
+			create_pop = {
+				culture = spanish
+				size = 120709
+			}
+		}
+		region_state:K95 = {
+			create_pop = {
+				culture = british
+				size = 5572
+			}
+			create_pop = {
+				culture = panamanian
+				size = 28159
+			}
+			create_pop = {
+				culture = spanish
+				size = 12498
+			}
+		}
+	}
+
+	s:STATE_PARA = {
+		region_state:L26 = {
+			create_pop = {
+				culture = brazilian
+				size = 349867
+			}
+			create_pop = {
+				culture = british
+				size = 95510
+			}
+			create_pop = {
+				culture = german
+				size = 79772
+			}
+		}
+	}
+
+	s:STATE_PARAIBA = {
+		region_state:L19 = {
+			create_pop = {
+				culture = brazilian
+				size = 169721
+			}
+			create_pop = {
+				culture = german
+				size = 32656
+			}
+			create_pop = {
+				culture = portuguese
+				size = 22999
+			}
+		}
+	}
+
+	s:STATE_PARANA = {
+		region_state:L82 = {
+			create_pop = {
+				culture = brazilian
+				size = 408209
+			}
+			create_pop = {
+				culture = german
+				size = 92449
+			}
+			create_pop = {
+				culture = portuguese
+				size = 81382
+			}
+		}
+	}
+
+	s:STATE_PASHTUNISTAN = {
+		region_state:L03 = {
+			create_pop = {
+				culture = anglo_indian
+				size = 11279
+			}
+			create_pop = {
+				culture = panjabi
+				size = 475246
+			}
+			create_pop = {
+				culture = pashtun
+				size = 868283
+			}
+		}
+	}
+
+	s:STATE_PASTAZA = {
+		region_state:M09 = {
+			create_pop = {
+				culture = peruvian
+				size = 73994
+			}
+			create_pop = {
+				culture = quechua
+				size = 14147
+			}
+			create_pop = {
+				culture = spanish
+				size = 13640
+			}
+		}
+		region_state:ZZZPASTAZACITY = {
+			create_pop = {
+				culture = peruvian
+				size = 130351
+			}
+			create_pop = {
+				culture = quechua
+				size = 24922
+			}
+			create_pop = {
+				culture = spanish
+				size = 24026
+			}
+		}
+	}
+
+	s:STATE_PATAGONIA = {
+		region_state:WPT = {
+			create_pop = {
+				culture = german
+				size = 204685
+			}
+			create_pop = {
+				culture = italian
+				size = 1126576
+			}
+			create_pop = {
+				culture = spanish
+				size = 280434
+			}
+		}
+	}
+
+	s:STATE_PEGU = {
+		region_state:K00 = {
+			create_pop = {
+				culture = burmese
+				size = 833053
+			}
+			create_pop = {
+				culture = karen
+				size = 167514
+			}
+		}
+	}
+
+	s:STATE_PELOPONNESE = {
+		region_state:L37 = {
+			create_pop = {
+				culture = greek
+				size = 48517
+			}
+		}
+	}
+
+	s:STATE_PENNSYLVANIA = {
+		region_state:L94 = {
+			create_pop = {
+				culture = afro_american
+				size = 31061
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 278084
+			}
+			create_pop = {
+				culture = german_american
+				size = 368890
+			}
+			create_pop = {
+				culture = italian
+				size = 5172
+			}
+		}
+	}
+
+	s:STATE_PERM = {
+		region_state:M61 = {
+			create_pop = {
+				culture = russian
+				size = 175079
+			}
+			create_pop = {
+				culture = ugrian
+				size = 10190
+			}
+		}
+		region_state:ZZZPERMMINE = {
+			create_pop = {
+				culture = russian
+				size = 304201
+			}
+			create_pop = {
+				culture = ugrian
+				size = 17705
+			}
+		}
+	}
+
+	s:STATE_PERNAMBUCO = {
+		region_state:L19 = {
+			create_pop = {
+				culture = brazilian
+				size = 328231
+			}
+			create_pop = {
+				culture = german
+				size = 63155
+			}
+			create_pop = {
+				culture = portuguese
+				size = 44476
+			}
+		}
+		region_state:ZZZPERNAMBUCOPORT = {
+			create_pop = {
+				culture = brazilian
+				size = 301224
+			}
+			create_pop = {
+				culture = german
+				size = 57959
+			}
+			create_pop = {
+				culture = portuguese
+				size = 40817
+			}
+		}
+	}
+
+	s:STATE_PERSIAN_KURDISTAN = {
+		region_state:K84 = {
+			create_pop = {
+				culture = kurdish
+				size = 24551
+			}
+			create_pop = {
+				culture = persian
+				size = 150807
+			}
+		}
+	}
+
+	s:STATE_PIAUI = {
+		region_state:L19 = {
+			create_pop = {
+				culture = brazilian
+				size = 132076
+			}
+			create_pop = {
+				culture = german
+				size = 25413
+			}
+			create_pop = {
+				culture = portuguese
+				size = 17897
+			}
+		}
+	}
+
+	s:STATE_PICARDY = {
+		region_state:L18 = {
+			create_pop = {
+				culture = french
+				size = 158445
+			}
+		}
+	}
+
+	s:STATE_PIEDMONT = {
+		region_state:J55 = {
+			create_pop = {
+				culture = french
+				size = 8860
+			}
+			create_pop = {
+				culture = italian
+				size = 1063805
+			}
+		}
+		region_state:J56 = {
+			create_pop = {
+				culture = french
+				size = 374
+			}
+			create_pop = {
+				culture = italian
+				size = 44902
+			}
+		}
+		region_state:J57 = {
+			create_pop = {
+				culture = french
+				size = 748
+			}
+			create_pop = {
+				culture = italian
+				size = 89804
+			}
+		}
+	}
+
+	s:STATE_POITOU = {
+		region_state:J99 = {
+			create_pop = {
+				culture = french
+				size = 279373
+			}
+		}
+	}
+
+	s:STATE_POMERANIA = {
+		region_state:L05 = {
+			create_pop = {
+				culture = polish
+				size = 229188
+			}
+		}
+	}
+
+	s:STATE_POSEN = {
+		region_state:N39 = {
+			create_pop = {
+				culture = polish
+				size = 74098
+			}
+		}
+		region_state:ZZZPOSENWOOD = {
+			create_pop = {
+				culture = polish
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_POTOSI = {
+		region_state:K14 = {
+			create_pop = {
+				culture = bolivian
+				size = 18110
+			}
+			create_pop = {
+				culture = quechua
+				size = 50308
+			}
+			create_pop = {
+				culture = spanish
+				size = 8979
+			}
+		}
+	}
+
+	s:STATE_PROVENCE = {
+		region_state:N95 = {
+			create_pop = {
+				culture = arab
+				size = 2251
+			}
+			create_pop = {
+				culture = french
+				size = 551742
+			}
+		}
+	}
+
+	s:STATE_PSKOV = {
+		region_state:L55 = {
+			create_pop = {
+				culture = russian
+				size = 16785
+			}
+			create_pop = {
+				culture = ugrian
+				size = 431
+			}
+		}
+	}
+
+	s:STATE_PUERTO_RICO = {
+		region_state:L78 = {
+			create_pop = {
+				culture = anglo_american
+				size = 26410
+			}
+			create_pop = {
+				culture = french
+				size = 10992
+			}
+			create_pop = {
+				culture = spanish
+				size = 105640
+			}
+		}
+	}
+
+	s:STATE_PUNJAB = {
+		region_state:L03 = {
+			create_pop = {
+				culture = anglo_indian
+				size = 411494
+			}
+			create_pop = {
+				culture = hindustani
+				size = 465069
+			}
+			create_pop = {
+				culture = panjabi
+				size = 4593356
+			}
+		}
+	}
+
+	s:STATE_PYONGYANG = {
+		region_state:L69 = {
+			create_pop = {
+				culture = korean
+				size = 876205
+			}
+		}
+	}
+
+	s:STATE_QINGHAI = {
+		region_state:L25 = {
+			create_pop = {
+				culture = han
+				size = 142912
+			}
+			create_pop = {
+				culture = hui
+				size = 45831
+			}
+			create_pop = {
+				culture = tibetan
+				size = 70141
+			}
+		}
+	}
+
+	s:STATE_QUEBEC = {
+		region_state:N41 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 792801
+			}
+			create_pop = {
+				culture = franco_canadian
+				size = 148193
+			}
+			create_pop = {
+				culture = italian
+				size = 11938
+			}
+		}
+		region_state:N42 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 1257
+			}
+			create_pop = {
+				culture = franco_canadian
+				size = 235
+			}
+			create_pop = {
+				culture = italian
+				size = 20
+			}
+		}
+		region_state:N43 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 1257
+			}
+			create_pop = {
+				culture = franco_canadian
+				size = 235
+			}
+			create_pop = {
+				culture = italian
+				size = 20
+			}
+		}
+		region_state:N44 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 1257
+			}
+			create_pop = {
+				culture = franco_canadian
+				size = 235
+			}
+			create_pop = {
+				culture = italian
+				size = 20
+			}
+		}
+		region_state:N45 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 1257
+			}
+			create_pop = {
+				culture = franco_canadian
+				size = 235
+			}
+			create_pop = {
+				culture = italian
+				size = 20
+			}
+		}
+		region_state:N46 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 1257
+			}
+			create_pop = {
+				culture = franco_canadian
+				size = 235
+			}
+			create_pop = {
+				culture = italian
+				size = 20
+			}
+		}
+		region_state:ZZZQUEBECWOOD = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 1321617
+			}
+			create_pop = {
+				culture = franco_canadian
+				size = 247042
+			}
+			create_pop = {
+				culture = italian
+				size = 19899
+			}
+		}
+	}
+
+	s:STATE_QUEENSLAND = {
+		region_state:ZZZQUEENSLAND = {
+			create_pop = {
+				culture = australian
+				size = 4250464
+			}
+		}
+	}
+
+	s:STATE_QUETTA = {
+		region_state:M80 = {
+			create_pop = {
+				culture = anglo_indian
+				size = 1649
+			}
+			create_pop = {
+				culture = baluchi
+				size = 32684
+			}
+			create_pop = {
+				culture = panjabi
+				size = 17212
+			}
+		}
+		region_state:ZZZQUETTACITY = {
+			create_pop = {
+				culture = anglo_indian
+				size = 5593
+			}
+			create_pop = {
+				culture = baluchi
+				size = 110968
+			}
+			create_pop = {
+				culture = panjabi
+				size = 58439
+			}
+		}
+	}
+
+	s:STATE_RAJPUTANA = {
+		region_state:J36 = {
+			create_pop = {
+				culture = rajput
+				size = 2069008
+			}
+			create_pop = {
+				culture = sindi
+				size = 140441
+			}
+		}
+		region_state:ZZZRAJPUTANAWOOD = {
+			create_pop = {
+				culture = rajput
+				size = 2575201
+			}
+			create_pop = {
+				culture = sindi
+				size = 174799
+			}
+		}
+	}
+
+	s:STATE_RHINELAND = {
+		region_state:K87 = {
+			create_pop = {
+				culture = french
+				size = 386
+			}
+			create_pop = {
+				culture = german
+				size = 127099
+			}
+		}
+	}
+
+	s:STATE_RHODE_ISLAND = {
+		region_state:L13 = {
+			create_pop = {
+				culture = anglo_american
+				size = 58565
+			}
+		}
+	}
+
+	s:STATE_RHONE = {
+		region_state:N83 = {
+			create_pop = {
+				culture = french
+				size = 566588
+			}
+		}
+		region_state:N84 = {
+			create_pop = {
+				culture = french
+				size = 24580
+			}
+		}
+	}
+
+	s:STATE_RIFT_VALLEY = {
+		region_state:K71 = {
+			create_pop = {
+				culture = kikuyu
+				size = 625713
+			}
+			create_pop = {
+				culture = luo
+				size = 282553
+			}
+			create_pop = {
+				culture = maasai
+				size = 384786
+			}
+		}
+	}
+
+	s:STATE_RIGA = {
+		region_state:L55 = {
+			create_pop = {
+				culture = latvian
+				size = 49503
+			}
+			create_pop = {
+				culture = russian
+				size = 5257
+			}
+		}
+	}
+
+	s:STATE_RIO_DE_JANEIRO = {
+		region_state:L02 = {
+			create_pop = {
+				culture = brazilian
+				size = 771000
+			}
+			create_pop = {
+				culture = german
+				size = 172073
+			}
+			create_pop = {
+				culture = portuguese
+				size = 91909
+			}
+		}
+	}
+
+	s:STATE_RIO_GRANDE = {
+		region_state:L22 = {
+			create_pop = {
+				culture = german
+				size = 119688
+			}
+			create_pop = {
+				culture = mexican
+				size = 149608
+			}
+			create_pop = {
+				culture = spanish
+				size = 306698
+			}
+		}
+	}
+
+	s:STATE_RIO_GRANDE_DO_NORTE = {
+		region_state:M95 = {
+			create_pop = {
+				culture = brazilian
+				size = 14090
+			}
+			create_pop = {
+				culture = german
+				size = 2711
+			}
+			create_pop = {
+				culture = portuguese
+				size = 1910
+			}
+		}
+		region_state:M96 = {
+			create_pop = {
+				culture = brazilian
+				size = 14090
+			}
+			create_pop = {
+				culture = german
+				size = 2711
+			}
+			create_pop = {
+				culture = portuguese
+				size = 1910
+			}
+		}
+		region_state:M97 = {
+			create_pop = {
+				culture = brazilian
+				size = 14090
+			}
+			create_pop = {
+				culture = german
+				size = 2711
+			}
+			create_pop = {
+				culture = portuguese
+				size = 1910
+			}
+		}
+		region_state:M98 = {
+			create_pop = {
+				culture = brazilian
+				size = 14090
+			}
+			create_pop = {
+				culture = german
+				size = 2711
+			}
+			create_pop = {
+				culture = portuguese
+				size = 1910
+			}
+		}
+		region_state:ZZZRIOGRANDEDONORTEPORT = {
+			create_pop = {
+				culture = brazilian
+				size = 208108
+			}
+			create_pop = {
+				culture = german
+				size = 40042
+			}
+			create_pop = {
+				culture = portuguese
+				size = 28199
+			}
+		}
+	}
+
+	s:STATE_RIO_GRANDE_DO_SUL = {
+		region_state:L84 = {
+			create_pop = {
+				culture = brazilian
+				size = 154642
+			}
+			create_pop = {
+				culture = british
+				size = 112457
+			}
+			create_pop = {
+				culture = german
+				size = 74607
+			}
+			create_pop = {
+				culture = portuguese
+				size = 168126
+			}
+		}
+	}
+
+	s:STATE_RIO_NEGRO = {
+		region_state:K14 = {
+			create_pop = {
+				culture = german
+				size = 17431
+			}
+			create_pop = {
+				culture = italian
+				size = 95934
+			}
+			create_pop = {
+				culture = spanish
+				size = 23880
+			}
+		}
+	}
+
+	s:STATE_ROMAGNA = {
+		region_state:L80 = {
+			create_pop = {
+				culture = italian
+				size = 139219
+			}
+		}
+	}
+
+	s:STATE_ROSTOV = {
+		region_state:K62 = {
+			create_pop = {
+				culture = russian
+				size = 273709
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 2670
+			}
+		}
+	}
+
+	s:STATE_RUHR = {
+		region_state:ZZZRUHRCITY = {
+			create_pop = {
+				culture = british
+				size = 658
+			}
+			create_pop = {
+				culture = german
+				size = 499342
+			}
+		}
+	}
+
+	s:STATE_RUTHENIA = {
+		region_state:K76 = {
+			create_pop = {
+				culture = ukrainian
+				size = 26295
+			}
+		}
+	}
+
+	s:STATE_RYAZAN = {
+		region_state:M00 = {
+			create_pop = {
+				culture = german
+				size = 1639
+			}
+			create_pop = {
+				culture = russian
+				size = 628576
+			}
+		}
+		region_state:ZZZRYAZANFARM = {
+			create_pop = {
+				culture = german
+				size = 3396
+			}
+			create_pop = {
+				culture = russian
+				size = 1302919
+			}
+		}
+	}
+
+	s:STATE_RYUKYU_ISLANDS = {
+		region_state:K47 = {
+			create_pop = {
+				culture = french
+				size = 1022
+			}
+			create_pop = {
+				culture = japanese
+				size = 75615
+			}
+			create_pop = {
+				culture = new_zealander
+				size = 88
+			}
+		}
+	}
+
+	s:STATE_SAHARA = {
+		region_state:L17 = {
+			create_pop = {
+				culture = african_arab
+				size = 31778
+			}
+		}
+	}
+
+	s:STATE_SAKHALIN = {
+		region_state:N66 = {
+			create_pop = {
+				culture = russian
+				size = 1429
+			}
+		}
+		region_state:N67 = {
+			create_pop = {
+				culture = russian
+				size = 10006
+			}
+		}
+		region_state:N68 = {
+			create_pop = {
+				culture = russian
+				size = 84153
+			}
+		}
+		region_state:N69 = {
+			create_pop = {
+				culture = russian
+				size = 1429
+			}
+		}
+		region_state:N70 = {
+			create_pop = {
+				culture = russian
+				size = 1429
+			}
+		}
+		region_state:N71 = {
+			create_pop = {
+				culture = russian
+				size = 2858
+			}
+		}
+		region_state:N72 = {
+			create_pop = {
+				culture = russian
+				size = 1429
+			}
+		}
+		region_state:ZZZSAKHALINMINE = {
+			create_pop = {
+				culture = russian
+				size = 175000
+			}
+		}
+	}
+
+	s:STATE_SAMARA = {
+		region_state:L24 = {
+			create_pop = {
+				culture = russian
+				size = 817657
+			}
+		}
+	}
+
+	s:STATE_SANTA_CATARINA = {
+		region_state:L84 = {
+			create_pop = {
+				culture = brazilian
+				size = 193592
+			}
+			create_pop = {
+				culture = german
+				size = 52665
+			}
+			create_pop = {
+				culture = portuguese
+				size = 103842
+			}
+		}
+	}
+
+	s:STATE_SANTA_CRUZ = {
+		region_state:L15 = {
+			create_pop = {
+				culture = bolivian
+				size = 169705
+			}
+			create_pop = {
+				culture = brazilian
+				size = 2972
+			}
+			create_pop = {
+				culture = quechua
+				size = 29123
+			}
+			create_pop = {
+				culture = spanish
+				size = 27026
+			}
+		}
+	}
+
+	s:STATE_SANTA_FE = {
+		region_state:L82 = {
+			create_pop = {
+				culture = german
+				size = 33750
+			}
+			create_pop = {
+				culture = italian
+				size = 176715
+			}
+			create_pop = {
+				culture = spanish
+				size = 46238
+			}
+		}
+	}
+
+	s:STATE_SANTIAGO = {
+		region_state:H06 = {
+			create_pop = {
+				culture = british
+				size = 15601
+			}
+			create_pop = {
+				culture = chilean
+				size = 353625
+			}
+			create_pop = {
+				culture = german
+				size = 276407
+			}
+		}
+		region_state:H07 = {
+			create_pop = {
+				culture = british
+				size = 474
+			}
+			create_pop = {
+				culture = chilean
+				size = 10715
+			}
+			create_pop = {
+				culture = german
+				size = 8375
+			}
+		}
+		region_state:ZZZSANTIAGOWOOD = {
+			create_pop = {
+				culture = british
+				size = 30255
+			}
+			create_pop = {
+				culture = chilean
+				size = 685796
+			}
+			create_pop = {
+				culture = german
+				size = 536046
+			}
+		}
+	}
+
+	s:STATE_SANTO_DOMINGO = {
+		region_state:L56 = {
+			create_pop = {
+				culture = british
+				size = 13058
+			}
+			create_pop = {
+				culture = german
+				size = 55490
+			}
+			create_pop = {
+				culture = spanish
+				size = 473847
+			}
+		}
+	}
+
+	s:STATE_SAN_SALVADOR = {
+		region_state:K85 = {
+			create_pop = {
+				culture = salvadoran
+				size = 246879
+			}
+			create_pop = {
+				culture = spanish
+				size = 27431
+			}
+		}
+	}
+
+	s:STATE_SAO_PAULO = {
+		region_state:L82 = {
+			create_pop = {
+				culture = brazilian
+				size = 1030401
+			}
+			create_pop = {
+				culture = german
+				size = 223931
+			}
+			create_pop = {
+				culture = portuguese
+				size = 197123
+			}
+		}
+		region_state:ZZZSAOPAULOCITY = {
+			create_pop = {
+				culture = brazilian
+				size = 515200
+			}
+			create_pop = {
+				culture = german
+				size = 111965
+			}
+			create_pop = {
+				culture = portuguese
+				size = 98562
+			}
+		}
+	}
+
+	s:STATE_SARDINIA = {
+		region_state:N05 = {
+			create_pop = {
+				culture = italian
+				size = 32663
+			}
+		}
+		region_state:ZZZSARDINIAFARM = {
+			create_pop = {
+				culture = italian
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_SARIWON = {
+		region_state:L69 = {
+			create_pop = {
+				culture = korean
+				size = 412735
+			}
+		}
+	}
+
+	s:STATE_SASKATCHEWAN = {
+		region_state:J14 = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 86722
+			}
+		}
+		region_state:ZZZSASKATCHEWANCITY = {
+			create_pop = {
+				culture = anglo_canadian
+				size = 175000
+			}
+		}
+	}
+
+	s:STATE_SAVOY = {
+		region_state:ZZZSAVOYFARM = {
+			create_pop = {
+				culture = french
+				size = 492668
+			}
+			create_pop = {
+				culture = italian
+				size = 7332
+			}
+		}
+	}
+
+	s:STATE_SAXONY = {
+		region_state:N01 = {
+			create_pop = {
+				culture = german
+				size = 95249
+			}
+		}
+		region_state:N02 = {
+			create_pop = {
+				culture = german
+				size = 190498
+			}
+		}
+		region_state:ZZZSAXONYMINE = {
+			create_pop = {
+				culture = german
+				size = 859656
+			}
+		}
+	}
+
+	s:STATE_SCANIA = {
+		region_state:L47 = {
+			create_pop = {
+				culture = swedish
+				size = 92047
+			}
+		}
+	}
+
+	s:STATE_SCHLESWIG_HOLSTEIN = {
+		region_state:ZZZSCHLESWIGHOLSTEINFARM = {
+			create_pop = {
+				culture = danish
+				size = 5788
+			}
+			create_pop = {
+				culture = german
+				size = 601304
+			}
+		}
+	}
+
+	s:STATE_SEMIRECHE = {
+		region_state:L70 = {
+			create_pop = {
+				culture = kazak
+				size = 55505
+			}
+			create_pop = {
+				culture = russian
+				size = 27093
+			}
+		}
+	}
+
+	s:STATE_SEMNAN = {
+		region_state:L42 = {
+			create_pop = {
+				culture = persian
+				size = 418936
+			}
+		}
+	}
+
+	s:STATE_SENEGAL = {
+		region_state:J30 = {
+			create_pop = {
+				culture = french
+				size = 199885
+			}
+			create_pop = {
+				culture = mande
+				size = 272278
+			}
+			create_pop = {
+				culture = wolof
+				size = 452213
+			}
+		}
+		region_state:ZZZSENEGALPORT = {
+			create_pop = {
+				culture = french
+				size = 374861
+			}
+			create_pop = {
+				culture = mande
+				size = 510630
+			}
+			create_pop = {
+				culture = wolof
+				size = 848080
+			}
+		}
+	}
+
+	s:STATE_SEOUL = {
+		region_state:J11 = {
+			create_pop = {
+				culture = korean
+				size = 787894
+			}
+		}
+		region_state:ZZZSEOULWOOD = {
+			create_pop = {
+				culture = korean
+				size = 2216421
+			}
+		}
+	}
+
+	s:STATE_SHANDONG = {
+		region_state:M74 = {
+			create_pop = {
+				culture = han
+				size = 2907482
+			}
+			create_pop = {
+				culture = hui
+				size = 18222
+			}
+			create_pop = {
+				culture = manchu
+				size = 2635
+			}
+		}
+		region_state:M75 = {
+			create_pop = {
+				culture = han
+				size = 176209
+			}
+			create_pop = {
+				culture = hui
+				size = 1104
+			}
+			create_pop = {
+				culture = manchu
+				size = 161
+			}
+		}
+		region_state:ZZZSHANDONGWOOD = {
+			create_pop = {
+				culture = han
+				size = 2730414
+			}
+			create_pop = {
+				culture = hui
+				size = 17113
+			}
+			create_pop = {
+				culture = manchu
+				size = 2473
+			}
+		}
+	}
+
+	s:STATE_SHANXI = {
+		region_state:H08 = {
+			create_pop = {
+				culture = han
+				size = 1068387
+			}
+			create_pop = {
+				culture = hui
+				size = 3434
+			}
+		}
+		region_state:ZZZSHANXIMINE = {
+			create_pop = {
+				culture = han
+				size = 2495867
+			}
+			create_pop = {
+				culture = hui
+				size = 8021
+			}
+		}
+	}
+
+	s:STATE_SHAN_STATES = {
+		region_state:K39 = {
+			create_pop = {
+				culture = burmese
+				size = 72670
+			}
+			create_pop = {
+				culture = thai
+				size = 190962
+			}
+		}
+	}
+
+	s:STATE_SHAOZHOU = {
+		region_state:J66 = {
+			create_pop = {
+				culture = han
+				size = 5723024
+			}
+			create_pop = {
+				culture = miao
+				size = 29602
+			}
+			create_pop = {
+				culture = zhuang
+				size = 97463
+			}
+		}
+		region_state:J67 = {
+			create_pop = {
+				culture = han
+				size = 767463
+			}
+			create_pop = {
+				culture = miao
+				size = 3970
+			}
+			create_pop = {
+				culture = zhuang
+				size = 13070
+			}
+		}
+		region_state:ZZZSHAOZHOUPORT = {
+			create_pop = {
+				culture = han
+				size = 2690270
+			}
+			create_pop = {
+				culture = miao
+				size = 13915
+			}
+			create_pop = {
+				culture = zhuang
+				size = 45815
+			}
+		}
+	}
+
+	s:STATE_SHENGJING = {
+		region_state:L69 = {
+			create_pop = {
+				culture = han
+				size = 1575029
+			}
+			create_pop = {
+				culture = korean
+				size = 19425
+			}
+			create_pop = {
+				culture = manchu
+				size = 266844
+			}
+		}
+	}
+
+	s:STATE_SHIKOKU = {
+		region_state:L65 = {
+			create_pop = {
+				culture = japanese
+				size = 184527
+			}
+		}
+	}
+
+	s:STATE_SICHUAN = {
+		region_state:K20 = {
+			create_pop = {
+				culture = han
+				size = 1841440
+			}
+			create_pop = {
+				culture = tibetan
+				size = 23218
+			}
+			create_pop = {
+				culture = yi
+				size = 85580
+			}
+		}
+		region_state:ZZZSICHUANCITY = {
+			create_pop = {
+				culture = han
+				size = 1150901
+			}
+			create_pop = {
+				culture = tibetan
+				size = 14511
+			}
+			create_pop = {
+				culture = yi
+				size = 53487
+			}
+		}
+	}
+
+	s:STATE_SICILY = {
+		region_state:K02 = {
+			create_pop = {
+				culture = italian
+				size = 266301
+			}
+		}
+	}
+
+	s:STATE_SIERRA_LEONE = {
+		region_state:M39 = {
+			create_pop = {
+				culture = british
+				size = 74750
+			}
+			create_pop = {
+				culture = liberian
+				size = 9579
+			}
+			create_pop = {
+				culture = mande
+				size = 148333
+			}
+		}
+		region_state:ZZZSIERRALEONECITY = {
+			create_pop = {
+				culture = british
+				size = 210281
+			}
+			create_pop = {
+				culture = liberian
+				size = 26943
+			}
+			create_pop = {
+				culture = mande
+				size = 417276
+			}
+		}
+	}
+
+	s:STATE_SINAI = {
+		region_state:K75 = {
+			create_pop = {
+				culture = egyptian
+				size = 122117
+			}
+		}
+	}
+
+	s:STATE_SINALOA = {
+		region_state:M13 = {
+			create_pop = {
+				culture = mexican
+				size = 51748
+			}
+			create_pop = {
+				culture = spanish
+				size = 16342
+			}
+		}
+		region_state:ZZZSINALOAWOOD = {
+			create_pop = {
+				culture = mexican
+				size = 191066
+			}
+			create_pop = {
+				culture = spanish
+				size = 60337
+			}
+		}
+	}
+
+	s:STATE_SINDH = {
+		region_state:L06 = {
+			create_pop = {
+				culture = anglo_indian
+				size = 41289
+			}
+			create_pop = {
+				culture = panjabi
+				size = 295125
+			}
+			create_pop = {
+				culture = sindi
+				size = 958493
+			}
+		}
+		region_state:ZZZSINDHPORT = {
+			create_pop = {
+				culture = anglo_indian
+				size = 25806
+			}
+			create_pop = {
+				culture = panjabi
+				size = 184453
+			}
+			create_pop = {
+				culture = sindi
+				size = 599057
+			}
+		}
+	}
+
+	s:STATE_SISTAN = {
+		region_state:K17 = {
+			create_pop = {
+				culture = baluchi
+				size = 27537
+			}
+			create_pop = {
+				culture = persian
+				size = 125444
+			}
+		}
+	}
+
+	s:STATE_SKOPIA = {
+		region_state:K28 = {
+			create_pop = {
+				culture = bulgarian
+				size = 54362
+			}
+			create_pop = {
+				culture = greek
+				size = 4134
+			}
+			create_pop = {
+				culture = serb
+				size = 45672
+			}
+		}
+	}
+
+	s:STATE_SLAVONIA = {
+		region_state:K55 = {
+			create_pop = {
+				culture = bosniak
+				size = 2709
+			}
+			create_pop = {
+				culture = croat
+				size = 47657
+			}
+			create_pop = {
+				culture = serb
+				size = 15909
+			}
+		}
+	}
+
+	s:STATE_SLOVAKIA = {
+		region_state:J78 = {
+			create_pop = {
+				culture = slovak
+				size = 106159
+			}
+		}
+		region_state:J79 = {
+			create_pop = {
+				culture = slovak
+				size = 90994
+			}
+		}
+		region_state:ZZZSLOVAKIAMINE = {
+			create_pop = {
+				culture = slovak
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_SLOVENIA = {
+		region_state:K49 = {
+			create_pop = {
+				culture = italian
+				size = 13966
+			}
+			create_pop = {
+				culture = serb
+				size = 5864
+			}
+			create_pop = {
+				culture = slovene
+				size = 84116
+			}
+		}
+	}
+
+	s:STATE_SMOLENSK = {
+		region_state:K35 = {
+			create_pop = {
+				culture = byelorussian
+				size = 7041
+			}
+			create_pop = {
+				culture = russian
+				size = 108552
+			}
+		}
+	}
+
+	s:STATE_SOLOMON_ISLANDS = {
+		region_state:J02 = {
+			create_pop = {
+				culture = british
+				size = 1324
+			}
+			create_pop = {
+				culture = french
+				size = 38
+			}
+			create_pop = {
+				culture = melanesian
+				size = 3581
+			}
+		}
+		region_state:J03 = {
+			create_pop = {
+				culture = british
+				size = 1324
+			}
+			create_pop = {
+				culture = french
+				size = 38
+			}
+			create_pop = {
+				culture = melanesian
+				size = 3581
+			}
+		}
+		region_state:ZZZSOLOMONISLANDSWOOD = {
+			create_pop = {
+				culture = british
+				size = 46892
+			}
+			create_pop = {
+				culture = french
+				size = 1322
+			}
+			create_pop = {
+				culture = melanesian
+				size = 126786
+			}
+		}
+	}
+
+	s:STATE_SOMALILAND = {
+		region_state:K25 = {
+			create_pop = {
+				culture = italian
+				size = 6390
+			}
+			create_pop = {
+				culture = somali
+				size = 788271
+			}
+		}
+	}
+
+	s:STATE_SONORA = {
+		region_state:L52 = {
+			create_pop = {
+				culture = german
+				size = 3727
+			}
+			create_pop = {
+				culture = mexican
+				size = 101147
+			}
+			create_pop = {
+				culture = spanish
+				size = 33117
+			}
+		}
+	}
+
+	s:STATE_SOUTHERN_ANHUI = {
+		region_state:L23 = {
+			create_pop = {
+				culture = han
+				size = 572422
+			}
+		}
+	}
+
+	s:STATE_SOUTHERN_MANCHURIA = {
+		region_state:ZZZSOUTHERNMANCHURIA = {
+			create_pop = {
+				culture = han
+				size = 4543187
+			}
+			create_pop = {
+				culture = korean
+				size = 273664
+			}
+			create_pop = {
+				culture = manchu
+				size = 183149
+			}
+		}
+	}
+
+	s:STATE_SOUTHERN_TRANSYLVANIA = {
+		region_state:L27 = {
+			create_pop = {
+				culture = german
+				size = 14481
+			}
+			create_pop = {
+				culture = hungarian
+				size = 63479
+			}
+			create_pop = {
+				culture = romanian
+				size = 29297
+			}
+		}
+	}
+
+	s:STATE_SOUTH_ANGOLA = {
+		region_state:L41 = {
+			create_pop = {
+				culture = bambundu
+				size = 104278
+			}
+			create_pop = {
+				culture = ovimbundu
+				size = 218083
+			}
+			create_pop = {
+				culture = portuguese
+				size = 58655
+			}
+		}
+	}
+
+	s:STATE_SOUTH_ATLANTIC_ISLANDS = {
+		region_state:L09 = {
+			create_pop = {
+				culture = african_arab
+				size = 50
+			}
+			create_pop = {
+				culture = british
+				size = 67297
+			}
+			create_pop = {
+				culture = maldivian
+				size = 590
+			}
+		}
+	}
+
+	s:STATE_SOUTH_AUSTRALIA = {
+		region_state:K48 = {
+			create_pop = {
+				culture = australian
+				size = 133286
+			}
+		}
+	}
+
+	s:STATE_SOUTH_CAMEROON = {
+		region_state:N52 = {
+			create_pop = {
+				culture = bamilek
+				size = 104022
+			}
+			create_pop = {
+				culture = equatorial_bantu
+				size = 78212
+			}
+			create_pop = {
+				culture = fang
+				size = 317848
+			}
+		}
+		region_state:N53 = {
+			create_pop = {
+				culture = bamilek
+				size = 3250
+			}
+			create_pop = {
+				culture = equatorial_bantu
+				size = 2445
+			}
+			create_pop = {
+				culture = fang
+				size = 9932
+			}
+		}
+		region_state:ZZZSOUTHCAMEROONWOOD = {
+			create_pop = {
+				culture = bamilek
+				size = 202704
+			}
+			create_pop = {
+				culture = equatorial_bantu
+				size = 152406
+			}
+			create_pop = {
+				culture = fang
+				size = 619377
+			}
+		}
+	}
+
+	s:STATE_SOUTH_CAROLINA = {
+		region_state:H05 = {
+			create_pop = {
+				culture = afro_american
+				size = 8842
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 122675
+			}
+			create_pop = {
+				culture = german_american
+				size = 70946
+			}
+		}
+		region_state:ZZZSOUTHCAROLINAMINE = {
+			create_pop = {
+				culture = afro_american
+				size = 41488
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 575619
+			}
+			create_pop = {
+				culture = german_american
+				size = 332893
+			}
+		}
+	}
+
+	s:STATE_SOUTH_DAKOTA = {
+		region_state:K13 = {
+			create_pop = {
+				culture = anglo_american
+				size = 16529
+			}
+			create_pop = {
+				culture = german_american
+				size = 30791
+			}
+		}
+	}
+
+	s:STATE_SOUTH_ISLAND = {
+		region_state:WNZ = {
+			create_pop = {
+				culture = maori
+				size = 25584
+			}
+			create_pop = {
+				culture = new_zealander
+				size = 1463571
+			}
+		}
+	}
+
+	s:STATE_SOUTH_MADAGASCAR = {
+		region_state:WMG = {
+			create_pop = {
+				culture = french
+				size = 143439
+			}
+			create_pop = {
+				culture = malagasy
+				size = 889479
+			}
+		}
+	}
+
+	s:STATE_SOUTH_SUMATRA = {
+		region_state:M59 = {
+			create_pop = {
+				culture = dutch
+				size = 261060
+			}
+			create_pop = {
+				culture = javan
+				size = 169532
+			}
+			create_pop = {
+				culture = malay
+				size = 225022
+			}
+		}
+		region_state:M60 = {
+			create_pop = {
+				culture = dutch
+				size = 35598
+			}
+			create_pop = {
+				culture = javan
+				size = 23119
+			}
+			create_pop = {
+				culture = malay
+				size = 30684
+			}
+		}
+		region_state:ZZZSOUTHSUMATRACITY = {
+			create_pop = {
+				culture = dutch
+				size = 584172
+			}
+			create_pop = {
+				culture = javan
+				size = 379359
+			}
+			create_pop = {
+				culture = malay
+				size = 503530
+			}
+		}
+	}
+
+	s:STATE_SOUTH_TYROL = {
+		region_state:L80 = {
+			create_pop = {
+				culture = german
+				size = 35774
+			}
+			create_pop = {
+				culture = italian
+				size = 6314
+			}
+		}
+	}
+
+	s:STATE_STAVROPOL = {
+		region_state:K62 = {
+			create_pop = {
+				culture = north_caucasian
+				size = 10133
+			}
+			create_pop = {
+				culture = russian
+				size = 139352
+			}
+		}
+	}
+
+	s:STATE_STYRIA = {
+		region_state:L39 = {
+			create_pop = {
+				culture = german
+				size = 114798
+			}
+		}
+	}
+
+	s:STATE_SUNDA_ISLANDS = {
+		region_state:L88 = {
+			create_pop = {
+				culture = balinese
+				size = 524467
+			}
+			create_pop = {
+				culture = javan
+				size = 12884
+			}
+			create_pop = {
+				culture = moluccan
+				size = 219933
+			}
+			create_pop = {
+				culture = timorese
+				size = 51462
+			}
+		}
+	}
+
+	s:STATE_SURGUT = {
+		region_state:L74 = {
+			create_pop = {
+				culture = russian
+				size = 128760
+			}
+		}
+	}
+
+	s:STATE_SUZHOU = {
+		region_state:K59 = {
+			create_pop = {
+				culture = han
+				size = 1069511
+			}
+		}
+	}
+
+	s:STATE_SVEALAND = {
+		region_state:K11 = {
+			create_pop = {
+				culture = norwegian
+				size = 6565
+			}
+			create_pop = {
+				culture = swedish
+				size = 226921
+			}
+		}
+	}
+
+	s:STATE_SYRDARYA = {
+		region_state:ZZZSYRDARYA = {
+			create_pop = {
+				culture = kazak
+				size = 737525
+			}
+			create_pop = {
+				culture = russian
+				size = 359983
+			}
+		}
+	}
+
+	s:STATE_SYRIA = {
+		region_state:ZZZSYRIA = {
+			create_pop = {
+				culture = arab
+				size = 1882800
+			}
+		}
+	}
+
+	s:STATE_TABRIZ = {
+		region_state:L42 = {
+			create_pop = {
+				culture = azerbaijani
+				size = 71275
+			}
+			create_pop = {
+				culture = kurdish
+				size = 120054
+			}
+			create_pop = {
+				culture = persian
+				size = 101346
+			}
+		}
+	}
+
+	s:STATE_TAHITI = {
+		region_state:M20 = {
+			create_pop = {
+				culture = chilean
+				size = 233
+			}
+			create_pop = {
+				culture = french
+				size = 5447
+			}
+			create_pop = {
+				culture = new_zealander
+				size = 465
+			}
+		}
+		region_state:M21 = {
+			create_pop = {
+				culture = chilean
+				size = 20
+			}
+			create_pop = {
+				culture = french
+				size = 340
+			}
+			create_pop = {
+				culture = new_zealander
+				size = 29
+			}
+		}
+		region_state:M22 = {
+			create_pop = {
+				culture = chilean
+				size = 20
+			}
+			create_pop = {
+				culture = french
+				size = 340
+			}
+			create_pop = {
+				culture = new_zealander
+				size = 29
+			}
+		}
+		region_state:ZZZTAHITICITY = {
+			create_pop = {
+				culture = chilean
+				size = 6624
+			}
+			create_pop = {
+				culture = french
+				size = 155132
+			}
+			create_pop = {
+				culture = new_zealander
+				size = 13244
+			}
+		}
+	}
+
+	s:STATE_TAJIKISTAN = {
+		region_state:K58 = {
+			create_pop = {
+				culture = kirgiz
+				size = 2386
+			}
+			create_pop = {
+				culture = russian
+				size = 28612
+			}
+			create_pop = {
+				culture = tajik
+				size = 381505
+			}
+			create_pop = {
+				culture = uzbek
+				size = 64379
+			}
+		}
+	}
+
+	s:STATE_TALINN = {
+		region_state:N92 = {
+			create_pop = {
+				culture = estonian
+				size = 3581
+			}
+			create_pop = {
+				culture = russian
+				size = 245
+			}
+		}
+		region_state:N93 = {
+			create_pop = {
+				culture = estonian
+				size = 52773
+			}
+			create_pop = {
+				culture = russian
+				size = 3609
+			}
+		}
+	}
+
+	s:STATE_TAMBOV = {
+		region_state:L59 = {
+			create_pop = {
+				culture = german
+				size = 7449
+			}
+			create_pop = {
+				culture = russian
+				size = 213624
+			}
+		}
+	}
+
+	s:STATE_TANGANYIKA = {
+		region_state:J09 = {
+			create_pop = {
+				culture = nyamwezi
+				size = 864482
+			}
+			create_pop = {
+				culture = ruanda
+				size = 537531
+			}
+			create_pop = {
+				culture = sukuma
+				size = 647866
+			}
+		}
+		region_state:ZZZTANGANYIKAMINE = {
+			create_pop = {
+				culture = nyamwezi
+				size = 1159740
+			}
+			create_pop = {
+				culture = ruanda
+				size = 721120
+			}
+			create_pop = {
+				culture = sukuma
+				size = 869140
+			}
+		}
+	}
+
+	s:STATE_TARAPACA = {
+		region_state:J10 = {
+			create_pop = {
+				culture = chilean
+				size = 8972
+			}
+			create_pop = {
+				culture = german
+				size = 3921
+			}
+			create_pop = {
+				culture = spanish
+				size = 2793
+			}
+		}
+		region_state:ZZZTARAPACAMINE = {
+			create_pop = {
+				culture = chilean
+				size = 100098
+			}
+			create_pop = {
+				culture = german
+				size = 43747
+			}
+			create_pop = {
+				culture = spanish
+				size = 31155
+			}
+		}
+	}
+
+	s:STATE_TARTARIA = {
+		region_state:L59 = {
+			create_pop = {
+				culture = german
+				size = 8357
+			}
+			create_pop = {
+				culture = russian
+				size = 239676
+			}
+		}
+	}
+
+	s:STATE_TARTU = {
+		region_state:J75 = {
+			create_pop = {
+				culture = estonian
+				size = 1193
+			}
+			create_pop = {
+				culture = russian
+				size = 82
+			}
+		}
+		region_state:J76 = {
+			create_pop = {
+				culture = estonian
+				size = 51578
+			}
+			create_pop = {
+				culture = russian
+				size = 3527
+			}
+		}
+		region_state:ZZZTARTUCITY = {
+			create_pop = {
+				culture = estonian
+				size = 467999
+			}
+			create_pop = {
+				culture = russian
+				size = 32001
+			}
+		}
+	}
+
+	s:STATE_TASMANIA = {
+		region_state:WTS = {
+			create_pop = {
+				culture = australian
+				size = 2784631
+			}
+		}
+	}
+
+	s:STATE_TAURIDA = {
+		region_state:K31 = {
+			create_pop = {
+				culture = russian
+				size = 125165
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 23487
+			}
+		}
+	}
+
+	s:STATE_TENASSERIM = {
+		region_state:M46 = {
+			create_pop = {
+				culture = burmese
+				size = 294781
+			}
+			create_pop = {
+				culture = malay
+				size = 30024
+			}
+			create_pop = {
+				culture = thai
+				size = 238442
+			}
+		}
+		region_state:M47 = {
+			create_pop = {
+				culture = burmese
+				size = 42111
+			}
+			create_pop = {
+				culture = malay
+				size = 4290
+			}
+			create_pop = {
+				culture = thai
+				size = 34062
+			}
+		}
+		region_state:ZZZTENASSERIMMINE = {
+			create_pop = {
+				culture = burmese
+				size = 668006
+			}
+			create_pop = {
+				culture = malay
+				size = 68035
+			}
+			create_pop = {
+				culture = thai
+				size = 540336
+			}
+		}
+	}
+
+	s:STATE_TENNESSEE = {
+		region_state:K36 = {
+			create_pop = {
+				culture = afro_american
+				size = 7742
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 285773
+			}
+			create_pop = {
+				culture = german_american
+				size = 70940
+			}
+		}
+	}
+
+	s:STATE_TEXAS = {
+		region_state:L22 = {
+			create_pop = {
+				culture = afro_american
+				size = 179393
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 670622
+			}
+			create_pop = {
+				culture = german_american
+				size = 654580
+			}
+			create_pop = {
+				culture = spanish
+				size = 42835
+			}
+		}
+	}
+
+	s:STATE_THESSALIA = {
+		region_state:M70 = {
+			create_pop = {
+				culture = albanian
+				size = 695
+			}
+			create_pop = {
+				culture = greek
+				size = 8508
+			}
+		}
+		region_state:ZZZTHESSALIAWOOD = {
+			create_pop = {
+				culture = albanian
+				size = 37753
+			}
+			create_pop = {
+				culture = greek
+				size = 462247
+			}
+		}
+	}
+
+	s:STATE_TIANSHAN = {
+		region_state:J60 = {
+			create_pop = {
+				culture = han
+				size = 596527
+			}
+			create_pop = {
+				culture = hui
+				size = 257358
+			}
+			create_pop = {
+				culture = uighur
+				size = 680679
+			}
+		}
+		region_state:ZZZTIANSHANCITY = {
+			create_pop = {
+				culture = han
+				size = 376697
+			}
+			create_pop = {
+				culture = hui
+				size = 162517
+			}
+			create_pop = {
+				culture = uighur
+				size = 429838
+			}
+		}
+	}
+
+	s:STATE_TIMBUKTU = {
+		region_state:L21 = {
+			create_pop = {
+				culture = french
+				size = 1013
+			}
+			create_pop = {
+				culture = fulbe
+				size = 24743
+			}
+			create_pop = {
+				culture = songhai
+				size = 8588
+			}
+			create_pop = {
+				culture = tuareg
+				size = 65679
+			}
+		}
+	}
+
+	s:STATE_TOBOLSK = {
+		region_state:L70 = {
+			create_pop = {
+				culture = russian
+				size = 63967
+			}
+		}
+	}
+
+	s:STATE_TOGO = {
+		region_state:L21 = {
+			create_pop = {
+				culture = akan
+				size = 135644
+			}
+			create_pop = {
+				culture = ewe
+				size = 436357
+			}
+			create_pop = {
+				culture = french
+				size = 111891
+			}
+		}
+	}
+
+	s:STATE_TOHOKU = {
+		region_state:L16 = {
+			create_pop = {
+				culture = japanese
+				size = 448481
+			}
+		}
+	}
+
+	s:STATE_TOKAI = {
+		region_state:L08 = {
+			create_pop = {
+				culture = japanese
+				size = 562448
+			}
+		}
+	}
+
+	s:STATE_TOMSK = {
+		region_state:L81 = {
+			create_pop = {
+				culture = russian
+				size = 533076
+			}
+		}
+	}
+
+	s:STATE_TONGA = {
+		region_state:K82 = {
+			create_pop = {
+				culture = british
+				size = 10383
+			}
+			create_pop = {
+				culture = french
+				size = 1472
+			}
+			create_pop = {
+				culture = polynesian
+				size = 11449
+			}
+		}
+	}
+
+	s:STATE_TONKIN = {
+		region_state:K80 = {
+			create_pop = {
+				culture = han
+				size = 10801
+			}
+			create_pop = {
+				culture = miao
+				size = 7201
+			}
+			create_pop = {
+				culture = vietnamese
+				size = 1782189
+			}
+		}
+	}
+
+	s:STATE_TRABZON = {
+		region_state:L85 = {
+			create_pop = {
+				culture = turkish
+				size = 184632
+			}
+		}
+	}
+
+	s:STATE_TRANSDANUBIA = {
+		region_state:L39 = {
+			create_pop = {
+				culture = german
+				size = 40533
+			}
+			create_pop = {
+				culture = hungarian
+				size = 141960
+			}
+			create_pop = {
+				culture = slovak
+				size = 918
+			}
+		}
+	}
+
+	s:STATE_TRANSJORDAN = {
+		region_state:L76 = {
+			create_pop = {
+				culture = arab
+				size = 510156
+			}
+		}
+	}
+
+	s:STATE_TRANSVAAL = {
+		region_state:L30 = {
+			create_pop = {
+				culture = anglo_african
+				size = 537836
+			}
+			create_pop = {
+				culture = boer
+				size = 773958
+			}
+		}
+	}
+
+	s:STATE_TRANS_BAIKAL = {
+		region_state:L00 = {
+			create_pop = {
+				culture = russian
+				size = 32828
+			}
+		}
+	}
+
+	s:STATE_TRAVANCORE = {
+		region_state:ZZZTRAVANCOREWOOD = {
+			create_pop = {
+				culture = malayalam
+				size = 475606
+			}
+		}
+	}
+
+	s:STATE_TRIPOLI = {
+		region_state:N35 = {
+			create_pop = {
+				culture = african_arab
+				size = 204382
+			}
+			create_pop = {
+				culture = italian
+				size = 6399
+			}
+			create_pop = {
+				culture = tuareg
+				size = 2548
+			}
+		}
+		region_state:ZZZTRIPOLIPORT = {
+			create_pop = {
+				culture = african_arab
+				size = 362005
+			}
+			create_pop = {
+				culture = italian
+				size = 11335
+			}
+			create_pop = {
+				culture = tuareg
+				size = 4510
+			}
+		}
+	}
+
+	s:STATE_TUCUMAN = {
+		region_state:K14 = {
+			create_pop = {
+				culture = german
+				size = 21063
+			}
+			create_pop = {
+				culture = italian
+				size = 115927
+			}
+			create_pop = {
+				culture = spanish
+				size = 28857
+			}
+		}
+	}
+
+	s:STATE_TUNISIA = {
+		region_state:H14 = {
+			create_pop = {
+				culture = african_arab
+				size = 513109
+			}
+			create_pop = {
+				culture = french
+				size = 2061
+			}
+		}
+		region_state:ZZZTUNISIAFARM = {
+			create_pop = {
+				culture = african_arab
+				size = 965822
+			}
+			create_pop = {
+				culture = french
+				size = 3879
+			}
+		}
+	}
+
+	s:STATE_TURKMENIA = {
+		region_state:M14 = {
+			create_pop = {
+				culture = persian
+				size = 54650
+			}
+			create_pop = {
+				culture = tajik
+				size = 143102
+			}
+			create_pop = {
+				culture = turkmen
+				size = 331841
+			}
+		}
+	}
+
+	s:STATE_TUSCANY = {
+		region_state:M72 = {
+			create_pop = {
+				culture = italian
+				size = 320057
+			}
+		}
+	}
+
+	s:STATE_TUVA = {
+		region_state:M88 = {
+			create_pop = {
+				culture = russian
+				size = 9675
+			}
+			create_pop = {
+				culture = tatar
+				size = 54819
+			}
+		}
+		region_state:M89 = {
+			create_pop = {
+				culture = russian
+				size = 374
+			}
+			create_pop = {
+				culture = tatar
+				size = 2119
+			}
+		}
+	}
+
+	s:STATE_TVER = {
+		region_state:N54 = {
+			create_pop = {
+				culture = russian
+				size = 144008
+			}
+			create_pop = {
+				culture = ugrian
+				size = 14803
+			}
+		}
+		region_state:N55 = {
+			create_pop = {
+				culture = russian
+				size = 18783
+			}
+			create_pop = {
+				culture = ugrian
+				size = 1931
+			}
+		}
+		region_state:ZZZTVERFARM = {
+			create_pop = {
+				culture = russian
+				size = 318513
+			}
+			create_pop = {
+				culture = ugrian
+				size = 32738
+			}
+		}
+	}
+
+	s:STATE_TYROL = {
+		region_state:N26 = {
+			create_pop = {
+				culture = german
+				size = 87991
+			}
+		}
+		region_state:N27 = {
+			create_pop = {
+				culture = german
+				size = 4952
+			}
+		}
+	}
+
+	s:STATE_UBANGI_SHARI = {
+		region_state:M18 = {
+			create_pop = {
+				culture = banda
+				size = 92931
+			}
+			create_pop = {
+				culture = baya
+				size = 115956
+			}
+			create_pop = {
+				culture = sara
+				size = 21916
+			}
+		}
+		region_state:ZZZUBANGISHARIFARM = {
+			create_pop = {
+				culture = banda
+				size = 159558
+			}
+			create_pop = {
+				culture = baya
+				size = 199090
+			}
+			create_pop = {
+				culture = sara
+				size = 37627
+			}
+		}
+	}
+
+	s:STATE_UFA = {
+		region_state:L74 = {
+			create_pop = {
+				culture = russian
+				size = 111667
+			}
+			create_pop = {
+				culture = ugrian
+				size = 2864
+			}
+		}
+	}
+
+	s:STATE_UGANDA = {
+		region_state:L83 = {
+			create_pop = {
+				culture = baganda
+				size = 919463
+			}
+			create_pop = {
+				culture = lacustrine_bantu
+				size = 261171
+			}
+			create_pop = {
+				culture = luo
+				size = 606416
+			}
+		}
+	}
+
+	s:STATE_ULIASTAI = {
+		region_state:WMN = {
+			create_pop = {
+				culture = kazak
+				size = 65566
+			}
+			create_pop = {
+				culture = mongol
+				size = 788278
+			}
+		}
+	}
+
+	s:STATE_ULSTER = {
+		region_state:K56 = {
+			create_pop = {
+				culture = british
+				size = 99970
+			}
+			create_pop = {
+				culture = irish
+				size = 4842
+			}
+		}
+	}
+
+	s:STATE_UMBRIA = {
+		region_state:H04 = {
+			create_pop = {
+				culture = italian
+				size = 25345
+			}
+		}
+		region_state:ZZZUMBRIACITY = {
+			create_pop = {
+				culture = italian
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_UPPER_ANDALUSIA = {
+		region_state:ZZZUPPERANDALUSIA = {
+			create_pop = {
+				culture = british
+				size = 7683
+			}
+			create_pop = {
+				culture = spanish
+				size = 1213641
+			}
+		}
+	}
+
+	s:STATE_UPPER_EGYPT = {
+		region_state:H09 = {
+			create_pop = {
+				culture = egyptian
+				size = 820346
+			}
+		}
+		region_state:ZZZUPPEREGYPTFARM = {
+			create_pop = {
+				culture = egyptian
+				size = 575791
+			}
+		}
+	}
+
+	s:STATE_UPPER_SILESIA = {
+		region_state:L64 = {
+			create_pop = {
+				culture = polish
+				size = 194345
+			}
+		}
+	}
+
+	s:STATE_UPPER_YENISEYSK = {
+		region_state:K96 = {
+			create_pop = {
+				culture = russian
+				size = 55804
+			}
+			create_pop = {
+				culture = yakut
+				size = 19630
+			}
+		}
+	}
+
+	s:STATE_URAL = {
+		region_state:L74 = {
+			create_pop = {
+				culture = russian
+				size = 249729
+			}
+			create_pop = {
+				culture = ugrian
+				size = 6404
+			}
+		}
+	}
+
+	s:STATE_URALSK = {
+		region_state:J96 = {
+			create_pop = {
+				culture = kazak
+				size = 71663
+			}
+			create_pop = {
+				culture = russian
+				size = 67490
+			}
+		}
+		region_state:ZZZURALSKFARM = {
+			create_pop = {
+				culture = kazak
+				size = 121571
+			}
+			create_pop = {
+				culture = russian
+				size = 114489
+			}
+		}
+	}
+
+	s:STATE_URGA = {
+		region_state:WMN = {
+			create_pop = {
+				culture = mongol
+				size = 2424446
+			}
+		}
+	}
+
+	s:STATE_URMIA = {
+		region_state:L42 = {
+			create_pop = {
+				culture = azerbaijani
+				size = 21119
+			}
+			create_pop = {
+				culture = kurdish
+				size = 35571
+			}
+			create_pop = {
+				culture = persian
+				size = 30028
+			}
+		}
+	}
+
+	s:STATE_URUGUAY = {
+		region_state:WUY = {
+			create_pop = {
+				culture = german
+				size = 72948
+			}
+			create_pop = {
+				culture = italian
+				size = 3474
+			}
+			create_pop = {
+				culture = portuguese
+				size = 6948
+			}
+			create_pop = {
+				culture = uruguayan
+				size = 3390360
+			}
+		}
+	}
+
+	s:STATE_UTAH = {
+		region_state:L52 = {
+			create_pop = {
+				culture = anglo_american
+				size = 160792
+			}
+			create_pop = {
+				culture = german_american
+				size = 10303
+			}
+		}
+	}
+
+	s:STATE_UUSIMAA = {
+		region_state:M40 = {
+			create_pop = {
+				culture = finnish
+				size = 72429
+			}
+			create_pop = {
+				culture = swedish
+				size = 2399
+			}
+		}
+	}
+
+	s:STATE_UZBEKIA = {
+		region_state:L14 = {
+			create_pop = {
+				culture = russian
+				size = 59643
+			}
+			create_pop = {
+				culture = tajik
+				size = 189768
+			}
+			create_pop = {
+				culture = uzbek
+				size = 815463
+			}
+		}
+	}
+
+	s:STATE_VALENCIA = {
+		region_state:K33 = {
+			create_pop = {
+				culture = spanish
+				size = 158594
+			}
+		}
+	}
+
+	s:STATE_VANUATU = {
+		region_state:L33 = {
+			create_pop = {
+				culture = british
+				size = 11210
+			}
+			create_pop = {
+				culture = french
+				size = 113
+			}
+			create_pop = {
+				culture = melanesian
+				size = 4146
+			}
+		}
+	}
+
+	s:STATE_VENETIA = {
+		region_state:L80 = {
+			create_pop = {
+				culture = german
+				size = 64160
+			}
+			create_pop = {
+				culture = italian
+				size = 237839
+			}
+		}
+	}
+
+	s:STATE_VERACRUZ = {
+		region_state:L10 = {
+			create_pop = {
+				culture = german
+				size = 23833
+			}
+			create_pop = {
+				culture = mexican
+				size = 369106
+			}
+			create_pop = {
+				culture = spanish
+				size = 43659
+			}
+		}
+	}
+
+	s:STATE_VERMONT = {
+		region_state:L13 = {
+			create_pop = {
+				culture = anglo_american
+				size = 15712
+			}
+			create_pop = {
+				culture = french
+				size = 4578
+			}
+			create_pop = {
+				culture = german_american
+				size = 14030
+			}
+		}
+	}
+
+	s:STATE_VICTORIA = {
+		region_state:K48 = {
+			create_pop = {
+				culture = australian
+				size = 559805
+			}
+		}
+	}
+
+	s:STATE_VILNIUS = {
+		region_state:L40 = {
+			create_pop = {
+				culture = lithuanian
+				size = 73783
+			}
+			create_pop = {
+				culture = russian
+				size = 1052
+			}
+		}
+	}
+
+	s:STATE_VIRGINIA = {
+		region_state:L29 = {
+			create_pop = {
+				culture = afro_american
+				size = 4956
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 230172
+			}
+			create_pop = {
+				culture = german_american
+				size = 220387
+			}
+		}
+	}
+
+	s:STATE_VISAYAS = {
+		region_state:J49 = {
+			create_pop = {
+				culture = filipino
+				size = 377316
+			}
+			create_pop = {
+				culture = spanish
+				size = 19164
+			}
+		}
+		region_state:J50 = {
+			create_pop = {
+				culture = filipino
+				size = 62886
+			}
+			create_pop = {
+				culture = spanish
+				size = 3194
+			}
+		}
+		region_state:J51 = {
+			create_pop = {
+				culture = filipino
+				size = 62886
+			}
+			create_pop = {
+				culture = spanish
+				size = 3194
+			}
+		}
+		region_state:J52 = {
+			create_pop = {
+				culture = filipino
+				size = 62886
+			}
+			create_pop = {
+				culture = spanish
+				size = 3194
+			}
+		}
+		region_state:J53 = {
+			create_pop = {
+				culture = filipino
+				size = 62886
+			}
+			create_pop = {
+				culture = spanish
+				size = 3194
+			}
+		}
+		region_state:ZZZVISAYASMINE = {
+			create_pop = {
+				culture = filipino
+				size = 1547917
+			}
+			create_pop = {
+				culture = spanish
+				size = 78616
+			}
+		}
+	}
+
+	s:STATE_VITEBSK = {
+		region_state:M85 = {
+			create_pop = {
+				culture = byelorussian
+				size = 15742
+			}
+			create_pop = {
+				culture = russian
+				size = 1260
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 35
+			}
+		}
+		region_state:M86 = {
+			create_pop = {
+				culture = byelorussian
+				size = 101558
+			}
+			create_pop = {
+				culture = russian
+				size = 8132
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 221
+			}
+		}
+	}
+
+	s:STATE_VOLHYNIA = {
+		region_state:L40 = {
+			create_pop = {
+				culture = byelorussian
+				size = 1474
+			}
+			create_pop = {
+				culture = german
+				size = 12611
+			}
+			create_pop = {
+				culture = russian
+				size = 5563
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 165817
+			}
+		}
+	}
+
+	s:STATE_VOLTA = {
+		region_state:L21 = {
+			create_pop = {
+				culture = bambara
+				size = 82819
+			}
+			create_pop = {
+				culture = french
+				size = 32663
+			}
+			create_pop = {
+				culture = fulbe
+				size = 108482
+			}
+			create_pop = {
+				culture = mossi
+				size = 821199
+			}
+		}
+	}
+
+	s:STATE_VRYSTAAT = {
+		region_state:N81 = {
+			create_pop = {
+				culture = anglo_african
+				size = 60049
+			}
+			create_pop = {
+				culture = boer
+				size = 171095
+			}
+			create_pop = {
+				culture = zulu
+				size = 6488
+			}
+		}
+		region_state:N82 = {
+			create_pop = {
+				culture = anglo_african
+				size = 2501
+			}
+			create_pop = {
+				culture = boer
+				size = 7128
+			}
+			create_pop = {
+				culture = zulu
+				size = 272
+			}
+		}
+		region_state:ZZZVRYSTAATWOOD = {
+			create_pop = {
+				culture = anglo_african
+				size = 123175
+			}
+			create_pop = {
+				culture = boer
+				size = 350953
+			}
+			create_pop = {
+				culture = zulu
+				size = 13307
+			}
+		}
+	}
+
+	s:STATE_VYATKA = {
+		region_state:L75 = {
+			create_pop = {
+				culture = russian
+				size = 121525
+			}
+			create_pop = {
+				culture = ugrian
+				size = 7073
+			}
+		}
+	}
+
+	s:STATE_WADDAI = {
+		region_state:L79 = {
+			create_pop = {
+				culture = african_arab
+				size = 221621
+			}
+			create_pop = {
+				culture = bamilek
+				size = 107733
+			}
+			create_pop = {
+				culture = kanuri
+				size = 122201
+			}
+			create_pop = {
+				culture = sara
+				size = 339987
+			}
+		}
+	}
+
+	s:STATE_WALES = {
+		region_state:J22 = {
+			create_pop = {
+				culture = british
+				size = 6439
+			}
+			create_pop = {
+				culture = welsh
+				size = 37211
+			}
+		}
+		region_state:J23 = {
+			create_pop = {
+				culture = british
+				size = 6439
+			}
+			create_pop = {
+				culture = welsh
+				size = 37211
+			}
+		}
+		region_state:ZZZWALESPORT = {
+			create_pop = {
+				culture = british
+				size = 73747
+			}
+			create_pop = {
+				culture = welsh
+				size = 426253
+			}
+		}
+	}
+
+	s:STATE_WALLACHIA = {
+		region_state:L27 = {
+			create_pop = {
+				culture = german
+				size = 54778
+			}
+			create_pop = {
+				culture = hungarian
+				size = 27050
+			}
+			create_pop = {
+				culture = romanian
+				size = 323936
+			}
+		}
+	}
+
+	s:STATE_WALLONIA = {
+		region_state:L18 = {
+			create_pop = {
+				culture = flemish
+				size = 14316
+			}
+			create_pop = {
+				culture = german
+				size = 38252
+			}
+			create_pop = {
+				culture = wallonian
+				size = 159940
+			}
+		}
+	}
+
+	s:STATE_WASHINGTON = {
+		region_state:K13 = {
+			create_pop = {
+				culture = anglo_american
+				size = 198480
+			}
+			create_pop = {
+				culture = german_american
+				size = 207906
+			}
+		}
+	}
+
+	s:STATE_WESTERN_AUSTRALIA = {
+		region_state:K48 = {
+			create_pop = {
+				culture = australian
+				size = 248802
+			}
+		}
+	}
+
+	s:STATE_WESTERN_CUBA = {
+		region_state:N80 = {
+			create_pop = {
+				culture = cuban
+				size = 279196
+			}
+		}
+	}
+
+	s:STATE_WESTERN_HUBEI = {
+		region_state:M53 = {
+			create_pop = {
+				culture = han
+				size = 585203
+			}
+			create_pop = {
+				culture = miao
+				size = 2595
+			}
+			create_pop = {
+				culture = tujia
+				size = 22860
+			}
+		}
+		region_state:ZZZWESTERNHUBEIFARM = {
+			create_pop = {
+				culture = han
+				size = 1450456
+			}
+			create_pop = {
+				culture = miao
+				size = 6432
+			}
+			create_pop = {
+				culture = tujia
+				size = 56659
+			}
+		}
+	}
+
+	s:STATE_WESTERN_MALI = {
+		region_state:J48 = {
+			create_pop = {
+				culture = bambara
+				size = 156937
+			}
+			create_pop = {
+				culture = fulbe
+				size = 204271
+			}
+			create_pop = {
+				culture = tuareg
+				size = 31622
+			}
+		}
+		region_state:ZZZWESTERNMALICITY = {
+			create_pop = {
+				culture = bambara
+				size = 292331
+			}
+			create_pop = {
+				culture = fulbe
+				size = 380501
+			}
+			create_pop = {
+				culture = tuareg
+				size = 58902
+			}
+		}
+	}
+
+	s:STATE_WESTERN_NEW_GUINEA = {
+		region_state:WPX = {
+			create_pop = {
+				culture = british
+				size = 1149
+			}
+			create_pop = {
+				culture = melanesian
+				size = 538754
+			}
+		}
+	}
+
+	s:STATE_WESTERN_NORWAY = {
+		region_state:M69 = {
+			create_pop = {
+				culture = german
+				size = 2201
+			}
+			create_pop = {
+				culture = norwegian
+				size = 97330
+			}
+		}
+		region_state:ZZZWESTERNNORWAYFARM = {
+			create_pop = {
+				culture = german
+				size = 4003
+			}
+			create_pop = {
+				culture = norwegian
+				size = 177077
+			}
+		}
+	}
+
+	s:STATE_WESTERN_SERBIA = {
+		region_state:K10 = {
+			create_pop = {
+				culture = bosniak
+				size = 4393
+			}
+			create_pop = {
+				culture = bulgarian
+				size = 4831
+			}
+			create_pop = {
+				culture = serb
+				size = 315744
+			}
+		}
+	}
+
+	s:STATE_WESTERN_THRACE = {
+		region_state:N34 = {
+			create_pop = {
+				culture = bulgarian
+				size = 2188
+			}
+			create_pop = {
+				culture = greek
+				size = 8542
+			}
+		}
+		region_state:ZZZWESTERNTHRACECITY = {
+			create_pop = {
+				culture = bulgarian
+				size = 101936
+			}
+			create_pop = {
+				culture = greek
+				size = 398064
+			}
+		}
+	}
+
+	s:STATE_WESTPHALIA = {
+		region_state:K27 = {
+			create_pop = {
+				culture = german
+				size = 433523
+			}
+		}
+	}
+
+	s:STATE_WEST_AEGEAN_ISLANDS = {
+		region_state:K19 = {
+			create_pop = {
+				culture = greek
+				size = 15999
+			}
+		}
+	}
+
+	s:STATE_WEST_BENGAL = {
+		region_state:M87 = {
+			create_pop = {
+				culture = anglo_indian
+				size = 127856
+			}
+			create_pop = {
+				culture = bengali
+				size = 1023816
+			}
+			create_pop = {
+				culture = hindustani
+				size = 1080017
+			}
+		}
+		region_state:ZZZWESTBENGALPORT = {
+			create_pop = {
+				culture = anglo_indian
+				size = 157551
+			}
+			create_pop = {
+				culture = bengali
+				size = 1261598
+			}
+			create_pop = {
+				culture = hindustani
+				size = 1330851
+			}
+		}
+	}
+
+	s:STATE_WEST_BORNEO = {
+		region_state:L86 = {
+			create_pop = {
+				culture = dayak
+				size = 60200
+			}
+			create_pop = {
+				culture = han
+				size = 22514
+			}
+			create_pop = {
+				culture = malay
+				size = 340498
+			}
+		}
+	}
+
+	s:STATE_WEST_COUNTRY = {
+		region_state:L01 = {
+			create_pop = {
+				culture = british
+				size = 363683
+			}
+			create_pop = {
+				culture = french
+				size = 443
+			}
+		}
+	}
+
+	s:STATE_WEST_GALICIA = {
+		region_state:ZZZWESTGALICIA = {
+			create_pop = {
+				culture = german
+				size = 58857
+			}
+			create_pop = {
+				culture = polish
+				size = 1000746
+			}
+			create_pop = {
+				culture = romanian
+				size = 72239
+			}
+		}
+	}
+
+	s:STATE_WEST_INDIES = {
+		region_state:M01 = {
+			create_pop = {
+				culture = afro_caribbean
+				size = 2432
+			}
+			create_pop = {
+				culture = british
+				size = 4323
+			}
+			create_pop = {
+				culture = french
+				size = 1038
+			}
+		}
+		region_state:M02 = {
+			create_pop = {
+				culture = afro_caribbean
+				size = 7297
+			}
+			create_pop = {
+				culture = british
+				size = 12971
+			}
+			create_pop = {
+				culture = french
+				size = 3112
+			}
+		}
+		region_state:M03 = {
+			create_pop = {
+				culture = afro_caribbean
+				size = 2432
+			}
+			create_pop = {
+				culture = british
+				size = 4323
+			}
+			create_pop = {
+				culture = french
+				size = 1038
+			}
+		}
+		region_state:M04 = {
+			create_pop = {
+				culture = afro_caribbean
+				size = 14594
+			}
+			create_pop = {
+				culture = british
+				size = 25942
+			}
+			create_pop = {
+				culture = french
+				size = 6225
+			}
+		}
+		region_state:M05 = {
+			create_pop = {
+				culture = afro_caribbean
+				size = 2432
+			}
+			create_pop = {
+				culture = british
+				size = 4323
+			}
+			create_pop = {
+				culture = french
+				size = 1038
+			}
+		}
+		region_state:M06 = {
+			create_pop = {
+				culture = afro_caribbean
+				size = 2432
+			}
+			create_pop = {
+				culture = british
+				size = 4323
+			}
+			create_pop = {
+				culture = french
+				size = 1038
+			}
+		}
+		region_state:ZZZWESTINDIESCITY = {
+			create_pop = {
+				culture = afro_caribbean
+				size = 71847
+			}
+			create_pop = {
+				culture = british
+				size = 127714
+			}
+			create_pop = {
+				culture = french
+				size = 30640
+			}
+		}
+	}
+
+	s:STATE_WEST_JAVA = {
+		region_state:L88 = {
+			create_pop = {
+				culture = dutch
+				size = 308074
+			}
+			create_pop = {
+				culture = han
+				size = 39597
+			}
+			create_pop = {
+				culture = javan
+				size = 1993560
+			}
+		}
+		region_state:ZZZWESTJAVACITY = {
+			create_pop = {
+				culture = dutch
+				size = 154037
+			}
+			create_pop = {
+				culture = han
+				size = 19799
+			}
+			create_pop = {
+				culture = javan
+				size = 996779
+			}
+		}
+	}
+
+	s:STATE_WEST_KARELIA = {
+		region_state:ZZZWESTKARELIA = {
+			create_pop = {
+				culture = finnish
+				size = 164483
+			}
+			create_pop = {
+				culture = russian
+				size = 149072
+			}
+			create_pop = {
+				culture = ugrian
+				size = 26308
+			}
+		}
+	}
+
+	s:STATE_WEST_MICRONESIA = {
+		region_state:L35 = {
+			create_pop = {
+				culture = british
+				size = 7659
+			}
+			create_pop = {
+				culture = german
+				size = 2013
+			}
+			create_pop = {
+				culture = japanese
+				size = 2370
+			}
+		}
+	}
+
+	s:STATE_WEST_PRUSSIA = {
+		region_state:ZZZWESTPRUSSIAFARM = {
+			create_pop = {
+				culture = polish
+				size = 500000
+			}
+		}
+	}
+
+	s:STATE_WEST_SAHARA = {
+		region_state:H15 = {
+			create_pop = {
+				culture = african_arab
+				size = 90322
+			}
+			create_pop = {
+				culture = maures
+				size = 15122
+			}
+			create_pop = {
+				culture = spanish
+				size = 56776
+			}
+		}
+	}
+
+	s:STATE_WEST_SWITZERLAND = {
+		region_state:K24 = {
+			create_pop = {
+				culture = alemannic
+				size = 234800
+			}
+		}
+	}
+
+	s:STATE_WEST_VIRGINIA = {
+		region_state:K16 = {
+			create_pop = {
+				culture = afro_american
+				size = 9234
+			}
+			create_pop = {
+				culture = anglo_american
+				size = 48907
+			}
+			create_pop = {
+				culture = german_american
+				size = 37583
+			}
+		}
+	}
+
+	s:STATE_WINDWARD_COAST = {
+		region_state:K06 = {
+			create_pop = {
+				culture = akan
+				size = 139808
+			}
+			create_pop = {
+				culture = kru
+				size = 187594
+			}
+			create_pop = {
+				culture = mande
+				size = 353855
+			}
+		}
+	}
+
+	s:STATE_WISCONSIN = {
+		region_state:J47 = {
+			create_pop = {
+				culture = anglo_american
+				size = 116561
+			}
+			create_pop = {
+				culture = german_american
+				size = 186638
+			}
+		}
+		region_state:ZZZWISCONSINMINE = {
+			create_pop = {
+				culture = anglo_american
+				size = 214044
+			}
+			create_pop = {
+				culture = german_american
+				size = 342729
+			}
+		}
+	}
+
+	s:STATE_WURTTEMBERG = {
+		region_state:K03 = {
+			create_pop = {
+				culture = german
+				size = 197900
+			}
+		}
+	}
+
+	s:STATE_WYOMING = {
+		region_state:N86 = {
+			create_pop = {
+				culture = anglo_american
+				size = 9025
+			}
+			create_pop = {
+				culture = german_american
+				size = 19594
+			}
+		}
+		region_state:ZZZWYOMINGMINE = {
+			create_pop = {
+				culture = anglo_american
+				size = 157667
+			}
+			create_pop = {
+				culture = german_american
+				size = 342333
+			}
+		}
+	}
+
+	s:STATE_XIAN = {
+		region_state:M28 = {
+			create_pop = {
+				culture = han
+				size = 1047235
+			}
+			create_pop = {
+				culture = hui
+				size = 4267
+			}
+		}
+		region_state:M29 = {
+			create_pop = {
+				culture = han
+				size = 179525
+			}
+			create_pop = {
+				culture = hui
+				size = 732
+			}
+		}
+		region_state:ZZZXIANWOOD = {
+			create_pop = {
+				culture = han
+				size = 2823223
+			}
+			create_pop = {
+				culture = hui
+				size = 11503
+			}
+		}
+	}
+
+	s:STATE_YAKUTSK = {
+		region_state:J31 = {
+			create_pop = {
+				culture = russian
+				size = 97774
+			}
+			create_pop = {
+				culture = yakut
+				size = 22283
+			}
+		}
+		region_state:ZZZYAKUTSKFARM = {
+			create_pop = {
+				culture = russian
+				size = 161113
+			}
+			create_pop = {
+				culture = yakut
+				size = 36717
+			}
+		}
+	}
+
+	s:STATE_YANGHO = {
+		region_state:ZZZYANGHO = {
+			create_pop = {
+				culture = korean
+				size = 4213382
+			}
+		}
+	}
+
+	s:STATE_YAROSLAVL = {
+		region_state:L66 = {
+			create_pop = {
+				culture = russian
+				size = 6320
+			}
+			create_pop = {
+				culture = ugrian
+				size = 1888
+			}
+		}
+	}
+
+	s:STATE_YEMEN = {
+		region_state:N58 = {
+			create_pop = {
+				culture = arab
+				size = 2480191
+			}
+			create_pop = {
+				culture = british
+				size = 12463
+			}
+		}
+		region_state:N59 = {
+			create_pop = {
+				culture = arab
+				size = 11337
+			}
+			create_pop = {
+				culture = british
+				size = 57
+			}
+		}
+		region_state:ZZZYEMENWOOD = {
+			create_pop = {
+				culture = arab
+				size = 1618560
+			}
+			create_pop = {
+				culture = british
+				size = 8133
+			}
+		}
+	}
+
+	s:STATE_YORKSHIRE = {
+		region_state:K57 = {
+			create_pop = {
+				culture = british
+				size = 388971
+			}
+		}
+	}
+
+	s:STATE_YORUBA_STATES = {
+		region_state:M31 = {
+			create_pop = {
+				culture = british
+				size = 119087
+			}
+			create_pop = {
+				culture = yoruba
+				size = 916450
+			}
+		}
+		region_state:ZZZYORUBASTATESPORT = {
+			create_pop = {
+				culture = british
+				size = 335003
+			}
+			create_pop = {
+				culture = yoruba
+				size = 2578064
+			}
+		}
+	}
+
+	s:STATE_YUCATAN = {
+		region_state:J89 = {
+			create_pop = {
+				culture = mayan
+				size = 52954
+			}
+			create_pop = {
+				culture = mexican
+				size = 109006
+			}
+			create_pop = {
+				culture = spanish
+				size = 17996
+			}
+		}
+		region_state:ZZZYUCATANFARM = {
+			create_pop = {
+				culture = mayan
+				size = 105787
+			}
+			create_pop = {
+				culture = mexican
+				size = 217762
+			}
+			create_pop = {
+				culture = spanish
+				size = 35950
+			}
+		}
+	}
+
+	s:STATE_YUNNAN = {
+		region_state:L48 = {
+			create_pop = {
+				culture = han
+				size = 1360882
+			}
+			create_pop = {
+				culture = miao
+				size = 52813
+			}
+			create_pop = {
+				culture = thai
+				size = 23098
+			}
+			create_pop = {
+				culture = yi
+				size = 213691
+			}
+		}
+	}
+
+	s:STATE_ZACATECAS = {
+		region_state:L10 = {
+			create_pop = {
+				culture = mexican
+				size = 88844
+			}
+			create_pop = {
+				culture = spanish
+				size = 28056
+			}
+		}
+	}
+
+	s:STATE_ZAMBEZI = {
+		region_state:L30 = {
+			create_pop = {
+				culture = boer
+				size = 10406
+			}
+			create_pop = {
+				culture = british
+				size = 18578
+			}
+			create_pop = {
+				culture = nguni
+				size = 47561
+			}
+			create_pop = {
+				culture = shona
+				size = 666601
+			}
+		}
+	}
+
+	s:STATE_ZAMBEZIA = {
+		region_state:J97 = {
+			create_pop = {
+				culture = lacustrine_bantu
+				size = 181512
+			}
+			create_pop = {
+				culture = makua
+				size = 543845
+			}
+			create_pop = {
+				culture = portuguese
+				size = 157395
+			}
+		}
+		region_state:J98 = {
+			create_pop = {
+				culture = lacustrine_bantu
+				size = 3483
+			}
+			create_pop = {
+				culture = makua
+				size = 10437
+			}
+			create_pop = {
+				culture = portuguese
+				size = 3022
+			}
+		}
+		region_state:ZZZZAMBEZIAPORT = {
+			create_pop = {
+				culture = lacustrine_bantu
+				size = 125771
+			}
+			create_pop = {
+				culture = makua
+				size = 376834
+			}
+			create_pop = {
+				culture = portuguese
+				size = 109060
+			}
+		}
+	}
+
+	s:STATE_ZAMBIA = {
+		region_state:J90 = {
+			create_pop = {
+				culture = bemba
+				size = 1045600
+			}
+			create_pop = {
+				culture = chewa
+				size = 597487
+			}
+			create_pop = {
+				culture = tonga
+				size = 687731
+			}
+		}
+		region_state:ZZZZAMBIACITY = {
+			create_pop = {
+				culture = bemba
+				size = 676655
+			}
+			create_pop = {
+				culture = chewa
+				size = 386661
+			}
+			create_pop = {
+				culture = tonga
+				size = 445062
+			}
+		}
+	}
+
+	s:STATE_ZANZIBAR = {
+		region_state:L97 = {
+			create_pop = {
+				culture = luo
+				size = 5605
+			}
+			create_pop = {
+				culture = sukuma
+				size = 47225
+			}
+			create_pop = {
+				culture = swahili
+				size = 376277
+			}
+		}
+	}
+
+	s:STATE_ZEALAND = {
+		region_state:L47 = {
+			create_pop = {
+				culture = danish
+				size = 185582
+			}
+		}
+	}
+
+	s:STATE_ZHEJIANG = {
+		region_state:K59 = {
+			create_pop = {
+				culture = han
+				size = 1504899
+			}
+		}
+		region_state:ZZZZHEJIANGPORT = {
+			create_pop = {
+				culture = han
+				size = 940561
+			}
+		}
+	}
+
+	s:STATE_ZHILI = {
+		region_state:N28 = {
+			create_pop = {
+				culture = han
+				size = 1560894
+			}
+			create_pop = {
+				culture = hui
+				size = 5589
+			}
+			create_pop = {
+				culture = manchu
+				size = 42547
+			}
+		}
+		region_state:N29 = {
+			create_pop = {
+				culture = han
+				size = 70950
+			}
+			create_pop = {
+				culture = hui
+				size = 254
+			}
+			create_pop = {
+				culture = manchu
+				size = 1934
+			}
+		}
+		region_state:ZZZZHILIWOOD = {
+			create_pop = {
+				culture = han
+				size = 2667732
+			}
+			create_pop = {
+				culture = hui
+				size = 9551
+			}
+			create_pop = {
+				culture = manchu
+				size = 72717
+			}
+		}
+	}
+
+	s:STATE_ZULIA = {
+		region_state:L95 = {
+			create_pop = {
+				culture = british
+				size = 12489
+			}
+			create_pop = {
+				culture = german
+				size = 13741
+			}
+			create_pop = {
+				culture = spanish
+				size = 28316
+			}
+			create_pop = {
+				culture = venezuelan
+				size = 361874
+			}
+		}
+	}
+
+	s:STATE_ZULULAND = {
+		region_state:J17 = {
+			create_pop = {
+				culture = anglo_african
+				size = 157189
+			}
+			create_pop = {
+				culture = sotho
+				size = 174928
+			}
+			create_pop = {
+				culture = zulu
+				size = 346086
+			}
+		}
+		region_state:ZZZZULULANDMINE = {
+			create_pop = {
+				culture = anglo_african
+				size = 311679
+			}
+			create_pop = {
+				culture = sotho
+				size = 346855
+			}
+			create_pop = {
+				culture = zulu
+				size = 686236
+			}
+		}
+	}
+}

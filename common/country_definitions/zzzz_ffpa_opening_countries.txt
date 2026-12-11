@@ -1,0 +1,512 @@
+REPLACE:WFI = {
+	color = { 40 160 180 }
+	country_type = recognized
+	tier = city_state
+	cultures = { melanesian }
+	capital = STATE_FIJI
+	religion = protestant
+}
+REPLACE:WPX = {
+	color = { 80 110 50 }
+	country_type = recognized
+	tier = principality
+	cultures = { melanesian }
+	capital = STATE_EASTERN_NEW_GUINEA
+	religion = animist
+}
+REPLACE:WUY = {
+	color = { 90 160 200 }
+	country_type = recognized
+	tier = principality
+	cultures = { uruguayan italian }
+	capital = STATE_URUGUAY
+	religion = catholic
+}
+REPLACE:ZZZALTOPARAGUAYWOOD = {
+	color = { 183 216 146 }
+	country_type = recognized
+	tier = city_state
+	cultures = { paraguayan bolivian quechua aimara }
+	capital = STATE_ALTO_PARAGUAY
+	religion = catholic
+}
+REPLACE:ZZZANNAMFARM = {
+	color = { 176 112 160 }
+	country_type = recognized
+	tier = city_state
+	cultures = { vietnamese khmer }
+	capital = STATE_ANNAM
+	religion = mahayana
+}
+ZZZANTIOQUIACITY = {
+	color = { 92 76 62 }
+	country_type = recognized
+	tier = city_state
+	cultures = { colombian }
+	religion = catholic
+	capital = STATE_ANTIOQUIA
+}
+REPLACE:ZZZARMENIACITY = {
+	color = { 128 80 0 }
+	country_type = recognized
+	tier = city_state
+	cultures = { armenian azerbaijani georgian }
+	capital = STATE_ARMENIA
+	religion = oriental_orthodox
+}
+REPLACE:ZZZBADENCITY = {
+	color = { 224 162 185 }
+	country_type = recognized
+	tier = city_state
+	cultures = { german alemannic }
+	capital = STATE_BADEN
+	religion = protestant
+}
+REPLACE:ZZZBANGKOKFARM = {
+	color = { 91 15 19 }
+	country_type = recognized
+	tier = city_state
+	cultures = { thai khmer }
+	capital = STATE_BANGKOK
+	religion = theravada
+}
+ZZZBIHARCITY = {
+	color = { 53 99 159 }
+	country_type = recognized
+	tier = city_state
+	cultures = { hindustani }
+	religion = hindu
+	capital = STATE_BIHAR
+}
+ZZZBOMBAYPORT = {
+	color = { 76 188 110 }
+	country_type = recognized
+	tier = city_state
+	cultures = { marathi }
+	religion = hindu
+	capital = STATE_BOMBAY
+}
+REPLACE:ZZZBOTSWANAFARM = {
+	color = { 76 131 38 }
+	country_type = recognized
+	tier = city_state
+	cultures = { tswana herero khoisan }
+	capital = STATE_BOTSWANA
+	religion = protestant
+}
+REPLACE:ZZZBUKOVINACITY = {
+	color = { 0 167 244 }
+	country_type = recognized
+	tier = city_state
+	cultures = { ukrainian romanian }
+	capital = STATE_BUKOVINA
+	religion = orthodox
+}
+ZZZCENTRALPROVINCESCITY = {
+	color = { 114 182 196 }
+	country_type = recognized
+	tier = city_state
+	cultures = { hindustani }
+	religion = hindu
+	capital = STATE_CENTRAL_PROVINCES
+}
+ZZZCEYLONPORT = {
+	color = { 137 111 147 }
+	country_type = recognized
+	tier = city_state
+	cultures = { sinhala }
+	religion = theravada
+	capital = STATE_CEYLON
+}
+REPLACE:ZZZCONGOCITY = {
+	color = { 227 131 188 }
+	country_type = recognized
+	tier = city_state
+	cultures = { bakongo mongo }
+	capital = STATE_CONGO
+	religion = animist
+}
+REPLACE:ZZZCORSICACITY = {
+	color = { 239 64 32 }
+	country_type = recognized
+	tier = city_state
+	cultures = { french italian }
+	capital = STATE_CORSICA
+	religion = catholic
+}
+REPLACE:ZZZCOSTARICAWOOD = {
+	color = { 71 129 9 }
+	country_type = recognized
+	tier = city_state
+	cultures = { costa_rican nicaraguan }
+	capital = STATE_COSTA_RICA
+	religion = catholic
+}
+REPLACE:ZZZCROATIAWOOD = {
+	color = { 112 223 0 }
+	country_type = recognized
+	tier = city_state
+	cultures = { croat serb slovene }
+	capital = STATE_CROATIA
+	religion = catholic
+}
+ZZZCUNDINAMARCACITY = {
+	color = { 191 153 185 }
+	country_type = recognized
+	tier = city_state
+	cultures = { colombian }
+	religion = catholic
+	capital = STATE_CUNDINAMARCA
+}
+REPLACE:ZZZEASTERNSERBIA = {
+	color = { 51 75 83 }
+	country_type = recognized
+	tier = principality
+	cultures = { serb hungarian albanian }
+	capital = STATE_EASTERN_SERBIA
+	religion = orthodox
+}
+ZZZEASTJAVAPORT = {
+	color = { 145 135 123 }
+	country_type = recognized
+	tier = city_state
+	cultures = { javan }
+	religion = sunni
+	capital = STATE_EAST_JAVA
+}
+REPLACE:ZZZFERGANAFARM = {
+	color = { 110 168 66 }
+	country_type = recognized
+	tier = city_state
+	cultures = { uzbek tajik kirgiz }
+	capital = STATE_FERGANA
+	religion = sunni
+}
+REPLACE:ZZZGABONMINE = {
+	color = { 187 104 84 }
+	country_type = recognized
+	tier = city_state
+	cultures = { fang }
+	capital = STATE_GABON
+	religion = animist
+}
+REPLACE:ZZZGOLDCOASTWOOD = {
+	color = { 231 151 215 }
+	country_type = recognized
+	tier = city_state
+	cultures = { akan mossi fon }
+	capital = STATE_GOLD_COAST
+	religion = animist
+}
+ZZZHENANCITY = {
+	color = { 122 206 172 }
+	country_type = recognized
+	tier = city_state
+	cultures = { han }
+	religion = confucian
+	capital = STATE_HENAN
+}
+REPLACE:ZZZHILLPUNJABFARM = {
+	color = { 160 240 160 }
+	country_type = recognized
+	tier = city_state
+	cultures = { panjabi kashmiri }
+	capital = STATE_HILL_PUNJAB
+	religion = sunni
+}
+REPLACE:ZZZHONDURASPORT = {
+	color = { 152 231 215 }
+	country_type = recognized
+	tier = city_state
+	cultures = { honduran salvadoran nicaraguan }
+	capital = STATE_HONDURAS
+	religion = catholic
+}
+ZZZHUNANCITY = {
+	color = { 160 200 98 }
+	country_type = recognized
+	tier = city_state
+	cultures = { han }
+	religion = confucian
+	capital = STATE_HUNAN
+}
+ZZZHYDERABADCITY = {
+	color = { 198 194 184 }
+	country_type = recognized
+	tier = city_state
+	cultures = { telegu }
+	religion = hindu
+	capital = STATE_HYDERABAD
+}
+REPLACE:ZZZICAFARM = {
+	color = { 223 0 176 }
+	country_type = recognized
+	tier = city_state
+	cultures = { peruvian bolivian quechua aimara }
+	capital = STATE_ICA
+	religion = catholic
+}
+ZZZJIANGSUCITY = {
+	color = { 183 129 49 }
+	country_type = recognized
+	tier = city_state
+	cultures = { han }
+	religion = confucian
+	capital = STATE_JIANGSU
+}
+ZZZKABULCITY = {
+	color = { 69 147 111 }
+	country_type = recognized
+	tier = city_state
+	cultures = { pashtun }
+	religion = sunni
+	capital = STATE_KABUL
+}
+REPLACE:ZZZKAUNASCITY = {
+	color = { 205 114 145 }
+	country_type = recognized
+	tier = city_state
+	cultures = { lithuanian latvian }
+	capital = STATE_KAUNAS
+	religion = catholic
+}
+ZZZKHORASANCITY = {
+	color = { 130 70 148 }
+	country_type = recognized
+	tier = city_state
+	cultures = { persian }
+	religion = shiite
+	capital = STATE_KHORASAN
+}
+REPLACE:ZZZLOURENCOMARQUESPORT = {
+	color = { 54 24 151 }
+	country_type = recognized
+	tier = city_state
+	cultures = { makua }
+	capital = STATE_LOURENCO_MARQUES
+	religion = animist
+}
+ZZZMINDANAOCITY = {
+	color = { 206 58 160 }
+	country_type = recognized
+	tier = city_state
+	cultures = { filipino }
+	religion = catholic
+	capital = STATE_MINDANAO
+}
+REPLACE:ZZZNEWHAMPSHIREWOOD = {
+	color = { 219 147 13 }
+	country_type = recognized
+	tier = city_state
+	cultures = { anglo_american german_american }
+	capital = STATE_NEW_HAMPSHIRE
+	religion = protestant
+}
+REPLACE:ZZZNEWMEXICOFARM = {
+	color = { 93 160 24 }
+	country_type = recognized
+	tier = city_state
+	cultures = { anglo_american german_american }
+	capital = STATE_NEW_MEXICO
+	religion = protestant
+}
+REPLACE:ZZZNEWYORKFARM = {
+	color = { 1 208 66 }
+	country_type = recognized
+	tier = city_state
+	cultures = { german_american anglo_american }
+	capital = STATE_NEW_YORK
+	religion = protestant
+}
+REPLACE:ZZZNIGERIAFARM = {
+	color = { 185 157 36 }
+	country_type = recognized
+	tier = city_state
+	cultures = { hausa tiv }
+	capital = STATE_NIGERIA
+	religion = sunni
+}
+ZZZPERNAMBUCOPORT = {
+	color = { 168 64 74 }
+	country_type = recognized
+	tier = city_state
+	cultures = { brazilian }
+	religion = catholic
+	capital = STATE_PERNAMBUCO
+}
+REPLACE:ZZZQUETTACITY = {
+	color = { 111 0 13 }
+	country_type = recognized
+	tier = city_state
+	cultures = { baluchi panjabi pashtun }
+	capital = STATE_QUETTA
+	religion = sunni
+}
+REPLACE:ZZZSANTIAGOWOOD = {
+	color = { 175 190 9 }
+	country_type = recognized
+	tier = city_state
+	cultures = { chilean }
+	capital = STATE_SANTIAGO
+	religion = catholic
+}
+ZZZSAOPAULOCITY = {
+	color = { 107 141 197 }
+	country_type = recognized
+	tier = city_state
+	cultures = { brazilian }
+	religion = catholic
+	capital = STATE_SAO_PAULO
+}
+REPLACE:ZZZSAVOYFARM = {
+	color = { 208 0 224 }
+	country_type = recognized
+	tier = city_state
+	cultures = { french alemannic }
+	capital = STATE_SAVOY
+	religion = catholic
+}
+REPLACE:ZZZSENEGALPORT = {
+	color = { 188 255 181 }
+	country_type = recognized
+	tier = city_state
+	cultures = { wolof mande }
+	capital = STATE_SENEGAL
+	religion = sunni
+}
+ZZZSICHUANCITY = {
+	color = { 99 117 61 }
+	country_type = recognized
+	tier = city_state
+	cultures = { han }
+	religion = confucian
+	capital = STATE_SICHUAN
+}
+REPLACE:ZZZSIERRALEONECITY = {
+	color = { 136 78 141 }
+	country_type = recognized
+	tier = city_state
+	cultures = { mande }
+	capital = STATE_SIERRA_LEONE
+	religion = sunni
+}
+REPLACE:ZZZSINALOAWOOD = {
+	color = { 150 57 152 }
+	country_type = recognized
+	tier = city_state
+	cultures = { mexican }
+	capital = STATE_SINALOA
+	religion = catholic
+}
+ZZZSINDHPORT = {
+	color = { 175 105 73 }
+	country_type = recognized
+	tier = city_state
+	cultures = { sindi }
+	religion = sunni
+	capital = STATE_SINDH
+}
+REPLACE:ZZZSLOVAKIAMINE = {
+	color = { 81 48 106 }
+	country_type = recognized
+	tier = city_state
+	cultures = { slovak czech }
+	capital = STATE_SLOVAKIA
+	religion = catholic
+}
+REPLACE:ZZZSOLOMONISLANDSWOOD = {
+	color = { 43 94 105 }
+	country_type = recognized
+	tier = city_state
+	cultures = { melanesian }
+	capital = STATE_SOLOMON_ISLANDS
+	religion = protestant
+}
+REPLACE:ZZZSOUTHSUMATRACITY = {
+	color = { 48 153 210 }
+	country_type = recognized
+	tier = city_state
+	cultures = { malay javan }
+	capital = STATE_SOUTH_SUMATRA
+	religion = protestant
+}
+REPLACE:ZZZTARAPACAMINE = {
+	color = { 135 51 164 }
+	country_type = recognized
+	tier = city_state
+	cultures = { chilean bolivian quechua aimara }
+	capital = STATE_TARAPACA
+	religion = catholic
+}
+REPLACE:ZZZTARTUCITY = {
+	color = { 188 242 187 }
+	country_type = recognized
+	tier = city_state
+	cultures = { estonian latvian }
+	capital = STATE_TARTU
+	religion = protestant
+}
+REPLACE:ZZZTHESSALIAWOOD = {
+	color = { 1 208 224 }
+	country_type = recognized
+	tier = city_state
+	cultures = { greek albanian }
+	capital = STATE_THESSALIA
+	religion = orthodox
+}
+REPLACE:ZZZTIANSHANCITY = {
+	color = { 94 193 6 }
+	country_type = recognized
+	tier = city_state
+	cultures = { uighur han hui kirgiz }
+	capital = STATE_TIANSHAN
+	religion = sunni
+}
+REPLACE:ZZZUBANGISHARIFARM = {
+	color = { 43 237 80 }
+	country_type = recognized
+	tier = city_state
+	cultures = { baya banda mongo }
+	capital = STATE_UBANGI_SHARI
+	religion = catholic
+}
+ZZZWESTJAVACITY = {
+	color = { 84 52 86 }
+	country_type = recognized
+	tier = city_state
+	cultures = { javan }
+	religion = sunni
+	capital = STATE_WEST_JAVA
+}
+REPLACE:ZZZYORUBASTATESPORT = {
+	color = { 1 224 17 }
+	country_type = recognized
+	tier = city_state
+	cultures = { yoruba ibo ibibio ijaw fon }
+	capital = STATE_YORUBA_STATES
+	religion = protestant
+}
+REPLACE:ZZZZAMBEZIAPORT = {
+	color = { 101 227 206 }
+	country_type = recognized
+	tier = city_state
+	cultures = { makua lacustrine_bantu shona }
+	capital = STATE_ZAMBEZIA
+	religion = animist
+}
+REPLACE:ZZZZAMBIACITY = {
+	color = { 40 236 178 }
+	country_type = recognized
+	tier = city_state
+	cultures = { bemba tonga chewa shona }
+	capital = STATE_ZAMBIA
+	religion = protestant
+}
+ZZZZHEJIANGPORT = {
+	color = { 61 123 135 }
+	country_type = recognized
+	tier = city_state
+	cultures = { han }
+	religion = confucian
+	capital = STATE_ZHEJIANG
+}

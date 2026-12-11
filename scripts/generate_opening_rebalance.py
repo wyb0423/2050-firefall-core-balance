@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""Build reproducible Firefall opening history from the installed 1.15 inputs."""
+import argparse
+from collections import Counter, defaultdict, deque
+from bisect import bisect_left
+from copy import deepcopy
+from pathlib import Path
+import re
+
+import opening_spec as spec
+from opening_world import (ROOT, SPARSE_FILE, Geography, History, distribute, entries,
+                           format_fields, history_path, mapping, parse, read,
+                           read_defs, render_history)
+
+COUNTRY_DEFS = Path("common/country_definitions/zzzz_ffpa_opening_countries.txt")
+COUNTRY_HISTORY = Path("common/history/countries/zzzz_ffpa_new_countries.txt")
+
+
+def arguments(check_loaded=False):
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("game", "firefall", "compat"):
+        parser.add_argument("--" + name + "-root", type=Path, required=True)
+    if check_loaded:
+        parser.add_argument("--load-order", type=Path, help="Launcher content_load.json")
+    else:
+        parser.add_argument("--check", action="store_true")
+    return parser.parse_args()
+
+
+def choose_retained(world, defs, geo, recommended):
+    existing = {t for t, d in defs.items() if d["country_type"] == "recognized"}
+    assert len(existing) == 282
+    # These two local anchors are the only sources for their region's homelands.
+    keep = spec.TIER2 | spec.SURVIVORS | spec.ADD.keys() | {"ZZZGUATEMALAPORT", "ZZZFLANDERSPORT"}
+    homes = {t: defs[t]["capital"] for t in existing}
+    start = {t: min(world.lands[homes[t]][t]) for t in existing}
+    regional = defaultdict(set)
+    for t, state in homes.items():
+        regional[geo.region[state]].add(t)
+    incoming = Counter(geo.region["STATE_" + state] for state, *_ in spec.NEW)
+    selected = set()
+    for region, tags in sorted(regional.items()):
+        quota = spec.QUOTAS[region] - incoming[region]
+        chosen = tags & keep
+        # A full-state singleton has no decentralized local recipient.
+        chosen |= {t for t in tags if len(world.lands[homes[t]]) == 1}
+        for state in sorted({homes[t] for t in tags}):
+            local = set(world.lands[state])
+            if local <= tags and not local & chosen:
+                chosen.add(max(local, key=lambda t: (t not in spec.AVOID, t in recommended,
+                                                      sum(world.pops[state, t].values()), t)))
+        assert len(chosen) <= quota, (region, chosen, quota)
+        while len(chosen) < quota:
+            occupied = {homes[t] for t in chosen}
+            candidates = {t for t in tags - chosen if homes[t] not in occupied}
+            def score(t):
+                pop = sum(world.pops[homes[t], t].values())
+                distance = min((geo.distance(start[t], start[k]) for k in chosen), default=0)
+                return (t not in spec.AVOID, t in recommended, defs[t]["tier"] != "city_state",
+                        pop >= 100000, distance, pop, t)
+            chosen.add(max(candidates, key=score))
+        selected.update(chosen)
+    assert keep <= selected
+    return selected, existing - selected
+
+
+def retire(world, defs, removed):
+    for state, tags in world.lands.items():
+        for old in sorted(tags.keys() & removed):
+            local = [t for t in tags if t not in removed and defs[t]["country_type"] == "decentralized"]
+            if not local:
+                local = [t for t in tags if t not in removed]
+            assert local, (state, old)
+            receiver = max(local, key=lambda t: (len(tags[t]), t))
+            tags[receiver].update(tags.pop(old))
+            world.pops[state, receiver].update(world.pops.pop((state, old)))
+            world.buildings.pop((state, old), None)
+
+
+def setup_sparse(world):
+    # Keep the existing later history as the sole owner of its wilderness and
+    # Alaska/Yukon compensation. Do not issue two create_state orders per province.
+    sparse = History.__new__(History)
+    sparse.lands = defaultdict(dict)
+    sparse.load(ROOT / SPARSE_FILE, "states")
+    for state, tags in sparse.lands.items():
+        old, = world.lands[state]
+        for land in tags.values():
+            assert land <= world.lands[state][old]
+            world.lands[state][old] -= land
+        if not world.lands[state][old]:
+            assert (state, old) == ("STATE_YUKON_TERRITORY", "WAK")
+            del world.lands[state][old]
+            del world.pops[state, old]
+            del world.buildings[state, old]
+    # Superseded upstream building levels are supplied once in the existing overlay.
+    alaska = world.buildings["STATE_ALASKA", "WAK"]
+    overwritten = {'"building_government_administration"', '"building_paper_mill"', '"building_logging_camp"'}
+    alaska[:] = [b for b in alaska if mapping(b)["building"] not in overwritten]
+    return sparse.lands
+
+
+def connected(start, allowed, edges):
+    visited, queue = {start}, deque([start])
+    while queue:
+        p = queue.popleft()
+        for n in sorted(edges[p] & allowed - visited):
+            visited.add(n)
+            queue.append(n)
+    return visited
+
+
+def city_cluster(hub, donor, geo):
+    component = connected(hub, donor, geo.edges)
+    # Grow outward in distance order. If a candidate cuts the remaining land,
+    # try another compact five-province shape around the same hub.
+    visited = set()
+    def grow(cluster):
+        key = frozenset(cluster)
+        if key in visited:
+            return None
+        visited.add(key)
+        if len(cluster) == 5:
+            rest = component - cluster
+            if not rest or connected(min(rest), rest, geo.edges) == rest:
+                return cluster
+            return None
+        border = set.union(*(geo.edges[p] for p in cluster)) & component - cluster
+        for p in sorted(border, key=lambda n: (geo.distance(hub, n), n)):
+            result = grow(cluster | {p})
+            if result:
+                return result
+        return None
+    result = grow({hub})
+    assert result, f"No five-province city cluster preserving donor connectivity around {hub}"
+    return result
+
+
+def culture_religions(firefall):
+    result = {}
+    for path in sorted((firefall / "common/cultures").glob("*.txt")):
+        for culture, _, body in entries(parse(path)):
+            if "religion" in body:
+                result[culture] = body[body.index("religion") + 2]
+    return result
+
+
+def building(tag, name, levels, pm=None):
+    fields = ["building", "=", '"building_' + name + '"', "add_ownership", "=",
+              ["country", "=", ["country", "=", '"c:' + tag + '"', "levels", "=", str(levels)]],
+              "reserves", "=", "1"]
+    if pm:
+        fields.extend(["activate_production_methods", "=", ['"pm_' + pm + '"']])
+    return fields
+
+
+def found_cities(world, defs, geo, religions):
+    templates = []
+    for i, (name, hub_type, en, zh) in enumerate(spec.NEW):
+        state, tag = "STATE_" + name, spec.new_tag(name, hub_type)
+        assert tag not in defs
+        hub = geo.hubs[state][hub_type]
+        donor, = world.lands[state]
+        assert defs[donor]["country_type"] == "decentralized"
+        land = world.lands[state][donor]
+        cluster = city_cluster(hub, land, geo)
+        assert hub in land and len(cluster) == 5 and land - cluster, (state, len(cluster))
+        world.lands[state][tag] = cluster
+        land.difference_update(cluster)
+        pool = world.pops[state, donor]
+        total = sum(pool.values())
+        allocated = distribute(pool, max(400000, min(1500000, total // 3)))
+        assert sum(allocated.values()) < total
+        world.pops[state, tag] = allocated
+        pool.subtract(allocated)
+        cultures, faiths = Counter(), Counter()
+        for attrs, size in allocated.items():
+            record = dict(attrs)
+            culture = record["culture"]
+            cultures[culture] += size
+            faiths[record.get("religion", religions[culture])] += size
+        native = [c for c, n in cultures.most_common() if c in world.homelands[state]]
+        assert native, state
+        # Use the local majority homeland. Preserve the Pashtun, Marathi and
+        # Sinhala settlement anchors even where another group has a local plurality.
+        primary = [native[0]]
+        anchor = {"KABUL": "pashtun", "BOMBAY": "marathi", "CEYLON": "sinhala"}.get(name)
+        if anchor and anchor not in primary:
+            assert anchor in native
+            primary.append(anchor)
+        # Distinct deterministic colours, kept away from both ends of the RGB range.
+        color = [str(48 + (i * shift + base) % 160) for shift, base in ((61, 5), (83, 51), (37, 111))]
+        defs[tag] = dict(color=color, country_type="recognized", tier="city_state",
+                         cultures=primary, religion=faiths.most_common(1)[0][0], capital=state)
+        pop = sum(allocated.values())
+        # Firefall city-state medians by population band (0.4–1.5M).
+        band = bisect_left((500000, 800000, 1100000), pop)
+        government, barracks = ((1, 2), (1, 3), (2, 4), (3, 6))[band]
+        buildings = [building(tag, "government_administration", government, "vertical_filing_cabinets"),
+                     building(tag, "paper_mill", 5),
+                     building(tag, "barrack", barracks, "no_organization")]
+        if geo.hubs[state].get("port") in cluster:
+            buildings.append(building(tag, "port", 1, "basic_port"))
+        world.buildings[state, tag] = buildings
+        templates.append((tag, en, zh))
+    return templates
+
+
+def port_path(land, donor, port, geo):
+    """Shortest same-state coastal corridor with at most two intermediate tiles."""
+    if not any(geo.edges[p] & geo.seas for p in land):
+        return []
+    queue, seen = deque([(port, [port])]), {port}
+    while queue:
+        p, route = queue.popleft()
+        if geo.edges[p] & land:
+            return route
+        if len(route) < 3:
+            for n in sorted(geo.edges[p] & donor - seen):
+                if geo.edges[n] & geo.seas:
+                    queue.append((n, route + [n]))
+                    seen.add(n)
+    return []
+
+
+def fix_ports(world, defs, geo):
+    for (state, tag), buildings in sorted(world.buildings.items()):
+        illegal = [b for b in buildings if mapping(b)["building"] == '"building_port"']
+        land, port = world.lands[state][tag], geo.hubs[state].get("port")
+        if not illegal or port in land:
+            continue
+        for owner, donor in world.lands[state].items():
+            if port not in donor or defs[owner]["country_type"] != "decentralized":
+                continue
+            route = port_path(land, donor, port, geo)
+            if route:
+                original = connected(port, donor, geo.edges)
+                remaining = original - set(route)
+                if remaining and connected(min(remaining), remaining, geo.edges) == remaining:
+                    donor.difference_update(route)
+                    land.update(route)
+        if port not in land:
+            buildings[:] = [b for b in buildings if b not in illegal]
+
+
+def smooth(world, defs, geo, retained):
+    anchor_regions = set("western_europe central_europe southern_europe eastern_europe balkans atlantic_coast great_plains pacific_coast".split())
+    for (state, tag), counts in world.pops.items():
+        pop = sum(counts.values())
+        if defs[tag]["country_type"] == "decentralized":
+            if geo.region[state] in spec.POOL_REGIONS:
+                world.pops[state, tag] = distribute(counts, round(pop * .8))
+            continue
+        if tag not in retained:
+            continue
+        total = pop
+        if tag in {"ZZZBUENOSAIRES", "ZZZSOUTHERNMANCHURIA"}:
+            total = 5000000
+        elif tag not in spec.SURVIVORS and pop > 3000000 and len(world.lands[state][tag]) <= 5:
+            total = 2750000
+        elif tag == "ZZZSOUTHCAROLINAMINE":
+            total = 950000
+        elif geo.region[state] in anchor_regions and tag not in spec.SURVIVORS:
+            total = max(500000, pop)
+        else:
+            total = max(175000, pop)
+        if total != pop:
+            world.pops[state, tag] = distribute(counts, total)
+    for (state, tag), buildings in world.buildings.items():
+        if tag in spec.BARRACKS:
+            for b in buildings:
+                if mapping(b)["building"] == '"building_barrack"':
+                    levels = mapping(mapping(b)["add_ownership"])["country"]
+                    if mapping(levels)["levels"] == "50":
+                        levels[levels.index("levels") + 2] = "24"
+
+
+def compile_opening(args):
+    ff = args.firefall_root
+    world, defs = History(ff), read_defs(ff)
+    original = deepcopy(defs)
+    geo = Geography(args.game_root, ff, args.compat_root)
+    recommendations = read(args.compat_root / "common/objectives/tff_objectives.txt")
+    recommended = set(re.findall(r"\bZZZ\w+", recommendations))
+    retained, removed = choose_retained(world, defs, geo, recommended)
+    retire(world, defs, removed)
+    clash = "xC02050"
+    assert all(clash in geo.provinces[s] for s in ("STATE_SOUTH_CAMEROON", "STATE_NORTH_ANGOLA"))
+    assert not geo.edges[clash] & (geo.provinces["STATE_NORTH_ANGOLA"] | geo.provinces["STATE_SOUTH_CAMEROON"])
+    assert world.lands["STATE_NORTH_ANGOLA"].pop("M63") == {clash}
+    world.pops["STATE_NORTH_ANGOLA", "M62"].update(world.pops.pop(("STATE_NORTH_ANGOLA", "M63")))
+    sparse = setup_sparse(world)
+    world.homelands["STATE_PALESTINE"].append("arab")
+    for tag, drops in spec.REMOVE.items():
+        defs[tag]["cultures"] = [c for c in defs[tag]["cultures"] if c not in drops]
+    for tag, adds in spec.ADD.items():
+        assert tag in retained
+        defs[tag]["cultures"] = list(dict.fromkeys(defs[tag]["cultures"] + adds))
+    cities = found_cities(world, defs, geo, culture_religions(ff))
+    smooth(world, defs, geo, retained)
+    fix_ports(world, defs, geo)
+    files = {history_path(k): render_history(world, k).encode() for k in ("states", "pops", "buildings")}
+    for st, tags in sparse.items():
+        world.lands[st].update(tags)
+    # Validate / augment nearby culture coverage against the final borders.
+    extend_cultures(world, defs, geo, retained | {tag for tag, _, _ in cities})
+    changed = {tag: data for tag, data in defs.items() if tag not in removed and data != original.get(tag)}
+    rows = [(("REPLACE:" if t in original else "") + t, "=", d) for t, d in sorted(changed.items())]
+    files[COUNTRY_DEFS] = ("\n".join(format_fields(rows, 0)) + "\n").encode()
+    template = read(ff / "common/history/countries/zzznewhampshirewood.txt")
+    template = template[template.index("\tc:"):template.rindex("}")]
+    history = [template.replace("ZZZNEWHAMPSHIREWOOD", tag).replace("tff_laws_07", f"tff_laws_{i % 11:02}")
+               for i, (tag, _, _) in enumerate(cities)]
+    files[COUNTRY_HISTORY] = ("COUNTRIES = {\n" + "".join(history) + "}\n").encode()
+    for lang, index in (("english", 1), ("simp_chinese", 2)):
+        lines = ["l_" + lang + ":"]
+        for city in cities:
+            lines.extend(f' {city[0]}{suffix}:0 "{city[index]}"' for suffix in ("", "_ADJ"))
+        files[Path(f"localization/{lang}/ffpa_opening_countries_l_{lang}.yml")] = ("\n".join(lines) + "\n").encode("utf-8-sig")
+    return files, removed & recommended
+
+
+def extend_cultures(world, defs, geo, retained):
+    # Only use a homeland of the capital or a physically adjoining decentralized
+    # state. Explicit local assignments cover enclaves without an adjacent sponsor.
+    frontiers = world.land_frontiers(geo, defs)
+    for tag in sorted(retained):
+        states = frontiers[tag]
+        current = defs[tag]["cultures"]
+        if not states or any(set(current) & set(world.homelands[s]) for s in states):
+            continue
+        candidates = [(s != defs[tag]["capital"], i, s, culture)
+                      for s in states for i, culture in enumerate(world.homelands[s])
+                      if culture not in spec.REMOVE.get(tag, ())]
+        assert candidates, tag
+        current.append(min(candidates)[-1])
+
+
+def main():
+    args = arguments()
+    files, retired_recommendations = compile_opening(args)
+    for path, data in files.items():
+        dest = ROOT / path
+        if args.check:
+            assert dest.is_file() and dest.read_bytes() == data, f"regenerate {path}"
+        else:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+    print(f"{len(files)} opening files {'match' if args.check else 'written'}; "
+          f"{len(spec.NEW)} new countries; retired recommended tags: {sorted(retired_recommendations)}")
+
+
+if __name__ == "__main__":
+    main()

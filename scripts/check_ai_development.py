@@ -2,6 +2,7 @@
 """Source merge and formula checks, not an emulation of native AI decisions."""
 import argparse
 import itertools
+import json
 from pathlib import Path
 import re
 
@@ -10,10 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def parse(path):
     text = path.read_text(encoding='utf-8-sig')
-    tokens = re.findall(r'#[^\n]*|"(?:\\.|[^"\\])*"|[{}=]|[^\s{}=#"]+', text)
+    tokens = re.findall(r'#[^\n]*|"(?:\\.|[^"\\])*"|[{}=]|[^\s{}=#"]+|"', text)
     result, stack = [], []
     current = result
     for token in tokens:
+        assert token != '"', f'unterminated string in {path}'
         if token.startswith('#'):
             continue
         if token == '{':
@@ -54,21 +56,27 @@ def merged(roots, directory='ai_strategies', targets=None):
         for p in sorted((root / 'common' / directory).glob('*.txt')):
             files[p.name] = p
     db = {}
-    for name, p in sorted(files.items()):
-        for key, op, value in entries(parse(p)):
-            mode, sep, target = key.partition(':')
-            if targets is not None and (target if sep else key) not in targets:
-                continue
-            if not sep:
-                db[key] = mapping(value)
-            elif mode == 'INJECT':
-                assert target in db, (p, target)
-                db[target].update(mapping(value))
-            elif mode in ('REPLACE', 'REPLACE_OR_CREATE'):
-                assert mode == 'REPLACE_OR_CREATE' or target in db, (p, target)
-                db[target] = mapping(value)
-            else:
-                raise AssertionError((p, key))
+    operations = [(p, key, value) for _, p in sorted(files.items())
+                  for key, _, value in entries(parse(p))]
+    # Whole-object AI replacements take precedence over field injections.
+    # Within a phase keep the VFS filename order (stable sort).
+    if directory == 'ai_strategies':
+        operations.sort(key=lambda item: 2 if item[1].startswith(('REPLACE:', 'REPLACE_OR_CREATE:'))
+                        else 1 if item[1].startswith('INJECT:') else 0)
+    for p, key, value in operations:
+        mode, sep, target = key.partition(':')
+        if targets is not None and (target if sep else key) not in targets:
+            continue
+        if not sep:
+            db[key] = mapping(value)
+        elif mode == 'INJECT':
+            assert target in db, (p, target)
+            db[target].update(mapping(value))
+        elif mode in ('REPLACE', 'REPLACE_OR_CREATE'):
+            assert mode == 'REPLACE_OR_CREATE' or target in db, (p, target)
+            db[target] = mapping(value)
+        else:
+            raise AssertionError((p, key))
     return db
 
 
@@ -78,12 +86,20 @@ def condition(block, state):
         if key in ('OR', 'AND'):
             children = [condition([k, o, v], state) for k, o, v in entries(value)]
             result.append(any(children) if key == 'OR' else all(children))
+        elif key == 'NOR':
+            result.append(not any(condition([k, o, v], state) for k, o, v in entries(value)))
+        elif key in ('any_scope_state', 'any_neighbouring_state'):
+            result.append(any(condition(value, s) for s in state[key]))
+        elif key in ('owner', 'scope:target_state'):
+            result.append(condition(value, state[key]))
+        elif key in ('is_country_type', 'is_homeland_of_country_cultures', 'always'):
+            result.append(state.get(key, 'yes' if key == 'always' else None) == value)
         elif key == 'ig:ig_industrialists':
             result.append(state['industrialists'])
         elif key == 'exists':
             assert value == 'ig:ig_industrialists'
             result.append(state['industrialists'])
-        elif key in ('has_game_rule', 'has_strategy', 'has_law_or_variant'):
+        elif key in ('has_game_rule', 'has_strategy', 'has_law_or_variant', 'has_modifier', 'has_variable', 'has_law'):
             result.append(value in state[key])
         elif key == 'is_ai':
             result.append(state[key] == value)
@@ -96,6 +112,8 @@ def condition(block, state):
 def calc(block, state):
     result, matched = 0, False
     for key, op, value in entries(block):
+        if key == 'desc':
+            continue
         if key == 'if':
             matched = condition(mapping(value)['limit'], state)
             if matched:
@@ -121,34 +139,87 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ('game', 'techres', 'firefall'):
         p.add_argument('--' + name + '-root', type=Path, required=True)
+    p.add_argument('--load-order', type=Path, help='Launcher content_load.json for the full playset')
+    p.add_argument('--require-final-institutions', action='store_true')
     args = p.parse_args()
-    roots = [args.game_root, args.techres_root, args.firefall_root]
-    before, after = merged(roots), merged(roots + [ROOT])
-    targets = {'ai_strategy_resource_expansion': {'weight', 'building_group_weights'},
-               'ai_strategy_industrial_expansion': {'weight', 'building_group_weights'},
-               'ai_strategy_default': {'wanted_construction_output'}}
+    roots = [args.game_root, args.techres_root, args.firefall_root, ROOT]
+    if args.load_order:
+        roots = [args.game_root] + [Path(m['path']).resolve() for m in
+                                   json.loads(args.load_order.read_text())['enabledMods']]
+        assert all(r.is_dir() for r in roots) and ROOT in roots
+        assert roots.index(args.techres_root.resolve()) < roots.index(args.firefall_root.resolve()) < roots.index(ROOT)
+    split = roots.index(ROOT)
+    prefix = roots[:split]
+    before, core, after = (merged(group) for group in (prefix, prefix + [ROOT], roots))
     own = mapping(parse(ROOT / 'common/ai_strategies/zzzz_ffpa_ai_development.txt'))
-    for target, allowed in targets.items():
-        assert set(mapping(own['INJECT:' + target])) == allowed
-        for field in allowed:
-            assert after[target][field] == mapping(own['INJECT:' + target])[field]
-        if target != 'ai_strategy_default':
-            assert {k: v for k, v in after[target].items() if k not in allowed} == {k: v for k, v in before[target].items() if k not in allowed}
+    for target in ('ai_strategy_resource_expansion', 'ai_strategy_industrial_expansion'):
+        own_values = mapping(own['REPLACE:' + target])
+        assert after[target] == own_values
+        for field in own_values.keys() | before[target].keys():
+            if field not in ('weight', 'building_group_weights'):
+                assert own_values[field] == before[target][field], (target, field)
+    default = mapping(own['INJECT:ai_strategy_default'])
+    assert set(default) == {'aggression', 'institution_scores', 'wanted_construction_output'}
+    for field in default:
+        assert core['ai_strategy_default'][field] == default[field]
+        if field != 'institution_scores':
+            assert after['ai_strategy_default'][field] == default[field]
+    expected_aggression = list(before['ai_strategy_default']['aggression'])
+    base_aggression = default['aggression']
+    assert base_aggression[:-3] == expected_aggression
+    restraint = mapping(base_aggression[-1])
+    assert restraint['multiply'] == '0.35'
+    referenced = set(re.findall(r"(?:ai_|has_je_)[a-z_]+", str(restraint['limit'])))
+    assert referenced == {'ai_conquest_requires_justification', 'has_je_conquest_reason',
+                          'ai_has_systemic_conquest_reason', 'ai_has_systemic_subjugation_reason'}
+    trigger_file = next(r / 'common/scripted_triggers/00_ai_triggers.txt' for r in reversed(roots)
+                        if (r / 'common/scripted_triggers/00_ai_triggers.txt').exists())
+    assert referenced <= mapping(parse(trigger_file)).keys()
+    political = mapping(default['institution_scores'])
+    assert set(political) == set(mapping(before['ai_strategy_default']['institution_scores']))
+    for key in ('institution_health_system', 'institution_schools'):
+        assert calc(political[key], {}) == 70
+    assert calc(political['institution_environmental_policy'], {}) == 10
+    for law, project, frontier in itertools.product((False, True), repeat=3):
+        state = dict(has_law_or_variant={'law_type:law_frontier_colonization'} if law else set(),
+                     has_variable={'ffcs_active_settlement_count_v1'} if project else set(),
+                     any_scope_state=[{'any_neighbouring_state': [
+                         {'owner': {'is_country_type': 'decentralized'},
+                          'is_homeland_of_country_cultures': 'root' if frontier else 'other'}]}])
+        assert calc(political['institution_colonial_affairs'], state) == (210 if law and (project or frontier) else 10)
+    if after['ai_strategy_default']['institution_scores'] != default['institution_scores']:
+        downstream = [r / 'common/ai_strategies/zzzzzz_ffpa_survivor_compact.txt' for r in roots[split+1:]]
+        seam = next((p for p in downstream if p.is_file()), None)
+        assert seam, 'unidentified downstream institution overlay'
+        assert seam.parents[2] == roots[-1], 'recheck the final institution writer'
+        preceding = merged(roots[:-1], targets={'ai_strategy_default'})['ai_strategy_default']
+        assert preceding['institution_scores'] == default['institution_scores']
+        assert not args.require_final_institutions, 'downstream institution_scores masks core'
+        collision = mapping(mapping(parse(seam))['INJECT:ai_strategy_default'])['institution_scores']
+        assert after['ai_strategy_default']['institution_scores'] == collision
+        assert all(calc(v, {}) == 10 for v in mapping(collision).values())
+        print('PENDING downstream institution_scores: setting-adapter still supplies flat 10s')
     # Both the colonial injection and the same-path homeland strategy must survive.
     for name in ('zzzz_ffpa_colonial_region_stances.txt', 'uw_homeland_strategies.txt'):
         for key, _, value in entries(parse(ROOT / 'common/ai_strategies' / name)):
             for field, content in mapping(value).items():
-                assert after[key.removeprefix('INJECT:')][field] == content
+                assert core[key.removeprefix('INJECT:')][field] == content
     key = 'ai_strategy_uw_reclaim_homelands'
     strategy = after[key]
     changed = {'possible', 'weight', 'diplomatic_play_boldness', 'aggression', 'state_value',
-               'secret_goal_scores', 'wargoal_weights', 'wargoal_scores'}
+               'secret_goal_scores', 'wargoal_weights', 'wargoal_scores', 'recklessness', 'secret_goal_weights',
+               'diplomatic_play_neutrality', 'unacceptable_infamy_level', 'undesirable_infamy_level'}
     assert strategy.keys() == before[key].keys()
     assert all(strategy[k] == before[key][k] for k in strategy.keys() - changed)
     possible = mapping(strategy['possible'])
     assert possible['is_subject'] == 'no' and mapping(possible['NOT']) == {'is_country_type': 'decentralized'}
-    assert mapping(possible['OR']) == {'uw_has_unowned_primary_culture_homeland': 'yes',
+    assert mapping(possible['OR']) == {'ffpa_has_unowned_settled_homeland': 'yes',
                                        'ffpa_has_unowned_claimed_state': 'yes'}
+    for field, value in {'weight': 60, 'aggression': .30, 'recklessness': .10,
+                         'diplomatic_play_boldness': 10, 'diplomatic_play_neutrality': 70,
+                         'undesirable_infamy_level': 35, 'unacceptable_infamy_level': 75}.items():
+        assert float(mapping(strategy[field])['value']) == value
+    assert float(mapping(strategy['secret_goal_weights'])['conquer']) == 1
     scores = mapping(strategy['wargoal_scores'])
     for score in (strategy['state_value'], scores['return_state'], scores['conquer_state']):
         first = next(value for field, _, value in entries(score) if field == 'if')
@@ -168,7 +239,7 @@ def main():
     text = str(construction)
     assert all(x not in text for x in ('country_rank', 'country_definition', 'geographic_region', 'has_journal_entry', 'mandate_of_heaven'))
     for pool, population, income, traditional, expense, strategy in itertools.product((0, 2500, 3250, 7500, 15000), (100000, 2000000, 10000000), (0, 50000), (False, True), (0, .5, 1), (False, True)):
-        state = dict(gdp=2000000, investment_pool_income=pool, total_population=population, fixed_income=income,
+        state = dict(year=2050, has_modifier=set(), gdp=2000000, investment_pool_income=pool, total_population=population, fixed_income=income,
                      diplomatic_pact_expense_ratio=expense, has_game_rule=set(), is_ai='yes',
                      has_strategy={'ai_strategy_industrial_expansion'} if strategy else set(),
                      has_law_or_variant={'law_type:law_traditionalism'} if traditional else set())
@@ -178,17 +249,49 @@ def main():
         expected *= .5 if traditional else 1
         expected = max(2, expected*(1-expense))
         assert abs(calc(construction, state)-expected) < 1e-8
+    # Use actual opening history classes and the upstream free construction amounts.
+    subsidies = mapping(parse(args.firefall_root / 'common/static_modifiers/tff_startup_construction.txt'))
+    for tag in ('ZZZGEORGIA', 'ZZZBUENOSAIRES', 'WPT', 'ZZZYORUBASTATESPORT', 'ZZZQUETTACITY'):
+        history = parse(args.firefall_root / ('common/history/countries/' + tag.lower() + '.txt'))
+        startup, = [key for key in subsidies if key in str(history)]
+        subsidy = float(mapping(subsidies[startup])['country_construction_add'])
+        for year in (2050, 2055, 2100, 2150):
+            state.update(year=year, has_modifier={startup}, investment_pool_income=15000,
+                         fixed_income=50000, total_population=1500000, diplomatic_pact_expense_ratio=0,
+                         has_law_or_variant=set(), has_strategy=set())
+            actual = calc(construction, state)
+            without = calc(construction, dict(state, has_modifier=set()))
+            assert abs(actual - without - subsidy*(2150-year)/100) < 1e-8
+            assert actual > 10 + subsidy*(2150-year)/100
+        for strategy_key in ('ai_strategy_industrial_expansion', 'ai_strategy_resource_expansion'):
+            entry = after[strategy_key]
+            assert condition(entry['possible'], {'has_law': set()})
+            assert calc(entry['weight'], {'literacy_rate': .1, 'industrialists': False}) > 0
     supply = parse(ROOT / 'common/scripted_triggers/ffpa_ai_supply_triggers.txt')
     assert set(mapping(supply)) == {'kai_has_high_supply'}
     assert 'mg:$GOODS$' in str(supply) and 'market_goods_cheaper' in str(supply)
     defines = mapping(mapping(parse(ROOT / 'common/defines/zzzz_ffpa_ai_development_defines.txt'))['NAI'])
     base = mapping(mapping(parse(args.game_root / 'common/defines/00_ai.txt'))['NAI'])
-    assert len(defines) == 4
+    institution_defines = dict(MAX_INSTITUTION_SPENDING_BASE=.04, MAX_INSTITUTION_SPENDING_PER_INSTITUTION=.01,
+                              INSTITUTION_CURRENT_INVESTMENT_DIVISOR=.75, MONEY_SPENDING_BUREAUCRACY_DESIRED_THRESHOLD=1.35,
+                              MONEY_SPENDING_BUREAUCRACY_EXCESSIVE_THRESHOLD=1.5)
+    effective = {}
+    files = {}
+    for r in roots:
+        files.update({path.name: path for path in (r / 'common/defines').glob('*.txt')})
+    for _, path in sorted(files.items()):
+        for n, _, body in entries(parse(path)):
+            if n == 'NAI':
+                effective.update(mapping(body))
+    assert all(float(effective[k]) == v for k, v in institution_defines.items())
+    assert len(defines) == 9
     for key, value in defines.items():
+        if key in institution_defines:
+            continue
         assert float(base[key]) < float(value) <= 1, key
     # No new timers, state interfaces, forced switching or production changes.
     assert not any(word in str(own) for word in ('set_variable', 'set_strategy', 'activate_production_method', 'every_country'))
-    print('PASS: upstream child-table merge, preserved claim/colonial rules, 14 strategy and 360 construction scenarios; four native defines')
+    print(f'PASS {len(roots)-1} mods; full economic replacements; 14 literacy, 360 demand, 20 startup and 8 institution scenarios; 9 defines')
 
 
 if __name__ == '__main__':

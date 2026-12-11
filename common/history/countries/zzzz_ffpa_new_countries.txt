@@ -1,0 +1,382 @@
+COUNTRIES = {
+	c:ZZZBIHARCITY ?= {
+		tff_laws_00 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZCENTRALPROVINCESCITY ?= {
+		tff_laws_01 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZSINDHPORT ?= {
+		tff_laws_02 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZBOMBAYPORT ?= {
+		tff_laws_03 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZCEYLONPORT ?= {
+		tff_laws_04 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZHYDERABADCITY ?= {
+		tff_laws_05 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZSICHUANCITY ?= {
+		tff_laws_06 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZHUNANCITY ?= {
+		tff_laws_07 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZZHEJIANGPORT ?= {
+		tff_laws_08 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZHENANCITY ?= {
+		tff_laws_09 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZJIANGSUCITY ?= {
+		tff_laws_10 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZWESTJAVACITY ?= {
+		tff_laws_00 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZEASTJAVAPORT ?= {
+		tff_laws_01 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZMINDANAOCITY ?= {
+		tff_laws_02 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZSAOPAULOCITY ?= {
+		tff_laws_03 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZPERNAMBUCOPORT ?= {
+		tff_laws_04 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZKABULCITY ?= {
+		tff_laws_05 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZKHORASANCITY ?= {
+		tff_laws_06 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZCUNDINAMARCACITY ?= {
+		tff_laws_07 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZANTIOQUIACITY ?= {
+		tff_laws_08 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+}

@@ -2,7 +2,7 @@
 
 ## 1. 适用范围
 
-本文件适用于本 Mod 根目录及全部子目录。本 Mod 是加载在 `[1.15] Tech & Res`、`2050: The Fire Falls` 及其 1.15 基础兼容包之后的个人适配层，只拥有统一战争 10% 恶名、AI 宣称收复、AI 经济发展、殖民塑形和通用平衡功能。
+本文件适用于本 Mod 根目录及全部子目录。本 Mod 是加载在 `[1.15] Tech & Res`、`2050: The Fire Falls` 及其 1.15 基础兼容包之后的个人适配层，负责开局分布与文化、统一战争 10% 恶名、州战争目标、AI 国内外战略、殖民塑形和通用平衡。
 
 判断定义是否正确时，必须以“Victoria 3 原版 + Tech & Res + Firefall + 1.15 基础兼容包 + 本 Mod”的实际加载顺序形成的最终数据库为准。
 
@@ -70,18 +70,24 @@ AI 地区评分只控制殖民区域；`NDiplomacy` 只控制殖民地内部省�
 - `common/ai_strategies/uw_homeland_strategies.txt`
 - 两份本地化中的 `ai_strategy_uw_reclaim_homelands_desc`
 
-同路径提供 `ai_strategy_uw_reclaim_homelands`，只调整 Firefall 战略的 `possible`、`weight`、`diplomatic_play_boldness`、`aggression`、`state_value`、`secret_goal_scores`、`wargoal_weights` 和 `wargoal_scores` 八个子表。Firefall 更新后必须逐段比较，其他顶层字段须与上游逐项一致。
+同路径提供 `ai_strategy_uw_reclaim_homelands`，只调整 Firefall 战略的 `possible`、`weight`、`diplomatic_play_boldness`、`aggression`、`state_value`、`secret_goal_scores`、`wargoal_weights` 和 `wargoal_scores` 以及恶名忍耐、中立、冒险与秘密目标基础权重。Firefall 更新后必须逐段比较，其他顶层字段须与上游逐项一致。
 
 实际宣称优先于无宣称文化故土，但普通征服不得被写成绝对禁令。分权国家持有的宣称不属于可执行收复目标。本模块不拥有全局战略刷新 define，不使用周期 on_action 或持久变量强制 `set_strategy`。
 
 ### 3.5 AI 经济发展
 
-- `common/ai_strategies/zzzz_ffpa_ai_development.txt` 仅接管资源/工业战略的 `weight`、`building_group_weights` 及默认战略的 `wanted_construction_output`。
+- `common/ai_strategies/zzzz_ffpa_ai_development.txt` 完整替换资源/工业战略，仅更改 `weight` 与 `building_group_weights`。默认战略注入建造目标、机构表和带 0.35 抑制的完整上游进攻表。
 - `common/scripted_triggers/ffpa_ai_supply_triggers.txt` 补齐上游稳定调用名 `kai_has_high_supply`；它是有意保留的非 ffpa 前缀兼容入口，不引入 Kuromi 依赖。
 - `common/buildings/zzzz_ffpa_opening_investment.txt` 仅接管首级投资候选的 `ai_value`。保留上游基值和日志分支。对应州级触发器在 `common/scripted_triggers/ffpa_ai_opening_investment.txt`。更新上游时按完整加载栈运行 README 中的 `check_opening_investment.py` 命令，复核缺口、投入和排重。
-- `common/defines/zzzz_ffpa_ai_development_defines.txt` 拥有四项原生经济/PM参数；不改变债务停建门槛、原生盈利/短缺评分或全局战略刷新。
+- `common/defines/zzzz_ffpa_ai_development_defines.txt` 拥有四项经济/PM 参数与五项机构/行政力参数；不改变债务停建门槛、原生盈利/短缺评分或全局战略刷新。
 - 更新上游时复核上述完整子表、供应 trigger 的原生市场商品 scope 和 define；不得扩展成世界扫描、强制切换战略或 PM 状态机。
 - 运行 `python3 scripts/check_ai_development.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL`。静态场景不能证明原生评分、Auto-Apply 后写和实际发展结果。
+
+### 3.6 开局历史和州恶名
+
+用 `scripts/opening_spec.py` 维护配额、保护标签、新城邦与文化。用 `scripts/generate_opening_rebalance.py` 同步三份开局历史、国家定义、国家历史及双语本地化。保留省色、持久标签与稀疏幸存者边界，完整命令见 README。工业与资源战略要对照上游完整子表。通过启动器加载清单检查下游机构表是否覆盖本包。
+
+`ffpa_state_wargoal_infamy.txt` 仅注入普通征服与归还的恶名。运行 `scripts/validate_state_wargoal_infamy.py --game-root GAME` 对照原版附庸修正与各档人口费用。统一战争继续独立维护。
 
 ## 4. 外部边界
 

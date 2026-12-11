@@ -1,6 +1,6 @@
 # 2050 Firefall — Core Balance Adapter
 
-面向 Victoria 3 1.15、`2050: The Fire Falls` 与 `[1.15] Tech & Res` 的个人核心平衡适配。该 Mod 从旧版 `2050 Firefall — Personal Preferences Adapter`（现 `FFPA — Firefall Flavor Pack`）中独立拆出，只拥有统一战争、AI 宣称收复、AI 经济发展、殖民塑形和通用平衡五组功能。
+面向 Victoria 3 1.15、`2050: The Fire Falls` 与 `[1.15] Tech & Res` 的个人核心平衡适配。该 Mod 从旧版 `2050 Firefall — Personal Preferences Adapter`（现 `FFPA — Firefall Flavor Pack`）中独立拆出，负责开局政权与人口、统一战争、AI 对外与国内战略、殖民塑形和通用平衡。
 
 ## 依赖与加载顺序
 
@@ -33,23 +33,54 @@
 - 新增 `dp_union_war_tenth` 与 `ffpa_union_war_annex_country_tenth`。
 - 把 10% 分支接入 Firefall 的 AI 恶名估值和四种统一战争开战流程。
 - 不修改 Firefall 原有的 0%、25%、50% 与 100% 分支。
-- 10% 分支从基础兼容包读取原有的总人口倍率上限 50。征服与归还州的恶名计算继续使用原有公式和折扣。
+- 10% 分支从基础兼容包读取原有的总人口倍率上限 50。普通征服与归还州使用独立的州战争目标公式。
+
+## 2050 开局分布
+
+新开局有 227 个认可政权。原有 282 国中撤销 75 国，另建 20 个五省城邦。北印度、南印度、华南、华北、印尼、巴西、大波斯和大哥伦比亚分别有 10、6、10、9、8、6、7、3 国。伊利诺伊保留两个北美前驱。同州撤销方的人口归还当地松散政权，原本仅有双城邦的四州并入保留国。
+
+北印、华南和华北的剩余松散人口池各下调 20%。超密微邦削至 275 万，布宜诺斯艾利斯与南满各 500 万，南卡罗来纳 95 万。六个原有 50 级兵营的幸存者降至 24 级。新城邦沿用 Firefall 的低科技、法律组、百年衰减修正与通用旗帜机制。
+
+埃里温获得阿塞拜疆与格鲁吉亚文化，巴勒斯坦增加阿拉伯故土。其余增配与清理逐国列在 `scripts/opening_spec.py`。静态验收分别检查松散州的全球故土匹配，以及保留的大陆政权是否有实际相邻的匹配目标。海岛远征、疟疾门槛和项目调度要在游戏内观察。
+
+开局省份按有效州表与像素地图生成。保留国家的港口需要拥有本州港口枢纽。生成器为可连通的沿海港口划转本州松散省，清除其他无效建筑。重复省 `xC02050` 仅归南喀麦隆 N53。1.15 对照存档中南喀麦隆有 38 省、北安哥拉有 22 省；地图源分别列 38 和 23 省。北安哥拉 M63 原有的 34,421 人按原文化并入本州 M62。稀疏幸存者与阿拉斯加补偿仍由三个既有后加载文件各应用一次。
+
+### 生成与验证
+
+从 Mod 根目录执行以下命令。GAME、TECHRES、FIREFALL、COMPAT 替换为安装目录，LOAD_ORDER 为启动器的 content_load.json。地图生成与检查使用 Python 3、NumPy 与 Pillow。
+
+```sh
+python3 scripts/generate_opening_rebalance.py --game-root GAME --firefall-root FIREFALL --compat-root COMPAT
+python3 scripts/generate_opening_rebalance.py --check --game-root GAME --firefall-root FIREFALL --compat-root COMPAT
+python3 scripts/check_opening_rebalance.py --game-root GAME --firefall-root FIREFALL --compat-root COMPAT --load-order LOAD_ORDER
+python3 scripts/check_ai_development.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --load-order LOAD_ORDER
+python3 scripts/validate_state_wargoal_infamy.py --game-root GAME
+```
+
+更新上游时重新生成三份同路径历史表，复查 `tff_countries.txt`、州表、枢纽与保护标签。1.15 基础兼容包的 `common/objectives/tff_objectives.txt` 仍推荐已撤销的 `ZZZSHAOZHOUMINE`。可将该项换成 `ZZZSICHUANCITY`（仅限依赖本包的组合），或在独立兼容包中直接删除该项。香港港邦 `ZZZSHAOZHOUPORT` 仍在推荐列表。
 
 ## AI 宣称收复
 
 - Firefall 的“收复故土”外交战略同时面向实际宣称与主流文化故土，并优先处理实际宣称。
 - 境外实际宣称使该战略压过 Tech & Res 的超级大国霸权战略；只有境外文化故土时仅提高普通出现权重。
 - `return_state` 获得强软偏好；`conquer_state` 仍可用于无宣称文化故土和其他高价值目标。
-- 分权国家持有的宣称州不触发实际宣称战略加成。
+- 只有其他非分权政权占有本国宣称或主流文化故土才满足战略资格。无正当理由时，认可政权间的默认进攻倾向乘以 0.35。战略自身基础进攻欲为 0.30，对宣称或故土持有者另加 2，接壤加 1.5，目标级别不高于本国再加 0.75。
+- 普通征服沿用 1.15 州估值，在附庸修正前按人口设上下限。20 万至 150 万人口州约 8–12 恶名，主流文化故土减半。归还宣称为 2–5，500 万人口的非故土枢纽约 13–15。
 - 不修改全局战略刷新 define，也不使用周期 on_action 强制切换战略。
 
 ## AI 经济发展
 
 - 资源与工业战略采用统一的识字率系数（0.75–1.25），基础权重分别为30和40；强势实业家只给工业战略额外10%权重。移除这两个战略原有的国家、地区、年代偏好，保留上游法律准入。
 - 资源战略的资源建筑权重提高10%；工业战略的制造业权重提高20%，配套资源建筑权重提高10%。保留上游商品、补贴和盈利评分。
-- 建造目标沿用原版收入、人口、法律与外交支出公式，将投资池周收入扣除额从7500降到2500，移除国家等级及历史日志专属加成；投资池积压的建造支出系数从0.75提高到0.85。原生债务停建与恢复门槛不变。
+- 建造目标沿用原版收入、人口、法律与外交支出公式，将投资池周收入扣除额从7500降到2500，移除国家等级及历史日志专属加成；投资池积压的建造支出系数从0.75提高到0.85。在支出与法律修正之后按开局类型加入 20、40、80 点免费建造，按百年期限逐年衰减。原生债务停建与恢复门槛继续生效。
 - PM评估时考虑切换的概率从0.1提高到0.2；更高产出候选的惯性系数从0.95提高到1.0，等量或较低产出候选从0.75提高到0.8。后者包含部分自动化方式，也包含降级；盈利、就业和投入品惩罚仍由原生评分决定，不保证采用最新方式。
 - 补齐上游调用但约定加载栈缺失的 `kai_has_high_supply`，无需额外安装 Kuromi AI。
+
+### 机构升级
+
+机构支出占周 GDP 的基础上限为 4%，每项机构再加 1%。行政力目标与过量阈值为 1.35、1.50，现有投资对机构评分的除数系数为 0.75。学校与医疗基础分各为 70。有殖民法且存在活跃 FFCS 项目或接壤可匹配的分权故土时，殖民机构由 10 分升至 210 分。
+
+当前 setting-adapter 的 `common/ai_strategies/zzzzzz_ffpa_survivor_compact.txt` 在最后重写整个机构表。接缝改动为删除该文件末尾的默认战略注入，保留前两个外交战略注入。Firefall 与本包的完整机构表都包含 `institution_environmental_policy = { value = 10 }`。同步后给 AI 检查命令追加 `--require-final-institutions`，可验证最终生效值。当前检查会显式报告已知冲突。
 
 ### 小国的开局投资
 
@@ -68,7 +99,7 @@
 
 **公私投资和排队。** 本地 1.15.3 的政府建设和私人投资入口分别是 `SetPotentialBuildingPriorities` 和 `SetPotentialPrivateInvestmentPriorities`。二者都通过 `ExecuteBuildingPriorityJob` 更新候选州与优先级。生产建筑评分 `CalcProductionBuildingImportanceForCountry` 会调用 `CBuildingType::CalcAIValue(CState)`。首级检查 `level_after_queued_constructions` 读取已建等级，并按州、建筑类型汇总队列。投资池准入、成本和利润权重仍会影响私人选厂。例如计划经济禁用投资池的城邦，应单列观察公营建设。按模组顺序运行 `python3 scripts/check_opening_investment.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT` 可离线复核脚本分支、缺口边界和配方估算。
 
-**GDP 验收。** 固定开局 250 个城邦，在同国、同规则、同一统计日比较有无首级加分的 A/B 存档。各取开局与第 1、3、5、10 年的 GDP 和人口，以 GDP 除以同期人口计算人均值。第 5 年两项增长率的同国配对差中位数均须达到 +5 个百分点，开局最穷四分之一的人均结果为正，至少三对独立开局中的两对同向。第 10 年两项优势仍须为正，并伴随非生计就业或固定基价增加值增长。前五个完工项目记录出资方和投产 26 周后的用工、产量。零基期无法计算增长率，单列报告绝对变化和数量。另列吞并、换地和债务停建样本。
+**GDP 验收。** 固定比较两组开局都存在的城邦，在同国、同规则、同一统计日比较有无首级加分的 A/B 存档。各取开局与第 1、3、5、10 年的 GDP 和人口，以 GDP 除以同期人口计算人均值。第 5 年两项增长率的同国配对差中位数均须达到 +5 个百分点，开局最穷四分之一的人均结果为正，至少三对独立开局中的两对同向。第 10 年两项优势仍须为正，并伴随非生计就业或固定基价增加值增长。前五个完工项目记录出资方和投产 26 周后的用工、产量。零基期无法计算增长率，单列报告绝对变化和数量。另列吞并、换地和债务停建样本。
 
 不新增周期扫描、强制战略、PM接管或持久变量。旧档随下一次原生策略重评及建筑评估生效；Auto-Apply 模块随后可能影响最终 PM，需实机观察。此调整缩小决策规则差距，不消除人口、资源、技术或财政带来的实际发展差异。
 
@@ -97,7 +128,7 @@
 
 `ffpa_innovation_cap_mirror_value` 是持久存档接口。创新上限刷新会读取旧镜像值、移除旧 modifier、计算新镜像并重新添加动态 modifier；不得改成无状态的简单 remove/add。
 
-AI 宣称收复不新增持久变量。新游戏在初始外交战略选择时使用新权重；旧存档在下一次原生外交战略重抽后生效。
+历史地图、人口、开局建筑与新标签仅用于新战役。AI 宣称收复不新增持久变量。新游戏在初始外交战略选择时使用新权重；旧存档在下一次原生外交战略重抽后生效。
 
 ## 覆盖风险
 
@@ -107,10 +138,10 @@ AI 宣称收复不新增持久变量。新游戏在初始外交战略选择时�
 - `REPLACE:uw_estimated_union_war_infamy`
 - `REPLACE:uw_start_union_war`
 - `INJECT:ai_strategy_default`
-- 同路径覆盖 `uw_homeland_strategies.txt`，仅调整 `ai_strategy_uw_reclaim_homelands` 的八个子表
-- Firefall 的 `uw_has_unowned_primary_culture_homeland` 与 `uw_has_adjacent_unowned_primary_culture_homeland`
+- 同路径覆盖 `uw_homeland_strategies.txt`，按校验器列出的字段与上游比较
+- 非分权国家的宣称与故土触发器
 - 资源/工业战略的 `weight`、`building_group_weights` 与默认战略的 `wanted_construction_output`
-- `kai_has_high_supply` 与四项 `NAI` 经济/PM define
+- `kai_has_high_supply` 与九项 `NAI` 经济、机构与 PM define
 - `NDiplomacy`
 - 七个 `institution_*` 顶层定义
 - 七个贸易中心 PM 注入

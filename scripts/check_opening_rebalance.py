@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Check shipped, layered history independently of the generator's selections."""
+from collections import Counter
+from pathlib import Path
+import re
+import json
+
+import opening_spec as spec
+from generate_opening_rebalance import COUNTRY_DEFS, COUNTRY_HISTORY, arguments, connected
+from opening_world import (ROOT, SPARSE_FILE, Geography, History, entries, mapping,
+                           parse, read, read_defs)
+
+
+def check_localization(tags):
+    collections = []
+    for lang in ("english", "simp_chinese"):
+        found = set()
+        for path in sorted((ROOT / "localization" / lang).glob("*.yml")):
+            assert path.read_bytes().startswith(b"\xef\xbb\xbf"), path
+            lines = read(path).splitlines()
+            assert lines[0] == "l_" + lang + ":"
+            for line in lines[1:]:
+                if not line.strip() or line.lstrip().startswith("#"):
+                    continue
+                match = re.match(r'^\s*([^\s:]+):\d*\s+".+"\s*$', line)
+                assert match and match[1] not in found, (path, line)
+                found.add(match[1])
+        collections.append(found)
+    assert collections[0] == collections[1]
+    assert tags | {t + "_ADJ" for t in tags} <= collections[0]
+    return len(collections[0])
+
+
+def check_playset(path, game, firefall, new, files):
+    roots = [game] + [Path(m["path"]).resolve() for m in json.loads(read(path))["enabledMods"]]
+    assert all(r.is_dir() for r in roots) and roots.index(firefall.resolve()) < roots.index(ROOT)
+    for relative in files:
+        providers = [r for r in roots if (r / relative).is_file()]
+        assert providers[-1] == ROOT, (relative, providers)
+    # Firefall's replace_paths reset earlier history and country definitions.
+    reset = json.loads(read(firefall / ".metadata/metadata.json"))["game_custom_data"]["replace_paths"]
+    for directory in ("common/country_definitions", "common/history/states", "common/history/pops", "common/history/buildings"):
+        assert directory in reset
+        visible = {}
+        for r in roots[roots.index(firefall.resolve()):]:
+            visible.update({p.name: p for p in (r / directory).glob("*.txt")})
+        if directory == "common/country_definitions":
+            for p in visible.values():
+                if p == ROOT / COUNTRY_DEFS:
+                    continue
+                keys = {k.split(":")[-1] for k, _, _ in entries(parse(p))}
+                assert not keys & new, (p, keys & new)
+        else:
+            for p in visible.values():
+                if ROOT in p.parents:
+                    continue
+                assert not re.search(r"(?m)^\s*(create_(state|pop|building)|region_state:)", read(p)), p
+    print(f"PASS effective opening history and new tag uniqueness across {len(roots)-1} enabled mods")
+
+
+def main():
+    args = arguments(check_loaded=True)
+    geo = Geography(args.game_root, args.firefall_root, args.compat_root)
+    base = History(args.firefall_root)
+    world = History(ROOT)
+    world.load(ROOT / SPARSE_FILE, "states")
+    for kind in ("pops", "buildings"):
+        world.load(ROOT / "common/history" / kind / "zzzz_ffpa_alaska_compensation.txt", kind)
+    defs = read_defs(args.firefall_root)
+    new = set()
+    for key, _, body in entries(parse(ROOT / COUNTRY_DEFS)):
+        tag = key.removeprefix("REPLACE:")
+        if tag in defs:
+            assert key.startswith("REPLACE:")
+        else:
+            assert key == tag
+            new.add(tag)
+        defs[tag] = mapping(body)
+    owners = world.owners()
+    expected = {p for tags in base.lands.values() for land in tags.values() for p in land}
+    assert set(owners) == expected
+    assert all(p in geo.provinces[state] for p, (state, tag) in owners.items())
+    assert owners["xC02050"] == ("STATE_SOUTH_CAMEROON", "N53")
+    tags = {t for _, t in owners.values()}
+    active = {t for t in tags if defs[t]["country_type"] == "recognized"}
+    assert 220 <= len(active) <= 232
+    assert len(spec.TIER2) == 21 and spec.TIER2 | spec.SURVIVORS <= active
+    assert len(spec.SURVIVORS) == 12 and spec.SPARSE <= tags - active
+    assert new == {spec.new_tag(state, hub) for state, hub, _, _ in spec.NEW} <= active
+    quotas = Counter(geo.region[defs[t]["capital"]] for t in active)
+    assert quotas == spec.QUOTAS, quotas
+    split = {s for s, v in world.lands.items() if len(active & v.keys()) > 1}
+    assert split == {"STATE_ILLINOIS"}, split
+    assert spec.ADD.keys() <= active
+    for t in active:
+        assert defs[t]["cultures"] and set(spec.ADD.get(t, [])) <= set(defs[t]["cultures"])
+        assert not set(spec.REMOVE.get(t, [])) & set(defs[t]["cultures"]), t
+    cultures = set.union(*(set(defs[t]["cultures"]) for t in active))
+    dead = [s for s, v in world.lands.items() if v.keys() - active and not cultures.intersection(world.homelands[s])]
+    assert not dead, dead
+    assert "arab" in world.homelands["STATE_PALESTINE"] and "jew" in world.homelands["STATE_PALESTINE"]
+    frontiers = world.land_frontiers(geo, defs)
+    # These countries occupy islands or complete archipelagos. Every other
+    # retained country must have a physical FFCS land/strait seed at game start.
+    islands = set("WFI WHY WIS WMG WNZ WPX ZZZAZORESFARM ZZZAZORESCITY ZZZBALEARICISLANDSPORT ZZZBERMUDACITY ZZZINDIANOCEANTERRITORY".split())
+    for t in active:
+        if t in islands and not frontiers[t]:
+            continue
+        assert any(set(defs[t]["cultures"]) & set(world.homelands[s]) for s in frontiers[t]), t
+
+    population = Counter()
+    barracks = Counter()
+    ports = 0
+    assert all(t in world.lands[s] for s, t in world.pops.keys() | world.buildings.keys())
+    for (s, t), counts in world.pops.items():
+        assert counts and min(counts.values()) > 0
+        population[t] += sum(counts.values())
+    for (s, t), buildings in world.buildings.items():
+        for body in buildings:
+            b = mapping(body)
+            if "add_ownership" in b:
+                data = mapping(mapping(b["add_ownership"])["country"])
+                assert data["country"] == '"c:' + t + '"'
+                n = int(data["levels"])
+            else:
+                n = int(b["level"])
+            assert n > 0
+            if b["building"] == '"building_port"':
+                assert geo.hubs[s].get("port") in world.lands[s][t], (s, t)
+                ports += 1
+            if b["building"] == '"building_barrack"':
+                barracks[t] += n
+    assert all(20 <= barracks[t] <= 25 for t in spec.BARRACKS), barracks
+    assert min(population[t] for t in active) >= 150000
+    for t in active - spec.SURVIVORS:
+        capital = defs[t]["capital"]
+        if len(world.lands[capital][t]) <= 5:
+            assert population[t] <= 3000000, t
+    assert all(4500000 <= population[t] <= 5500000 for t in ("ZZZBUENOSAIRES", "ZZZSOUTHERNMANCHURIA"))
+    assert 900000 <= population["ZZZSOUTHCAROLINAMINE"] <= 1000000
+    for region in spec.POOL_REGIONS:
+        # Recover the original decentralized pool after local retirements and
+        # transfers to new cities. The generator applies the 20% cut last.
+        before, allocated, after = 0, 0, 0
+        for (s, t), counts in base.pops.items():
+            if geo.region[s] == region and t not in active:
+                before += sum(counts.values())
+        for (s, t), counts in world.pops.items():
+            if geo.region[s] == region:
+                if t in new:
+                    allocated += sum(counts.values())
+                elif t not in active:
+                    after += sum(counts.values())
+        assert .75 <= after / (before - allocated) <= .85, (region, before, allocated, after)
+    histories = {k.removeprefix("c:"): body for k, op, body in entries(mapping(parse(ROOT / COUNTRY_HISTORY))["COUNTRIES"]) if op == "?="}
+    assert set(histories) == new
+    for state, hub, *_ in spec.NEW:
+        tag = spec.new_tag(state, hub)
+        state = "STATE_" + state
+        land = world.lands[state][tag]
+        assert len(land) == 5 and connected(geo.hubs[state][hub], land, geo.edges) == land
+        donor_remainder = connected(geo.hubs[state][hub], geo.provinces[state], geo.edges) - land
+        assert not donor_remainder or connected(min(donor_remainder), donor_remainder, geo.edges) == donor_remainder
+        assert 400000 <= population[tag] <= 1500000
+        assert set(defs[tag]["cultures"]) & set(world.homelands[state])
+        assert defs[tag]["religion"] and defs[tag]["capital"] == state
+        assert len(defs[tag]["color"]) == 3 and all(0 <= int(x) <= 255 for x in defs[tag]["color"])
+        data = histories[tag]
+        assert mapping(data)["tff_tech_low"] == "yes"
+        assert any(re.fullmatch("tff_laws_(0[0-9]|10)", k) for k in mapping(data))
+        assert {mapping(b)["name"] for k, _, b in entries(data) if k == "add_modifier" and
+                mapping(b)["years"] == "100" and mapping(b)["is_decaying"] == "yes"} == {
+                    "tff_startup_colonization", "tff_startup_income_city_state", "tff_startup_construction_city_state"}
+    if args.load_order:
+        files = [COUNTRY_DEFS, COUNTRY_HISTORY, SPARSE_FILE]
+        for kind in ("states", "pops", "buildings"):
+            files.append(f"common/history/{kind}/00_{kind}.txt")
+        check_playset(args.load_order, args.game_root, args.firefall_root, new, files)
+    keys = check_localization(new)
+    for path in (ROOT / "common").rglob("*.txt"):
+        parse(path)
+    json.loads(read(ROOT / ".metadata/metadata.json"))
+    print(f"PASS {len(active)} recognized, {len(new)} new; {len(quotas)} regional quotas; "
+          "21/21 Tier-2, 12/12 survivors, 4/4 wilderness tags; Illinois sole split")
+    print(f"PASS {len(owners)} unique provinces, xC02050=N53; {ports} valid ports, 0 ghosts; "
+          f"0 unmatched decentralized homelands, {len(active - islands)} mainland/frontier countries checked")
+    print(f"PASS {len(spec.REMOVE)} named culture cleanup entries; population floors/caps, 3 regional pools, "
+          f"6 survivor garrisons; {keys} bilingual BOM keys; script structure and metadata")
+
+
+if __name__ == "__main__":
+    main()
