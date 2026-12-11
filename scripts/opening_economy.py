@@ -1,0 +1,179 @@
+"""Inputs shared by the opening history writer and the on-disk economic audit."""
+from collections import defaultdict
+from fractions import Fraction
+import json
+from pathlib import Path
+import re
+
+from check_ai_development import merged, parse_text
+from opening_world import ROOT, RESOURCES, entries, layered_files, mapping, parse, read
+
+TRADE = "building_trade_center"
+TRADE_PM = '"pm_trade_center_trade_quantity_normal"'
+ALASKA = ("STATE_ALASKA", "WAK")
+LOG = "building_logging_camp"
+FISH = "building_fishing_wharf"
+COUNTRY_HISTORY = Path("common/history/countries/zzzz_ffpa_new_countries.txt")
+COMPENSATION = "zzzz_ffpa_alaska_compensation.txt"
+SCALE = 100_000  # Victoria 3 CFixedPoint
+
+
+def economy_roots(args):
+    ff, compat = args.firefall_root.resolve(), args.compat_root.resolve()
+    if getattr(args, "load_order", None):
+        mods = [Path(m["path"]).resolve() for m in json.loads(read(args.load_order))["enabledMods"]]
+        candidates = mods
+    else:
+        mods = None
+        candidates = [p.parent.parent for p in ff.parent.glob("*/.metadata/metadata.json")]
+    tech = args.techres_root
+    if tech is None:
+        matches = [p for p in candidates if json.loads(read(p / ".metadata/metadata.json")).get("id") == "tech.res"]
+        assert len(matches) == 1, "supply --techres-root for the installed Tech & Res data root"
+        tech, = matches
+    tech = tech.resolve()
+    assert json.loads(read(tech / ".metadata/metadata.json"))["id"] == "tech.res"
+    roots = [args.game_root.resolve(), *(mods if mods is not None else [tech, ff, compat, ROOT])]
+    assert roots.index(tech) < roots.index(ff) < roots.index(compat) < roots.index(ROOT)
+    return roots
+
+
+def land_shares(lands, prime, impassable, prime_weight):
+    """1.15.3 RecalcStateLandCoverage. Only the largest holding receives rounding dust."""
+    weights = {}
+    for tag, land in lands.items():
+        passable = land - impassable
+        weights[tag] = len(passable - prime) + prime_weight * len(passable & prime)
+    total = sum(weights.values())
+    if not total:
+        return dict.fromkeys(lands, 0)
+    shares = {tag: int(weight * SCALE // total) for tag, weight in weights.items()}
+    maximum = max(weights.values())
+    largest = [tag for tag, w in weights.items() if w == maximum]
+    if len(largest) == 1:
+        shares[largest[0]] += SCALE - sum(shares.values())
+    # For tied largest holdings do not rely on engine state ID order.
+    return shares
+
+
+def country_start(roots, firefall, active, generated_history):
+    """Replay the Firefall profiles and explicit grants in visible country histories."""
+    profiles = {}
+    for path in layered_files(roots, "common/scripted_effects"):
+        source = read(path)
+        if not re.search(r"(?m)^\s*(?:\w+:)?tff_(?:tech|laws)_\w+\s*=", source):
+            continue
+        for key, _, body in entries(parse_text(source, path)):
+            name = key.split(":")[-1]
+            if name.startswith(("tff_tech_", "tff_laws_")):
+                if key == name:
+                    assert name not in profiles, (path, key)
+                else:
+                    assert key == "REPLACE:" + name and name in profiles, (path, key)
+                profiles[name] = body
+    laws = merged(roots, "laws")
+    technologies, legislation = defaultdict(set), defaultdict(dict)
+    history_files = {p.name: p for p in layered_files(roots[roots.index(firefall):], "common/history/countries")}
+    if generated_history is not None:
+        history_files[COUNTRY_HISTORY.name] = ROOT / COUNTRY_HISTORY
+    for name, path in sorted(history_files.items()):
+        if generated_history is not None and name == COUNTRY_HISTORY.name:
+            data = parse_text(generated_history, path)
+        else:
+            data = parse(path)
+        for key, _, body in entries(mapping(data)["COUNTRIES"]):
+            tag = key.removeprefix("c:")
+            if tag not in active:
+                continue
+            for effect, _, value in entries(body):
+                if effect in profiles:
+                    assert value == "yes", (tag, effect, value)
+                    commands = entries(profiles[effect])
+                else:
+                    commands = [(effect, "=", value)]
+                for command, _, arg in commands:
+                    if command == "add_technology_researched":
+                        technologies[tag].add(arg)
+                    elif command == "activate_law":
+                        law = arg.removeprefix("law_type:")
+                        legislation[tag][laws[law]["group"]] = law
+                    else:
+                        assert command == "add_modifier", (tag, command)
+    assert technologies.keys() == legislation.keys() == active, "missing opening country profile"
+    effective = {}
+    for tag, groups in legislation.items():
+        selected = set(groups.values())
+        selected.update(laws[k]["parent"] for k in groups.values() if "parent" in laws[k])
+        effective[tag] = selected
+    return technologies, effective
+
+
+class ResourceLimits:
+    def __init__(self, roots, firefall, active, generated_history=None):
+        self.technologies, self.laws = country_start(roots, firefall, active, generated_history)
+        buildings = merged(roots, "buildings", {*RESOURCES, TRADE})
+        self.prerequisites, self.forbidden = {}, {}
+        for name in (*RESOURCES, TRADE):
+            fields = buildings[name]
+            self.prerequisites[name] = set(fields.get("unlocking_technologies", []))
+            if name in RESOURCES:
+                assert not {"can_build_government", "can_build_private"} & fields.keys(), name
+            # The fishing wharf has a sea-adjacency trigger. Mines have owner-law exclusions.
+            assert fields.get("potential", []) == (["is_sea_adjacent", "=", "yes"] if name == FISH else []), name
+            banned = set()
+            if "possible" in fields:
+                owner, = entries(fields["possible"])
+                assert owner[:2] == ("owner", "=")
+                clause, = entries(owner[2])
+                assert clause[:2] == ("NOT", "=")
+                tests = clause[2]
+                if tests[:2] == ["OR", "="]:
+                    assert len(tests) == 3
+                    tests = tests[2]
+                for key, op, value in entries(tests):
+                    assert (key, op) == ("has_law_or_variant", "="), (name, key)
+                    banned.add(value.removeprefix("law_type:"))
+            self.forbidden[name] = banned
+        assert buildings[TRADE]["ownership_type"] == "self"
+        normal_pm = TRADE_PM.strip('"')
+        method = merged(roots, "production_methods", {normal_pm})[normal_pm]
+        assert method["is_default"] == "yes" and not method.get("unlocking_technologies")
+        for tag in active:
+            assert self.allowed(tag, TRADE) and not self.laws[tag] & {
+                "law_sakoku", "law_canton_system", "law_isolationism"}, (tag, TRADE)
+        weights = [Fraction(m[1]) for p in layered_files(roots, "common/defines")
+                   for m in re.finditer(r"(?m)^\s*SPLIT_STATE_PRIME_LAND_WEIGHT\s*=\s*([\d.]+)", read(p))]
+        assert weights and weights[-1] > 0
+        self.prime_weight = weights[-1]
+
+    def allowed(self, tag, name):
+        return (self.prerequisites[name] <= self.technologies[tag]
+                and not self.forbidden[name] & self.laws[tag])
+
+    def capacities(self, geo, state, lands):
+        shares = land_shares(lands, geo.prime[state], geo.impassable[state], self.prime_weight)
+        for tag, land in lands.items():
+            if tag not in self.technologies:
+                continue
+            coastal = any(geo.edges[p] & geo.seas for p in land)
+            yield tag, {b: (amount * shares[tag] + SCALE // 2) // SCALE
+                        if self.allowed(tag, b) and (b != FISH or coastal) else 0
+                        for b, amount in geo.resources[state].items()}
+
+
+def level(body, state, tag):
+    fields = mapping(body)
+    if "add_ownership" not in fields:
+        return int(fields["level"])
+    (kind, _, owner), = entries(fields["add_ownership"])
+    values = mapping(owner)
+    assert values["country"] == f'"c:{tag}"', (state, tag, values)
+    if kind == "building":
+        assert values["type"] == fields["building"] and values["region"] == f'"{state}"', (state, tag, values)
+    else:
+        assert kind == "country", (state, tag, kind)
+    return int(values["levels"])
+
+
+def population_target(pop):
+    return 1 + (pop >= 500_000) + (pop >= 1_500_000)

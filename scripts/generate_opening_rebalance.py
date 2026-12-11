@@ -6,14 +6,16 @@ from bisect import bisect_left
 from copy import deepcopy
 from pathlib import Path
 import re
+from zlib import crc32
 
 import opening_spec as spec
+from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, LOG, RESOURCES, TRADE, TRADE_PM,
+                             ResourceLimits, economy_roots, level, population_target)
 from opening_world import (ROOT, SPARSE_FILE, Geography, History, distribute, entries,
                            format_fields, history_path, mapping, parse, read,
                            read_defs, render_history)
 
 COUNTRY_DEFS = Path("common/country_definitions/zzzz_ffpa_opening_countries.txt")
-COUNTRY_HISTORY = Path("common/history/countries/zzzz_ffpa_new_countries.txt")
 OBJECTIVES = Path("common/objectives/tff_objectives.txt")
 
 
@@ -42,6 +44,7 @@ def arguments(check_loaded=False):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("game", "firefall", "compat"):
         parser.add_argument("--" + name + "-root", type=Path, required=True)
+    parser.add_argument("--techres-root", type=Path, help="Tech & Res, otherwise located by mod ID")
     if check_loaded:
         parser.add_argument("--load-order", type=Path, help="Launcher content_load.json")
     else:
@@ -102,8 +105,7 @@ def retire(world, defs, removed):
 def setup_sparse(world):
     # Keep the existing later history as the sole owner of its wilderness and
     # Alaska/Yukon compensation. Do not issue two create_state orders per province.
-    sparse = History.__new__(History)
-    sparse.lands = defaultdict(dict)
+    sparse = History()
     sparse.load(ROOT / SPARSE_FILE, "states")
     for state, tags in sparse.lands.items():
         old, = world.lands[state]
@@ -297,11 +299,70 @@ def smooth(world, defs, geo, retained):
                         levels[levels.index("levels") + 2] = "24"
 
 
+def seed_economy(world, defs, geo, sparse, limits):
+    overlay = History()
+    for kind in ("pops", "buildings"):
+        overlay.load(ROOT / "common/history" / kind / COMPENSATION, kind)
+    locked = Counter()
+    for (state, tag), rows in overlay.buildings.items():
+        for row in rows:
+            name = mapping(row)["building"].strip('"')
+            if name in RESOURCES:
+                assert (state, tag) == ALASKA and name == LOG
+                locked[name] += level(row, state, tag)
+    assert locked == {LOG: 2}
+    distribution = Counter()
+    for state, owners in world.lands.items():
+        for tag, caps in limits.capacities(geo, state, owners | sparse.get(state, {})):
+            plot = state, tag
+            rows = world.buildings[plot]
+            existing = {}
+            keep = []
+            for row in rows:
+                name = mapping(row)["building"].strip('"')
+                if name in RESOURCES:
+                    assert name not in existing, (plot, name)
+                    existing[name] = row
+                elif name != TRADE:
+                    keep.append(row)
+            if state == defs[tag]["capital"]:
+                owner = ["type", "=", f'"{TRADE}"', "country", "=", f'"c:{tag}"',
+                         "levels", "=", "1", "region", "=", f'"{state}"']
+                keep.append(["building", "=", f'"{TRADE}"', "add_ownership", "=", ["building", "=", owner],
+                             "reserves", "=", "1", "activate_production_methods", "=", [TRADE_PM]])
+            fixed = locked if plot == ALASKA else Counter()
+            # Preserve legal upstream levels. The Alaska overlay owns its entire logging entry.
+            levels = Counter({b: min(level(row, state, tag), caps[b])
+                              for b, row in existing.items() if b not in fixed})
+            pop = sum(world.pops[plot].values()) + sum(overlay.pops[plot].values())
+            target = max(population_target(pop), sum(fixed.values()) + sum(levels.values()))
+            assert target <= 3, (plot, fixed, levels)
+            # Rotate equal candidates by holding, then favor the least represented resource.
+            start = crc32(f"{state}/{tag}".encode()) % len(RESOURCES)
+            priority = RESOURCES[start:] + RESOURCES[:start]
+            while sum(levels.values()) + sum(fixed.values()) < target:
+                available = [b for b in priority if b not in fixed and levels[b] < caps[b]]
+                if not available:
+                    break
+                levels[min(available, key=levels.__getitem__)] += 1
+            for name in RESOURCES:
+                n = levels[name]
+                if n:
+                    row = existing.get(name)
+                    if row is None or level(row, state, tag) != n:
+                        row = building(tag, name.removeprefix("building_"), n)
+                    keep.append(row)
+            world.buildings[plot] = keep
+            distribution[sum(levels.values()) + sum(fixed.values())] += 1
+    print("Opening resource levels (holdings):", {n: distribution[n] for n in range(4)})
+
+
 def compile_opening(args):
     ff = args.firefall_root
     world, defs = History(ff), read_defs(ff)
     original = deepcopy(defs)
-    geo = Geography(args.game_root, ff, args.compat_root)
+    roots = economy_roots(args)
+    geo = Geography(args.game_root, ff, args.compat_root, roots)
     objectives = (args.compat_root / OBJECTIVES).read_bytes()
     tag_spans = list(recommended_tag_spans(objectives))
     recommended = {tag for tag, _ in tag_spans}
@@ -322,6 +383,13 @@ def compile_opening(args):
     cities = found_cities(world, defs, geo, culture_religions(ff))
     smooth(world, defs, geo, retained)
     fix_ports(world, defs, geo)
+    template = read(ff / "common/history/countries/zzznewhampshirewood.txt")
+    template = template[template.index("\tc:"):template.rindex("}")]
+    history = [template.replace("ZZZNEWHAMPSHIREWOOD", tag).replace("tff_laws_07", f"tff_laws_{i % 11:02}")
+               for i, (tag, _, _) in enumerate(cities)]
+    country_history = "COUNTRIES = {\n" + "".join(history) + "}\n"
+    active = retained | {tag for tag, _, _ in cities}
+    seed_economy(world, defs, geo, sparse, ResourceLimits(roots, ff.resolve(), active, country_history))
     files = {history_path(k): render_history(world, k).encode() for k in ("states", "pops", "buildings")}
     for tag, (start, end) in reversed(tag_spans):
         if tag in removed:
@@ -330,15 +398,11 @@ def compile_opening(args):
     for st, tags in sparse.items():
         world.lands[st].update(tags)
     # Validate / augment nearby culture coverage against the final borders.
-    extend_cultures(world, defs, geo, retained | {tag for tag, _, _ in cities})
+    extend_cultures(world, defs, geo, active)
     changed = {tag: data for tag, data in defs.items() if tag not in removed and data != original.get(tag)}
     rows = [(("REPLACE:" if t in original else "") + t, "=", d) for t, d in sorted(changed.items())]
     files[COUNTRY_DEFS] = ("\n".join(format_fields(rows, 0)) + "\n").encode()
-    template = read(ff / "common/history/countries/zzznewhampshirewood.txt")
-    template = template[template.index("\tc:"):template.rindex("}")]
-    history = [template.replace("ZZZNEWHAMPSHIREWOOD", tag).replace("tff_laws_07", f"tff_laws_{i % 11:02}")
-               for i, (tag, _, _) in enumerate(cities)]
-    files[COUNTRY_HISTORY] = ("COUNTRIES = {\n" + "".join(history) + "}\n").encode()
+    files[COUNTRY_HISTORY] = country_history.encode()
     for lang, index in (("english", 1), ("simp_chinese", 2)):
         lines = ["l_" + lang + ":"]
         for city in cities:
@@ -370,7 +434,7 @@ def main():
         dest = ROOT / path
         if args.check:
             assert dest.is_file() and dest.read_bytes() == data, f"regenerate {path}"
-        else:
+        elif not dest.is_file() or dest.read_bytes() != data:
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(data)
     print(f"{len(files)} opening files {'match' if args.check else 'written'}; "

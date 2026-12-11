@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Check shipped, layered history independently of the generator's selections."""
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 import re
 import json
 
 import opening_spec as spec
-from generate_opening_rebalance import COUNTRY_DEFS, COUNTRY_HISTORY, OBJECTIVES, arguments, connected
+from generate_opening_rebalance import COUNTRY_DEFS, OBJECTIVES, arguments, connected
+from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, FISH, LOG, RESOURCES, TRADE, TRADE_PM,
+                             ResourceLimits, economy_roots, level, population_target)
 from opening_world import (ROOT, SPARSE_FILE, Geography, History, entries, history_path,
                            layered_files, mapping, parse, read, read_defs)
 
@@ -69,7 +71,8 @@ def check_playset(args, new, active):
     after_firefall = roots[roots.index(firefall):]
     resets = [json.loads(read(r / ".metadata/metadata.json")).get("game_custom_data", {}).get("replace_paths", [])
               for r in after_firefall]
-    required = [COUNTRY_DEFS, COUNTRY_HISTORY, Path(SPARSE_FILE), OBJECTIVES]
+    required = [COUNTRY_DEFS, COUNTRY_HISTORY, Path(SPARSE_FILE), OBJECTIVES,
+                Path("common/history/buildings") / COMPENSATION, Path("common/history/pops") / COMPENSATION]
     required.extend(history_path(kind) for kind in ("states", "pops", "buildings"))
     for directory in sorted({str(path.parent) for path in required}):
         assert directory in resets[0]
@@ -102,14 +105,80 @@ def check_playset(args, new, active):
     print(f"PASS effective opening history and new tag uniqueness across {len(roots)-1} enabled mods")
 
 
+def check_economy(world, base, defs, active, geo, limits):
+    overlay = History()
+    overlay.load(ROOT / "common/history/buildings" / COMPENSATION, "buildings")
+    locked = [(plot, mapping(row)["building"], level(row, *plot))
+              for plot, rows in overlay.buildings.items() for row in rows
+              if mapping(row)["building"].strip('"') in (*RESOURCES, TRADE)]
+    assert locked == [(ALASKA, f'"{LOG}"', 2)], locked
+    capitals = Counter()
+    placed = defaultdict(dict)
+    for (state, tag), rows in world.buildings.items():
+        for row in rows:
+            fields = mapping(row)
+            name = fields["building"].strip('"')
+            if name == TRADE:
+                assert tag in active and state == defs[tag]["capital"], (state, tag)
+                assert level(row, state, tag) == 1 and "building" in mapping(fields["add_ownership"])
+                assert fields.get("activate_production_methods") == [TRADE_PM]
+                capitals[tag] += 1
+            elif name in RESOURCES:
+                assert tag in active and name not in placed[state, tag], (state, tag, name)
+                placed[state, tag][name] = level(row, state, tag)
+    assert capitals == dict.fromkeys(active, 1), capitals
+    totals, by_type = Counter(), defaultdict(Counter)
+    for state, owners in world.lands.items():
+        for tag, caps in limits.capacities(geo, state, owners):
+            plot = state, tag
+            levels = placed[plot]
+            for b, n in levels.items():
+                assert n > 0 and limits.allowed(tag, b), (plot, b, n)
+                if b == FISH:
+                    assert any(geo.edges[p] & geo.seas for p in owners[tag]), (plot, b)
+                if plot == ALASKA and b == LOG:
+                    assert n == 2, (plot, b, n)
+                else:
+                    assert n <= caps[b], (plot, b, n, caps[b])
+            legal_existing = Counter()
+            for row in base.buildings.get(plot, []):
+                b = mapping(row)["building"].strip('"')
+                if b in RESOURCES:
+                    legal_existing[b] += level(row, state, tag)
+            if plot == ALASKA:
+                # The later file alone supplies these two historical levels.
+                caps[LOG] = legal_existing[LOG] = 2
+            retained = sum(min(n, caps[b]) for b, n in legal_existing.items())
+            target = max(population_target(sum(world.pops[plot].values())), retained)
+            total = sum(levels.values())
+            assert total == min(target, sum(caps.values())) and total <= 3, (plot, total, target, caps)
+            for b in RESOURCES:
+                n = levels.get(b, 0)
+                floor = min(legal_existing[b], caps[b])
+                assert n >= floor, (plot, b)
+                if n > floor:
+                    assert all(levels.get(other, 0) >= n - 1 for other in RESOURCES
+                               if levels.get(other, 0) < caps[other]), (plot, b, levels, caps)
+                by_type[b][n] += 1
+            totals[total] += 1
+    sites = sum(len(owners.keys() & active) for owners in world.lands.values())
+    assert sum(totals.values()) == sites
+    print(f"PASS {len(capitals)} capital trade centers; {sites} recognized holdings; "
+          f"resource levels 0/1/2/3: {[totals[n] for n in range(4)]}")
+    for b in RESOURCES:
+        print(f"  {b}: holdings at 0/1/2/3: {[by_type[b][n] for n in range(4)]}; "
+              f"levels: {sum(n * count for n, count in by_type[b].items())}")
+
+
 def main():
     args = arguments(check_loaded=True)
-    geo = Geography(args.game_root, args.firefall_root, args.compat_root)
+    roots = economy_roots(args)
+    geo = Geography(args.game_root, args.firefall_root, args.compat_root, roots)
     base = History(args.firefall_root)
     world = History(ROOT)
     world.load(ROOT / SPARSE_FILE, "states")
     for kind in ("pops", "buildings"):
-        world.load(ROOT / "common/history" / kind / "zzzz_ffpa_alaska_compensation.txt", kind)
+        world.load(ROOT / "common/history" / kind / COMPENSATION, kind)
     defs = read_defs(args.firefall_root)
     new = set()
     for key, _, body in entries(parse(ROOT / COUNTRY_DEFS)):
@@ -127,7 +196,7 @@ def main():
     assert owners["xC02050"] == ("STATE_SOUTH_CAMEROON", "N53")
     tags = {t for _, t in owners.values()}
     active = {t for t in tags if defs[t]["country_type"] == "recognized"}
-    assert 220 <= len(active) <= 232
+    assert len(active) == 227
     assert len(spec.TIER2) == 21 and spec.TIER2 | spec.SURVIVORS <= active
     assert len(spec.SURVIVORS) == 12 and spec.SPARSE <= tags - active
     assert new == {spec.new_tag(state, hub) for state, hub, _, _ in spec.NEW} <= active
@@ -162,12 +231,7 @@ def main():
     for (s, t), buildings in world.buildings.items():
         for body in buildings:
             b = mapping(body)
-            if "add_ownership" in b:
-                data = mapping(mapping(b["add_ownership"])["country"])
-                assert data["country"] == '"c:' + t + '"'
-                n = int(data["levels"])
-            else:
-                n = int(b["level"])
+            n = level(body, s, t)
             assert n > 0
             if b["building"] == '"building_port"':
                 assert geo.hubs[s].get("port") in world.lands[s][t], (s, t)
@@ -215,6 +279,7 @@ def main():
         assert {mapping(b)["name"] for k, _, b in entries(data) if k == "add_modifier" and
                 mapping(b)["years"] == "100" and mapping(b)["is_decaying"] == "yes"} == {
                     "tff_startup_colonization", "tff_startup_income_city_state", "tff_startup_construction_city_state"}
+    check_economy(world, base, defs, active, geo, ResourceLimits(roots, args.firefall_root.resolve(), active))
     if args.load_order:
         check_playset(args, new, active)
     else:

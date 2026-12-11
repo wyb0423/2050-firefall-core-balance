@@ -45,14 +45,19 @@
 
 开局省份按有效州表与像素地图生成。保留国家的港口需要拥有本州港口枢纽。生成器为可连通的沿海港口划转本州松散省，清除其他无效建筑。重复省 `xC02050` 仅归南喀麦隆 N53。1.15 对照存档中南喀麦隆有 38 省、北安哥拉有 22 省；地图源分别列 38 和 23 省。北安哥拉 M63 原有的 34,421 人按原文化并入本州 M62。稀疏幸存者与阿拉斯加补偿仍由三个既有后加载文件各应用一次。
 
+227 个认可政权各在首都拥有一级贸易中心，沿用原版建筑自持和普通交易量生产方式。资源建筑按各国实占的 `region_state` 分配。地块人口不足 50 万、50 万至不足 150 万、至少 150 万时，铁矿、煤矿、伐木场与渔场的合计目标分别为 1、2、3 级。已有合法等级计入总数，新增等级优先分给地块上等级较少的可建种类。当前 232 个地块中，合计 0、1、2、3 级的分别有 7、65、103、57 个。
+
+生成器读取各国历史中的开局科技和法律，以及兼容包地图按建筑键记录的固定资源和已探明矿藏。铁、煤需要 `shaft_mining`，渔场要求实占至少一个临海省。1.15.3 的分裂州容量按各持有方可通行省份的加权份额计算，普通省权重为 1，优质土地取 `SPLIT_STATE_PRIME_LAND_WEIGHT`（当前为 5），资源等级就近取整。没有合法容量时保留空地。阿拉斯加是唯一历史例外：WAK 的 2 级伐木补偿由原补偿文件提供，超过其开局伐木上限 0，仍占用两个名额；主建筑历史仅为该地块补 1 级渔场。历史写入量与引擎在新战役中最终保留的等级需分别核对。
+
 ### 生成与验证
 
 从 Mod 根目录执行以下命令。GAME、TECHRES、FIREFALL、COMPAT 替换为安装目录，LOAD_ORDER 为启动器的 content_load.json。地图生成与检查使用 Python 3、NumPy 与 Pillow。
 
 ```sh
-python3 scripts/generate_opening_rebalance.py --game-root GAME --firefall-root FIREFALL --compat-root COMPAT
-python3 scripts/generate_opening_rebalance.py --check --game-root GAME --firefall-root FIREFALL --compat-root COMPAT
-python3 scripts/check_opening_rebalance.py --game-root GAME --firefall-root FIREFALL --compat-root COMPAT --load-order LOAD_ORDER
+python3 scripts/generate_opening_rebalance.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
+python3 scripts/generate_opening_rebalance.py --check --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
+python3 scripts/check_opening_rebalance.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT --load-order LOAD_ORDER
+python3 scripts/generate_sparse_survivor_borders.py --check FIREFALL
 python3 scripts/check_ai_development.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --load-order LOAD_ORDER
 python3 scripts/validate_state_wargoal_infamy.py --game-root GAME
 ```

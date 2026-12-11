@@ -10,6 +10,7 @@ from check_ai_development import entries, mapping, parse
 
 ROOT = Path(__file__).resolve().parents[1]
 SPARSE_FILE = "common/history/states/zzzz_ffpa_sparse_survivor_borders.txt"
+RESOURCES = ("building_iron_mine", "building_coal_mine", "building_logging_camp", "building_fishing_wharf")
 
 
 def read(path):
@@ -37,15 +38,27 @@ def province(value):
 
 
 class Geography:
-    def __init__(self, game, firefall, compat):
+    def __init__(self, game, firefall, compat, map_roots=None):
         self.hubs = {}
         self.provinces = {}
+        self.prime, self.impassable, self.resources = {}, {}, {}
         # Alaska's farm hub is the sole downstream map overlay.
-        for path in layered_files([firefall, compat, ROOT], "map_data/state_regions"):
+        for path in layered_files(map_roots or [firefall, compat, ROOT], "map_data/state_regions"):
             for state, _, body in entries(parse(path)):
                 fields = mapping(body)
                 if "provinces" in fields:
                     self.provinces[state] = set(map(province, fields["provinces"]))
+                    self.prime[state] = set(map(province, fields.get("prime_land", [])))
+                    self.impassable[state] = set(map(province, fields.get("impassable", [])))
+                    capped = mapping(fields.get("capped_resources", []))
+                    resources = {b: int(capped.get(b, 0)) for b in RESOURCES}
+                    for field, _, row in entries(body):
+                        if field == "resource":
+                            deposit = mapping(row)
+                            name = deposit["type"].strip('"')
+                            if name in resources:
+                                resources[name] += int(deposit.get("amount", 0)) + int(deposit.get("discovered_amount", 0))
+                    self.resources[state] = resources
                     self.hubs[state] = {k: province(fields[k]) for k in
                                         ("city", "mine", "farm", "wood", "port") if k in fields}
         self.region = {}
@@ -92,13 +105,14 @@ class Geography:
 
 
 class History:
-    def __init__(self, root):
+    def __init__(self, root=None):
         self.lands = defaultdict(dict)
         self.homelands = defaultdict(list)
         self.pops = defaultdict(Counter)
         self.buildings = defaultdict(list)
-        for kind in ("states", "pops", "buildings"):
-            self.load(root / history_path(kind), kind)
+        if root is not None:
+            for kind in ("states", "pops", "buildings"):
+                self.load(root / history_path(kind), kind)
 
     def load(self, path, kind):
         outer = mapping(parse(path))

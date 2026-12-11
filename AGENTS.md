@@ -87,6 +87,8 @@ AI 地区评分只控制殖民区域；`NDiplomacy` 只控制殖民地内部省�
 
 用 `scripts/opening_spec.py` 维护配额、保护标签、新城邦与文化。用 `scripts/generate_opening_rebalance.py` 同步三份开局历史、国家定义、国家历史、双语本地化与推荐目标。推荐目标从 1.15 基础兼容包的 `common/objectives/tff_objectives.txt` 同路径生成，只移除已撤销标签，保留插图和其余卡片顺序。保留省色、持久标签与稀疏幸存者边界，完整命令见 README。工业与资源战略要对照上游完整子表。通过启动器加载清单检查下游机构表是否覆盖本包。
 
+`scripts/opening_economy.py` 读取开局科技、法律、资源限制与分裂州土地份额。生成时先确定最终边界和人口，再添加首都贸易中心和地块资源；校验时重读落盘建筑和后加载补偿。更新上游后按 README 复核建筑前置条件、贸易中心自持与普通交易量 PM、已探明资源、优质土地权重以及渔场实占海岸。WAK 在阿拉斯加的两级历史伐木是唯一超限例外，只能由原补偿文件提供，计入三级总额。生成器和校验器都应能报告零资源地块。
+
 `ffpa_state_wargoal_infamy.txt` 仅注入普通征服与归还的恶名。运行 `scripts/validate_state_wargoal_infamy.py --game-root GAME` 对照原版附庸修正与各档人口费用。统一战争继续独立维护。
 
 ## 4. 外部边界

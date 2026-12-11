@@ -10,7 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def parse(path):
-    text = path.read_text(encoding='utf-8-sig')
+    return parse_text(path.read_text(encoding='utf-8-sig'), path)
+
+
+def parse_text(text, path):
     tokens = re.findall(r'#[^\n]*|"(?:\\.|[^"\\])*"|[{}=]|[^\s{}=#"]+|"', text)
     result, stack = [], []
     current = result
