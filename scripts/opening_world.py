@@ -97,6 +97,9 @@ class Geography:
                     self.straits[a].add(b)
                     self.straits[b].add(a)
 
+    def has_sea_coast(self, state, land):
+        return any(self.edges[p] & self.seas for p in land - self.impassable[state])
+
     def distance(self, a, b):
         y, x = self.position[a]
         yy, xx = self.position[b]

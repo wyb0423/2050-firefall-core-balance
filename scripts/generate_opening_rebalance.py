@@ -220,12 +220,11 @@ def found_cities(world, defs, geo, religions):
         # Firefall city-state medians by population band (0.4–1.5M).
         band = bisect_left((500000, 800000, 1100000), pop)
         government, barracks = ((1, 2), (1, 3), (2, 4), (3, 6))[band]
-        buildings = [building(tag, "government_administration", government, "vertical_filing_cabinets"),
-                     building(tag, "paper_mill", 5),
-                     building(tag, "barrack", barracks, "no_organization")]
-        if geo.hubs[state].get("port") in cluster:
-            buildings.append(building(tag, "port", 1, "basic_port"))
-        world.buildings[state, tag] = buildings
+        world.buildings[state, tag] = [
+            building(tag, "government_administration", government, "vertical_filing_cabinets"),
+            building(tag, "paper_mill", 5),
+            building(tag, "barrack", barracks, "no_organization"),
+        ]
         templates.append((tag, en, zh))
     return templates
 
@@ -249,9 +248,9 @@ def port_path(land, donor, port, geo):
 
 def fix_ports(world, defs, geo):
     for (state, tag), buildings in sorted(world.buildings.items()):
-        illegal = [b for b in buildings if mapping(b)["building"] == '"building_port"']
+        ports = [b for b in buildings if mapping(b)["building"] == '"building_port"']
         land, port = world.lands[state][tag], geo.hubs[state].get("port")
-        if not illegal or port in land:
+        if not ports or port in land:
             continue
         for owner, donor in world.lands[state].items():
             if port not in donor or defs[owner]["country_type"] != "decentralized":
@@ -263,8 +262,8 @@ def fix_ports(world, defs, geo):
                 if remaining and connected(min(remaining), remaining, geo.edges) == remaining:
                     donor.difference_update(route)
                     land.update(route)
-        if port not in land:
-            buildings[:] = [b for b in buildings if b not in illegal]
+        if port not in land and not geo.has_sea_coast(state, land):
+            buildings[:] = [b for b in buildings if b not in ports]
 
 
 def smooth(world, defs, geo, retained):
@@ -383,6 +382,12 @@ def compile_opening(args):
     cities = found_cities(world, defs, geo, culture_religions(ff))
     smooth(world, defs, geo, retained)
     fix_ports(world, defs, geo)
+    # New ports must not trigger the existing historical land transfers.
+    for tag, _, _ in cities:
+        state = defs[tag]["capital"]
+        land = world.lands[state][tag]
+        if geo.hubs[state].get("port") in land or geo.has_sea_coast(state, land):
+            world.buildings[state, tag].append(building(tag, "port", 1, "basic_port"))
     template = read(ff / "common/history/countries/zzznewhampshirewood.txt")
     template = template[template.index("\tc:"):template.rindex("}")]
     history = [template.replace("ZZZNEWHAMPSHIREWOOD", tag).replace("tff_laws_07", f"tff_laws_{i % 11:02}")

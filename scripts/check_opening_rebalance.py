@@ -223,7 +223,9 @@ def main():
 
     population = Counter()
     barracks = Counter()
-    ports = 0
+    coastal = {(s, t) for s, holdings in world.lands.items() for t, land in holdings.items()
+               if geo.has_sea_coast(s, land)}
+    ports = set()
     assert all(t in world.lands[s] for s, t in world.pops.keys() | world.buildings.keys())
     for (s, t), counts in world.pops.items():
         assert counts and min(counts.values()) > 0
@@ -234,10 +236,17 @@ def main():
             n = level(body, s, t)
             assert n > 0
             if b["building"] == '"building_port"':
-                assert geo.hubs[s].get("port") in world.lands[s][t], (s, t)
-                ports += 1
+                assert (s, t) in coastal or geo.hubs[s].get("port") in world.lands[s][t], (s, t)
+                assert (s, t) not in ports and (t not in new or n == 1), (s, t, n)
+                ports.add((s, t))
             if b["building"] == '"building_barrack"':
                 barracks[t] += n
+    historical_coastal_ports = {plot for plot in coastal & base.buildings.keys()
+                               if any(mapping(b)["building"] == '"building_port"' for b in base.buildings[plot])}
+    assert historical_coastal_ports <= ports, historical_coastal_ports - ports
+    coastal_countries = {t for _, t in coastal} & active
+    missing_ports = coastal_countries - {t for _, t in ports}
+    assert not missing_ports, sorted(missing_ports)
     assert all(20 <= barracks[t] <= 25 for t in spec.BARRACKS), barracks
     assert min(population[t] for t in active) >= 150000
     for t in active - spec.SURVIVORS:
@@ -290,7 +299,8 @@ def main():
     json.loads(read(ROOT / ".metadata/metadata.json"))
     print(f"PASS {len(active)} recognized, {len(new)} new; {len(quotas)} regional quotas; "
           "21/21 Tier-2, 12/12 survivors, 4/4 wilderness tags; Illinois sole split")
-    print(f"PASS {len(owners)} unique provinces, xC02050=N53; {ports} valid ports, 0 ghosts; "
+    print(f"PASS {len(owners)} unique provinces, xC02050=N53; {len(ports)} ports cover "
+          f"{len(coastal_countries)} coastal countries; no port without a coastal holding or its regional hub; "
           f"0 unmatched decentralized homelands, {len(active - islands)} mainland/frontier countries checked")
     print(f"PASS {len(spec.REMOVE)} named culture cleanup entries; population floors/caps, 3 regional pools, "
           f"6 survivor garrisons; {keys} bilingual BOM keys; script structure and metadata")
