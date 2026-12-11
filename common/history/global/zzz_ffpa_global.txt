@@ -2,6 +2,7 @@
 # an after-lobby on-action prevents the durations resetting on save load.
 GLOBAL = {
 	every_country = {
+		limit = { NOT = { is_country_type = decentralized } }
 		add_modifier = {
 			name = ffpa_postwar_population_recovery
 			years = 50
@@ -10,6 +11,14 @@ GLOBAL = {
 		add_modifier = {
 			name = ffpa_postwar_reconstruction
 			years = 10
+			is_decaying = yes
+		}
+	}
+	every_decentralized_country = {
+		limit = { num_states > 0 }
+		add_modifier = {
+			name = ffpa_postwar_birth_recovery
+			years = 50
 			is_decaying = yes
 		}
 	}

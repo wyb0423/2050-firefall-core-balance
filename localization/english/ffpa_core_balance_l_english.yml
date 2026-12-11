@@ -1,6 +1,8 @@
 ﻿l_english:
  ffpa_postwar_population_recovery: "Postwar Population Recovery"
  ffpa_postwar_population_recovery_desc: "#lore As the mid-century nuclear devastation and decades of displacement recede, surviving communities are putting down permanent roots once more. Returning families and compensatory birthrates are steadily mending demographic gaps, while resettled populations converge faster in tongue and creed. This recovery wave fades gradually over fifty years as society normalizes.#!"
+ ffpa_postwar_birth_recovery: "Postwar Baby Boom"
+ ffpa_postwar_birth_recovery_desc: "#lore Families scattered by the war have begun to settle near one another again. Children are filling homes that stood empty for a generation.#!"
  ffpa_postwar_reconstruction: "Postwar Reconstruction"
  ffpa_postwar_reconstruction_desc: "#lore Salvaged pre-war girders, intact roadbeds, and emergency material requisitions allow public works to raise new towns at a fraction of ordinary cost. Once the initial clearance and emergency rebuilding drive winds down, these construction advantages decay linearly to zero over ten years.#!"
  ffpa_double_innovation_cap: "Postwar Research Mobilization"

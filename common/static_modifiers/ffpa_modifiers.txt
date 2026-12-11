@@ -5,6 +5,11 @@ ffpa_postwar_population_recovery = {
 	state_assimilation_mult = 0.5
 }
 
+ffpa_postwar_birth_recovery = {
+	icon = gfx/interface/icons/ffcb_icons/ffcb_icon_population_recovery.dds
+	state_birth_rate_mult = 0.5
+}
+
 ffpa_postwar_reconstruction = {
 	icon = gfx/interface/icons/ffcb_icons/ffcb_icon_postwar_reconstruction.dds
 	state_construction_mult = 0.5
