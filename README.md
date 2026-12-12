@@ -27,7 +27,13 @@
 
 使用相邻 `2050-firefall-v115-compat` 仓库的 `tools/build_resources.py` 同步真实资源地图与本包阿拉斯加覆盖。阿拉斯加仅保留安克雷奇农场枢纽，撤销固定 140 耕地，采用真实资源的 13；人口和历史建筑补偿保留。`generate_sparse_survivor_borders.py --check` 核对本覆盖除枢纽外与相邻兼容包地图一致。生成及存档迁移方法见兼容包 README。
 
-## 可选飞机名品兼容
+## 可选公司兼容
+
+### 立陶宛公司
+
+启用 More Unique Companies 后，基础兼容包的 tools/build_optional.py 在本包生成同路径的 00_flavoured_companies_Lithuania.txt。Stumbras 和 Sanitas 各有五处地理条件改用考纳斯州。原文件的其他内容及水培、制药兼容补丁保持不变。此文件由 .optional-lithuania-files.json 单独校验，随播放集在本机生成或清理。
+
+### 飞机名品
 
 播放集同时启用 More Unique Companies 时，本包位于公司包及其 Tech & Res 兼容补丁之后。1.15 基础兼容包的 tools/build_optional.py 可在此生成两份同路径脚本和两份本地化文件，把喷火与容克合并为“欧洲名制飞机”。原版西科斯基飞机和日本飞机保持独立，飞机工业的建筑类型仍由公司兼容补丁提供。
 

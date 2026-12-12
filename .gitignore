@@ -37,3 +37,5 @@ dist/
 /common/company_types/00_flavoured_companies_GB.txt
 /localization/english/replace/zzzz_firefall_aircraft_l_english.yml
 /localization/simp_chinese/replace/zzzz_firefall_aircraft_l_simp_chinese.yml
+/.optional-lithuania-files.json
+/common/company_types/00_flavoured_companies_Lithuania.txt
