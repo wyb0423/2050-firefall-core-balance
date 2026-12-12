@@ -54,7 +54,7 @@ ai_strategy_uw_reclaim_homelands = {
 		# Confident against anyone holding our cultural homelands or claimed states.
 		if = {
 			limit = {
-				scope:target_country = {
+				scope:target_country ?= {
 					NOT = { is_country_type = decentralized }
 					NOT = { is_subject_of = root }
 					any_scope_state = {
@@ -79,7 +79,7 @@ ai_strategy_uw_reclaim_homelands = {
 		# Strong push to attack holders of primary-culture homelands or claimed states.
 		if = {
 			limit = {
-				scope:target_country = {
+				scope:target_country ?= {
 					NOT = { is_country_type = decentralized }
 					NOT = { is_subject_of = root }
 					any_scope_state = {
@@ -107,24 +107,28 @@ ai_strategy_uw_reclaim_homelands = {
 			}
 		}
 
-		# Less aggressive against countries we're just antagonistic against, rather than belligerent/domineering
+		# Strategy previews can run before a target is selected.
 		if = {
-			limit = {
-				has_attitude = {
-					who = scope:target_country
-					attitude = antagonistic
+			limit = { exists = scope:target_country }
+			# Less aggressive against countries we're just antagonistic against, rather than belligerent/domineering
+			if = {
+				limit = {
+					has_attitude = {
+						who = scope:target_country
+						attitude = antagonistic
+					}
 				}
+				multiply = 0.25
 			}
-			multiply = 0.25
-		}
 
-		# More aggressive against ideological enemies, a bit less aggressive against ideological allies
-		multiply = {
-			value = "ai_ideological_opinion(scope:target_country)"
-			multiply = -0.1
-			add = 1
-			max = 2.0
-			min = 0.5
+			# More aggressive against ideological enemies, a bit less aggressive against ideological allies
+			multiply = {
+				value = "ai_ideological_opinion(scope:target_country)"
+				multiply = -0.1
+				add = 1
+				max = 2.0
+				min = 0.5
+			}
 		}
 	}
 
@@ -213,7 +217,7 @@ ai_strategy_uw_reclaim_homelands = {
 			# Finish existing claims against this target before taking unrelated states.
 			if = {
 				limit = {
-					scope:target_country = {
+					scope:target_country ?= {
 						any_scope_state = {
 							has_claim_by = root
 						}
@@ -227,8 +231,9 @@ ai_strategy_uw_reclaim_homelands = {
 	secret_goal_scores = {
 		conquer = {
 			trigger = {
+				exists = scope:target_country
 				can_reach_target_country_to_conquer = { TARGET_COUNTRY = scope:target_country }
-				scope:target_country = {
+				scope:target_country ?= {
 					NOT = { is_country_type = decentralized }
 					NOT = { is_subject_of = root }
 					any_scope_state = {
@@ -244,6 +249,7 @@ ai_strategy_uw_reclaim_homelands = {
 
 				if = {
 					limit = {
+						exists = scope:target_country
 						has_strategic_adjacency = scope:target_country
 					}
 					add = 500
@@ -251,6 +257,7 @@ ai_strategy_uw_reclaim_homelands = {
 
 				if = {
 					limit = {
+						exists = scope:target_country
 						scope:target_country.country_rank <= root.country_rank
 					}
 					add = 250

@@ -93,9 +93,27 @@ def condition(block, state):
             result.append(not any(condition([k, o, v], state) for k, o, v in entries(value)))
         elif key in ('any_scope_state', 'any_neighbouring_state'):
             result.append(any(condition(value, s) for s in state[key]))
+        elif key == 'NOT':
+            result.append(not condition(value, state))
+        elif key == 'scope:target_country':
+            assert op == '?='
+            target = state.get(key)
+            result.append(target is not None and condition(value, target))
+        elif key == 'exists' and value == 'scope:target_country':
+            if state.get(value) is None:
+                return False
+            result.append(True)
+        elif key == 'has_attitude':
+            assert mapping(value) == {'who': 'scope:target_country', 'attitude': 'antagonistic'}
+            result.append(state['scope:target_country']['antagonistic'])
+        elif key == 'has_strategic_adjacency':
+            result.append(state[value]['adjacent'])
+        elif key == 'scope:target_country.country_rank':
+            assert (op, value) == ('<=', 'root.country_rank')
+            result.append(state['scope:target_country']['rank'] <= state['rank'])
         elif key in ('owner', 'scope:target_state'):
             result.append(condition(value, state[key]))
-        elif key in ('is_country_type', 'is_homeland_of_country_cultures', 'always'):
+        elif key in ('is_country_type', 'is_homeland_of_country_cultures', 'always', 'is_subject_of', 'has_claim_by'):
             result.append(state.get(key, 'yes' if key == 'always' else None) == value)
         elif key == 'ig:ig_industrialists':
             result.append(state['industrialists'])
@@ -136,6 +154,26 @@ def calc(block, state):
             elif key == 'max': result = min(result, v)
             else: raise AssertionError(key)
     return result
+
+
+def check_homeland_target(strategy):
+    boldness, aggression = strategy['diplomatic_play_boldness'], strategy['aggression']
+    conquer = mapping(mapping(strategy['secret_goal_scores'])['conquer'])
+    assert next(entries(conquer['trigger'])) == ('exists', '=', 'scope:target_country')
+    for absent in ({}, {'scope:target_country': None}):
+        assert calc(boldness, absent) == 10 and calc(aggression, absent) == .30
+        assert not condition(conquer['trigger'], absent)
+        assert calc(conquer['score'], absent) == 500  # No target-dependent bonus.
+    target = dict(any_scope_state=[{'has_claim_by': 'root'}], adjacent=True, rank=3, antagonistic=False)
+    state = {'scope:target_country': target, 'rank': 3, '"ai_ideological_opinion(scope:target_country)"': 0}
+    assert calc(boldness, state) == 60 and calc(aggression, state) == 4.55
+    assert calc(conquer['score'], state) == 1250
+    target['antagonistic'] = True
+    assert calc(aggression, state) == 4.55 * .25
+    for field, value in [('is_subject_of', 'root'), ('is_country_type', 'decentralized')]:
+        target[field] = value
+        assert calc(boldness, state) == 10 and calc(aggression, state) == .30 * .25
+        del target[field]
 
 
 def main():
@@ -232,6 +270,7 @@ def main():
                 assert core[key.removeprefix('INJECT:')][field] == content
     key = 'ai_strategy_uw_reclaim_homelands'
     strategy = after[key]
+    check_homeland_target(strategy)
     changed = {'possible', 'weight', 'diplomatic_play_boldness', 'aggression', 'state_value',
                'secret_goal_scores', 'wargoal_weights', 'wargoal_scores', 'recklessness', 'secret_goal_weights',
                'diplomatic_play_neutrality', 'unacceptable_infamy_level', 'undesirable_infamy_level'}
