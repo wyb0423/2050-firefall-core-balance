@@ -27,6 +27,12 @@
 
 使用相邻 `2050-firefall-v115-compat` 仓库的 `tools/build_resources.py` 同步真实资源地图与本包阿拉斯加覆盖。阿拉斯加仅保留安克雷奇农场枢纽，撤销固定 140 耕地，采用真实资源的 13；人口和历史建筑补偿保留。`generate_sparse_survivor_borders.py --check` 核对本覆盖除枢纽外与相邻兼容包地图一致。生成及存档迁移方法见兼容包 README。
 
+## 可选飞机名品兼容
+
+播放集同时启用 More Unique Companies 时，本包位于公司包及其 Tech & Res 兼容补丁之后。1.15 基础兼容包的 tools/build_optional.py 可在此生成两份同路径脚本和两份本地化文件，把喷火与容克合并为“欧洲名制飞机”。原版西科斯基飞机和日本飞机保持独立，飞机工业的建筑类型仍由公司兼容补丁提供。
+
+这些本地文件由 .optional-aircraft-files.json 校验，不随仓库发布。切换播放集或停用公司包后，按基础兼容包 README 重新执行 --apply 和 --check。撤回整组可选兼容前执行 --clear，勿手工改动生成文件。
+
 ## 统一战争 10% 恶名
 
 - 为 Firefall 的 `uw_infamy_cost` 增加 10% 规则选项。
