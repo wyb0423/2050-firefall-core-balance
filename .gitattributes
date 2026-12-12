@@ -1,0 +1,6 @@
+# Preserve byte hashes used by build_optional.py
+/common/company_types/00_flavoured_companies_GB.txt -text
+/common/company_types/00_flavoured_companies_Lithuania.txt -text
+/common/prestige_goods/00_unique_company_prestige_goods.txt -text
+/localization/english/replace/zzzz_firefall_aircraft_l_english.yml -text
+/localization/simp_chinese/replace/zzzz_firefall_aircraft_l_simp_chinese.yml -text

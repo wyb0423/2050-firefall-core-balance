@@ -1,0 +1,6 @@
+{
+  "common/company_types/00_flavoured_companies_GB.txt": "cfabad91a04d561a60a3713afa822d6d2300318ebd050730d04d1692d024e0f6",
+  "common/prestige_goods/00_unique_company_prestige_goods.txt": "248553e8a9cfd5f8a5c4d2ecc6701b61216be328df111d87fa3b01eae33a2a64",
+  "localization/english/replace/zzzz_firefall_aircraft_l_english.yml": "a4b7c5532846442a6554d1a20a2e62369c07e45746e8b2c37e61c5576be13375",
+  "localization/simp_chinese/replace/zzzz_firefall_aircraft_l_simp_chinese.yml": "f74559455e2d59ae9185ec08288f73788f9b12df9331d436475e56bbd8e33590"
+}
