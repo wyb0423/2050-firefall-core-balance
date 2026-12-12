@@ -159,16 +159,39 @@ def main():
         own_values = mapping(own['REPLACE:' + target])
         assert after[target] == own_values
         for field in own_values.keys() | before[target].keys():
+            if target == 'ai_strategy_industrial_expansion' and field == 'goods_stances':
+                original = before[target][field]
+                assert original[-6::3] == ['space_assets', 'space_assets']
+                assert own_values[field] == original[:-3]
+                superpower = mapping(original[-1])
+                continue
             if field not in ('weight', 'building_group_weights'):
                 assert own_values[field] == before[target][field], (target, field)
     default = mapping(own['INJECT:ai_strategy_default'])
-    assert set(default) == {'aggression', 'institution_scores', 'wanted_construction_output'}
+    assert set(default) == {'aggression', 'institution_scores', 'wanted_construction_output', 'goods_stances'}
+    goods = default['goods_stances']
+    assert goods[:-3] == before['ai_strategy_default']['goods_stances']
+    assert goods[-3] == 'space_assets' and goods.count('space_assets') == 1
+    superpower['trigger'] = ['has_strategy', '=', 'ai_strategy_industrial_expansion'] + superpower['trigger']
+    assert mapping(goods[-1]) == superpower
     for field in default:
         assert core['ai_strategy_default'][field] == default[field]
         if field != 'institution_scores':
             assert after['ai_strategy_default'][field] == default[field]
     expected_aggression = list(before['ai_strategy_default']['aggression'])
     base_aggression = default['aggression']
+    def update_reachability(block):
+        count = 0
+        for i, item in enumerate(block):
+            if isinstance(item, list):
+                count += update_reachability(item)
+            elif item == 'can_reach_target_country':
+                assert block[i+1:i+3] == ['=', 'yes']
+                block[i] = 'can_reach_target_country_to_conquer'
+                block[i+2] = ['TARGET_COUNTRY', '=', 'scope:target_country']
+                count += 1
+        return count
+    assert update_reachability(expected_aggression) == 3
     assert base_aggression[:-3] == expected_aggression
     restraint = mapping(base_aggression[-1])
     assert restraint['multiply'] == '0.35'
@@ -271,7 +294,12 @@ def main():
             assert condition(entry['possible'], {'has_law': set()})
             assert calc(entry['weight'], {'literacy_rate': .1, 'industrialists': False}) > 0
     supply = parse(ROOT / 'common/scripted_triggers/ffpa_ai_supply_triggers.txt')
-    assert set(mapping(supply)) == {'kai_has_high_supply'}
+    assert set(mapping(supply)) == {'REPLACE_OR_CREATE:kai_has_high_supply'}
+    assert supply[-1][:3] == ['market', '?', '=']
+    for root in roots:
+        provider = root / 'common/scripted_triggers/kai_scripted_triggers.txt'
+        if provider.is_file():
+            assert mapping(parse(provider))['kai_has_high_supply'] == supply[-1]
     assert 'mg:$GOODS$' in str(supply) and 'market_goods_cheaper' in str(supply)
     defines = mapping(mapping(parse(ROOT / 'common/defines/zzzz_ffpa_ai_development_defines.txt'))['NAI'])
     base = mapping(mapping(parse(args.game_root / 'common/defines/00_ai.txt'))['NAI'])

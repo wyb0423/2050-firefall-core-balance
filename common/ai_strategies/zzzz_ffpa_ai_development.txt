@@ -284,14 +284,6 @@ REPLACE:ai_strategy_industrial_expansion = {
 				}
 			}
 		}
-		# Superpowers wants to go into space race (WIP)
-		space_assets = {
-			stance = wants_high_supply
-			trigger = {
-				has_technology_researched = space_rocketery
-				has_modifier = ztr_superpower
-			}
-		}
 	}
 	building_group_weights = {
 		bg_manufacturing = 1.5
@@ -326,6 +318,282 @@ REPLACE:ai_strategy_industrial_expansion = {
 }
 
 INJECT:ai_strategy_default = {
+	# INJECT replaces this whole table. Keep the Firefall stances in their original order.
+	goods_stances = {
+		small_arms = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = line_infantry
+			}
+		}
+		artillery = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = artillery
+			}
+		}
+		ammunition = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = general_staff
+			}
+		}
+		aeroplanes = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = military_aviation
+				country_rank >= rank_value:major_power
+			}
+		}
+		tanks = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = mobile_armor
+				country_rank >= rank_value:major_power
+			}
+		}
+		clippers = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = navigation
+				NOT = {
+					has_technology_researched = gantry_cranes
+				}
+				has_port_country = yes
+			}
+		}
+		manowars = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = admiralty
+				NOT = {
+					has_technology_researched = ironclad_tech
+				}
+				has_port_country = yes
+			}
+		}
+		steamers = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = gantry_cranes
+				has_port_country = yes
+			}
+		}
+		ironclads = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = ironclad_tech
+				has_port_country = yes
+			}
+		}
+		radios = {
+			stance = wants_high_supply
+			trigger = {
+				OR = {
+					has_technology_researched = defense_in_depth
+					has_technology_researched = sea_lane_strategies
+				}
+			}
+		}
+		paper = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = centralization
+				total_population >= 1000000
+			}
+		}
+		telephones = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = central_planning
+			}
+		}
+		electricity = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = electrical_generation
+			}
+		}
+		coal = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = atmospheric_engine
+			}
+		}
+		engines = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = railways
+			}
+		}
+		# oil = {
+		# 	stance = wants_high_supply
+		# 	trigger = {
+		# 		has_technology_researched = combustion_engine
+		# 	}
+		# }
+		oil = {
+			stance = wants_export
+			trigger = {
+				has_technology_researched = combustion_engine
+				kai_has_high_supply = {
+					GOODS = oil
+				}
+			}
+		}
+		hardwood = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = urbanization
+			}
+		}
+		# grain = {
+		# 	stance = wants_high_supply
+		# 	trigger = {
+		# 		has_famine = yes
+		# 	}
+		# }
+		# Construction goods (Helps early game)
+		wood = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = urbanization
+			}
+		}
+		iron = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = urban_planning
+				NOT = {
+					has_technology_researched = steel_frame_buildings
+				}
+			}
+		}
+		tools = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = urban_planning
+			}
+		}
+		steel = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = steel_frame_buildings
+			}
+		}
+		glass = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = steel_frame_buildings
+			}
+		}
+		explosives = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = steel_frame_buildings
+			}
+		}
+		#T&R Here we want to simulate not industrialized nations exporting raw materials
+		water = {
+			stance = wants_high_supply
+		}
+		alloys = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = mechanized_workshops
+			}
+		}
+		gas = {
+			stance = wants_export
+			trigger = {
+				has_technology_researched = gas_turbine
+				kai_has_high_supply = {
+					GOODS = gas
+				}
+			}
+		}
+		good_uranium = {
+			stance = wants_export
+			trigger = {
+				has_technology_researched = verrier_nuclear_physics_tech
+				kai_has_high_supply = {
+					GOODS = good_uranium
+				}
+			}
+		}
+		lead = {
+			stance = wants_export
+			trigger = {
+				has_technology_researched = thermal_cracking
+				kai_has_high_supply = {
+					GOODS = lead
+				}
+			}
+		}
+		sulfur = {
+			stance = wants_export
+			trigger = {
+				has_technology_researched = thermal_cracking
+				kai_has_high_supply = {
+					GOODS = sulfur
+				}
+			}
+		}
+		bauxite = {
+			stance = wants_export
+			trigger = {
+				has_technology_researched = bayer_process
+				kai_has_high_supply = {
+					GOODS = bauxite
+				}
+			}
+		}
+		copper = {
+			stance = wants_export
+			trigger = {
+				has_technology_researched = thermal_cracking
+				kai_has_high_supply = {
+					GOODS = copper
+				}
+			}
+		}
+		commonores = {
+			stance = wants_export
+			trigger = {
+				has_technology_researched = thermal_cracking
+				kai_has_high_supply = {
+					GOODS = commonores
+				}
+			}
+		}
+		advancedores = {
+			stance = wants_export
+			trigger = {
+				has_technology_researched = semiconductor
+				kai_has_high_supply = {
+					GOODS = advancedores
+				}
+			}
+		}
+		rare_earths = {
+			stance = wants_export
+			trigger = {
+				has_technology_researched = rare_earths
+				kai_has_high_supply = {
+					GOODS = rare_earths
+				}
+			}
+		}
+		# Keep the second stance in a separate table, active only during industrial expansion.
+		space_assets = {
+			stance = wants_high_supply
+			trigger = {
+				has_strategy = ai_strategy_industrial_expansion
+				has_technology_researched = space_rocketery
+				has_modifier = ztr_superpower
+			}
+		}
+	}
 	# Vanilla 1.13 formula, with a smaller investment-income deduction and no
 	# rank / historical-journal / country-specific strategy multipliers.
 	# A target is not a spending order: native debt and budget checks still apply.
@@ -880,7 +1148,7 @@ INJECT:ai_strategy_default = {
 						}
 					}
 				}
-				can_reach_target_country = yes
+				can_reach_target_country_to_conquer = { TARGET_COUNTRY = scope:target_country }
 			}
 			add = 10
 		}
@@ -899,7 +1167,7 @@ INJECT:ai_strategy_default = {
 						}
 					}
 				}
-				can_reach_target_country = yes
+				can_reach_target_country_to_conquer = { TARGET_COUNTRY = scope:target_country }
 			}
 			add = 10
 		}
@@ -918,7 +1186,7 @@ INJECT:ai_strategy_default = {
 						}
 					}
 				}
-				can_reach_target_country = yes
+				can_reach_target_country_to_conquer = { TARGET_COUNTRY = scope:target_country }
 			}
 			add = 15
 		}

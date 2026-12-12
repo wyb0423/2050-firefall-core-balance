@@ -1,8 +1,8 @@
 # Compatibility entry point called by Tech & Res / Firefall's AI strategies.
-# The approved stack does not include Kuromi AI, which originally supplied it.
+# Use the same safe market lookup with or without Kuromi AI.
 # Country scope -> market -> market good. Keep the upstream parameter contract.
-kai_has_high_supply = {
-	market = {
+REPLACE_OR_CREATE:kai_has_high_supply = {
+	market ?= {
 		mg:$GOODS$ = {
 			market_goods_cheaper > {
 				value = 1
