@@ -74,13 +74,13 @@ def check_playset(args, new, active):
     required = [COUNTRY_DEFS, COUNTRY_HISTORY, Path(SPARSE_FILE), OBJECTIVES,
                 Path("common/history/buildings") / COMPENSATION, Path("common/history/pops") / COMPENSATION]
     required.extend(history_path(kind) for kind in ("states", "pops", "buildings"))
-    for directory in sorted({str(path.parent) for path in required}):
+    for directory in sorted({path.parent.as_posix() for path in required}):
         assert directory in resets[0]
         start = max(i for i, paths in enumerate(resets)
                     if any(directory == p or directory.startswith(p + "/") for p in paths))
         visible = layered_files(after_firefall[start:], directory)
         for path in required:
-            if str(path.parent) == directory:
+            if path.parent.as_posix() == directory:
                 assert ROOT / path in visible, f"shadowed {path}"
         if directory == "common/objectives":
             check_objectives(compat, active, visible)

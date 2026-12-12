@@ -368,7 +368,10 @@ def compile_opening(args):
     retained, removed = choose_retained(world, defs, geo, recommended)
     retire(world, defs, removed)
     clash = "xC02050"
-    assert all(clash in geo.provinces[s] for s in ("STATE_SOUTH_CAMEROON", "STATE_NORTH_ANGOLA"))
+    # Geography sees the final map. History(ff) still reads the raw double assignment.
+    owners = {state for state, land in geo.provinces.items() if clash in land}
+    assert owners in ({"STATE_SOUTH_CAMEROON"}, {"STATE_SOUTH_CAMEROON", "STATE_NORTH_ANGOLA"}), owners
+    assert clash in world.lands["STATE_SOUTH_CAMEROON"]["N53"]
     assert not geo.edges[clash] & (geo.provinces["STATE_NORTH_ANGOLA"] | geo.provinces["STATE_SOUTH_CAMEROON"])
     assert world.lands["STATE_NORTH_ANGOLA"].pop("M63") == {clash}
     world.pops["STATE_NORTH_ANGOLA", "M62"].update(world.pops.pop(("STATE_NORTH_ANGOLA", "M63")))
@@ -437,9 +440,10 @@ def main():
     files, retired_recommendations = compile_opening(args)
     for path, data in files.items():
         dest = ROOT / path
+        matches = dest.is_file() and dest.read_bytes().replace(b"\r\n", b"\n") == data.replace(b"\r\n", b"\n")
         if args.check:
-            assert dest.is_file() and dest.read_bytes() == data, f"regenerate {path}"
-        elif not dest.is_file() or dest.read_bytes() != data:
+            assert matches, f"regenerate {path}"
+        elif not matches:
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(data)
     print(f"{len(files)} opening files {'match' if args.check else 'written'}; "
