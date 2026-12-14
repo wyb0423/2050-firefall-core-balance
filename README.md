@@ -25,7 +25,7 @@
 
 本 Mod 本身不依赖两个 Auto-Apply Mod 或 FFPA Firefall Flavor Pack。将本 Mod 放在 Firefall 与 Tech & Res 之后，是为了让覆盖和注入针对完整上游数据库生效。
 
-使用相邻 `2050-firefall-v115-compat` 仓库的 `tools/build_resources.py` 同步真实资源地图与本包阿拉斯加覆盖。阿拉斯加仅保留安克雷奇农场枢纽，撤销固定 140 耕地，采用真实资源的 13；人口和历史建筑补偿保留。`generate_sparse_survivor_borders.py --check` 核对本覆盖除枢纽外与相邻兼容包地图一致。生成及存档迁移方法见兼容包 README。
+使用相邻 `2050-firefall-v115-compat` 仓库的 `tools/build_resources.py` 同步真实资源地图与本包阿拉斯加覆盖。阿拉斯加仅保留安克雷奇农场枢纽，撤销固定 140 耕地，采用真实资源的 13；人口和历史建筑补偿保留。`generate_sparse_survivor_borders.py --check` 核对本覆盖除枢纽外与相邻兼容包地图一致。生成方法见兼容包 README。本版从新战役开始。
 
 ## 可选公司兼容
 
@@ -130,7 +130,7 @@ python3 scripts/validate_state_wargoal_infamy.py --game-root GAME
 
 **GDP 验收。** 固定比较两组开局都存在的城邦，在同国、同规则、同一统计日比较有无首级加分的 A/B 存档。各取开局与第 1、3、5、10 年的 GDP 和人口，以 GDP 除以同期人口计算人均值。第 5 年两项增长率的同国配对差中位数均须达到 +5 个百分点，开局最穷四分之一的人均结果为正，至少三对独立开局中的两对同向。第 10 年两项优势仍须为正，并伴随非生计就业或固定基价增加值增长。前五个完工项目记录出资方和投产 26 周后的用工、产量。零基期无法计算增长率，单列报告绝对变化和数量。另列吞并、换地和债务停建样本。
 
-不新增周期扫描、强制战略、PM接管或持久变量。旧档随下一次原生策略重评及建筑评估生效；Auto-Apply 模块随后可能影响最终 PM，需实机观察。此调整缩小决策规则差距，不消除人口、资源、技术或财政带来的实际发展差异。
+不新增周期扫描、强制战略、PM接管或持久变量。策略重评及建筑评估后，Auto-Apply 模块可能影响最终 PM，需实机观察。此调整缩小决策规则差距，不消除人口、资源、技术或财政带来的实际发展差异。
 
 ## 殖民塑形
 
@@ -153,17 +153,17 @@ python3 scripts/validate_state_wargoal_infamy.py --game-root GAME
 
 ## 复核开局与 AI
 
-- 若同一省份在两个州出现，先核对最终州表和开局归属。当前 `xC02050` 在南喀麦隆，由 `N53` 持有。原始 Firefall 的重复声明和兼容包已消解的单一声明都要得到相同结果。使用新局验证领土和港口，旧档保留其已有归属。
+- 若同一省份在两个州出现，先核对最终州表和开局归属。当前 `xC02050` 在南喀麦隆，由 `N53` 持有。原始 Firefall 的重复声明和兼容包已消解的单一声明都要得到相同结果。使用新局验证领土和港口。
 - 若 AI 的商品偏好缺失，检查最终的整张 `goods_stances` 表及启用条件。以 `space_assets` 为例，工业扩张中的超级大国和满足出口条件的普通国家应走不同分支。再检查其他商品的立场仍然存在。
 - 验证目标国家时区分候选是否存在、目标是否可达及是否获得分数。历史日志中 `uw_homeland_strategies.txt` 的缺失目标仍需独立复测，不能用征服可达性检查替代。
 
 ## 存档兼容
 
-拆分没有改变任何游戏规则、事件、modifier、scripted effect 或持久变量 ID。旧存档若要维持拆分前的完整功能，需要同时启用本 Mod 与 `FFPA — Firefall Flavor Pack`。
+拆分没有改变任何游戏规则、事件、modifier、scripted effect 或持久变量 ID。新局若需要国家风味内容，请同时启用本 Mod 与 `FFPA — Firefall Flavor Pack`。
 
 `ffpa_innovation_cap_mirror_value` 是持久存档接口。创新上限刷新会读取旧镜像值、移除旧 modifier、计算新镜像并重新添加动态 modifier；不得改成无状态的简单 remove/add。
 
-历史地图、人口、开局建筑与新标签仅用于新战役。AI 宣称收复不新增持久变量。新游戏在初始外交战略选择时使用新权重；旧存档在下一次原生外交战略重抽后生效。
+历史地图、人口、开局建筑与新标签仅用于新战役。AI 宣称收复不新增持久变量。新游戏在初始外交战略选择时使用新权重。
 
 ## 覆盖风险
 
@@ -182,4 +182,3 @@ python3 scripts/validate_state_wargoal_infamy.py --game-root GAME
 - 七个贸易中心 PM 注入
 
 文件名前缀只提供加载顺序，不代表冲突已经解决。
-# 2050-firefall-core-balance

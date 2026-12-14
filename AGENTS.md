@@ -81,9 +81,12 @@ AI 地区评分只控制殖民区域；`NDiplomacy` 只控制殖民地内部省�
 - `common/buildings/zzzz_ffpa_opening_investment.txt` 仅接管首级投资候选的 `ai_value`。保留上游基值和日志分支。对应州级触发器在 `common/scripted_triggers/ffpa_ai_opening_investment.txt`。更新上游时按完整加载栈运行 README 中的 `check_opening_investment.py` 命令，复核缺口、投入和排重。
 - `common/defines/zzzz_ffpa_ai_development_defines.txt` 拥有四项经济/PM 参数与五项机构/行政力参数；不改变债务停建门槛、原生盈利/短缺评分或全局战略刷新。
 - 更新上游时复核上述完整子表、供应 trigger 的原生市场商品 scope 和 define；不得扩展成世界扫描、强制切换战略或 PM 状态机。
+- 解析、键合并及顺序规则由 `scripts/pdx_script.py` 提供，生成器和检查器直接导入此模块。
 - 运行 `python3 scripts/check_ai_development.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL`。静态场景不能证明原生评分、Auto-Apply 后写和实际发展结果。
 
 ### 3.6 开局历史和州恶名
+
+`scripts/pdx_script.py` 读取有序字段和分层定义。AI、开局投资与州恶名的离线检查共用 `scripts/ai_simulation.py`，生成器不依赖检查入口。
 
 用 `scripts/opening_spec.py` 维护配额、保护标签、新城邦与文化。用 `scripts/generate_opening_rebalance.py` 同步三份开局历史、国家定义、国家历史、双语本地化与推荐目标。推荐目标从 1.15 基础兼容包的 `common/objectives/tff_objectives.txt` 同路径生成，只移除已撤销标签，保留插图和其余卡片顺序。保留省色、持久标签与稀疏幸存者边界，完整命令见 README。工业与资源战略要对照上游完整子表。通过启动器加载清单检查下游机构表是否覆盖本包。
 
@@ -151,7 +154,7 @@ AI 地区评分只控制殖民区域；`NDiplomacy` 只控制殖民地内部省�
 - `git diff --check` 无新增空白错误。
 - 统一战争复核 UI 顺序、AI 估值和四种开战分支。
 - 殖民复核地区评分、内部省份形状以及玩家同受 define 影响。
-- 新游戏、旧存档和月度刷新分别验证人口恢复与创新镜像。
+- 新游戏、同版读档和月度刷新分别验证人口恢复与创新镜像。
 - 贸易中心复核基础/External Trade II 容量以及五档船运投入。
 - AI 宣称收复复核战略资格与权重、目标国家欲望、`return_state`/`conquer_state` 选择、分权国家排除以及超级大国切换。
 
@@ -160,6 +163,6 @@ AI 地区评分只控制殖民区域；`NDiplomacy` 只控制殖民地内部省�
 ## 8. Git 与交付
 
 - 开工和交付都运行 `git status --short --branch`。
-- 未经明确要求，不执行 `git add`、`git commit`、`git reset`、`git checkout --`、`git clean`、rebase 或 force push。
+- 改动通过验证后按仓提交，仅按用户要求推送。保留用户原有修改，禁止强推。
 - 不提交本机游戏路径、Workshop 路径、日志、存档、崩溃转储或发布压缩包。
 - 交付说明修改文件、上游覆盖、存档接口、静态/运行时验证以及工作树状态。
