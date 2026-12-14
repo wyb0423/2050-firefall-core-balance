@@ -4,7 +4,8 @@ import argparse
 import operator
 from pathlib import Path
 
-from check_ai_development import ROOT, calc, entries, mapping, merged, parse
+from ai_simulation import calc
+from pdx_script import ROOT, entries, mapping, merged, parse
 
 LOG, SHOP = 'building_logging_camp', 'building_tooling_workshop'
 FISH, COTTON = 'building_fishing_wharf', 'building_cotton_plantation'

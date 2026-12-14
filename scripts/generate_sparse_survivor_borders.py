@@ -272,13 +272,13 @@ def main() -> None:
     expected = render(args.firefall_root)
 
     if args.check:
-        actual = OUTPUT.read_text(encoding="utf-8-sig")
-        assert actual.replace("\r\n", "\n") == expected, f"regenerate {OUTPUT}"
+        if OUTPUT.read_bytes() != expected.encode("utf-8"):
+            raise SystemExit(f"regenerate {OUTPUT}")
         print("Sparse survivor borders and Alaska compensation match Firefall: 74 of 2650 provinces retained")
         return
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(expected, encoding="utf-8", newline="\r\n")
+    OUTPUT.write_bytes(expected.encode("utf-8"))
     print(f"wrote {OUTPUT}")
 
 

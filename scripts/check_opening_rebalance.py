@@ -7,10 +7,11 @@ import json
 
 import opening_spec as spec
 from generate_opening_rebalance import COUNTRY_DEFS, OBJECTIVES, arguments, connected
-from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, FISH, LOG, RESOURCES, TRADE, TRADE_PM,
+from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, FISH, LOG, TRADE, TRADE_PM,
                              ResourceLimits, economy_roots, level, population_target)
-from opening_world import (ROOT, SPARSE_FILE, Geography, History, entries, history_path,
-                           layered_files, mapping, parse, read, read_defs)
+from opening_world import (RESOURCES, SPARSE_FILE, Geography, History, history_path,
+                           layered_files, read, read_defs)
+from pdx_script import ROOT, entries, mapping, parse
 
 
 def check_localization(tags):

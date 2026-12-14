@@ -4,7 +4,8 @@ import argparse
 from itertools import product
 from pathlib import Path
 
-from check_ai_development import ROOT, calc, entries, mapping, parse
+from ai_simulation import calc
+from pdx_script import ROOT, entries, mapping, parse
 
 
 def check(vanilla_paths):

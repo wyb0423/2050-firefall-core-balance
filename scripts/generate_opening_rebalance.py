@@ -9,11 +9,11 @@ import re
 from zlib import crc32
 
 import opening_spec as spec
-from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, LOG, RESOURCES, TRADE, TRADE_PM,
+from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, LOG, TRADE, TRADE_PM,
                              ResourceLimits, economy_roots, level, population_target)
-from opening_world import (ROOT, SPARSE_FILE, Geography, History, distribute, entries,
-                           format_fields, history_path, mapping, parse, read,
-                           read_defs, render_history)
+from opening_world import (RESOURCES, SPARSE_FILE, Geography, History, distribute,
+                           format_fields, history_path, read, read_defs, render_history)
+from pdx_script import ROOT, entries, mapping, parse
 
 COUNTRY_DEFS = Path("common/country_definitions/zzzz_ffpa_opening_countries.txt")
 OBJECTIVES = Path("common/objectives/tff_objectives.txt")

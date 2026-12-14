@@ -1,14 +1,12 @@
 """Lossless readers for the repeated effects in Firefall's opening history."""
 from collections import Counter, defaultdict
 from pathlib import Path
-import re
 
 import numpy as np
 from PIL import Image
 
-from check_ai_development import entries, mapping, parse
+from pdx_script import ROOT, entries, mapping, parse
 
-ROOT = Path(__file__).resolve().parents[1]
 SPARSE_FILE = "common/history/states/zzzz_ffpa_sparse_survivor_borders.txt"
 RESOURCES = ("building_iron_mine", "building_coal_mine", "building_logging_camp", "building_fishing_wharf")
 

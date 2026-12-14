@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 import re
 
-from check_ai_development import merged, parse_text
-from opening_world import ROOT, RESOURCES, entries, layered_files, mapping, parse, read
+from opening_world import RESOURCES, layered_files, read
+from pdx_script import ROOT, entries, mapping, merged, parse, parse_text
 
 TRADE = "building_trade_center"
 TRADE_PM = '"pm_trade_center_trade_quantity_normal"'
