@@ -4,15 +4,41 @@ TIER2 = set(("ZZZ" + name) for name in """
 EASTERNTHRACEWOOD DIYARBAKIRCITY ATTICAPORT THESSALIAWOOD WESTERNTHRACECITY
 CONNECTICUT GEORGIA DELAWARECITY FLORIDACITY IDAHOWOOD ILLINOISCITY ILLINOISWOOD
 IOWAFARM NEWHAMPSHIREWOOD NEWMEXICOFARM NEWYORKFARM OREGONMINE SOUTHCAROLINAMINE
-WISCONSINMINE WYOMINGMINE""".split()) | {"WAK"}
-SURVIVORS = set("WNZ WIS WTS WAK WPT WMG WHY WPX WMN WGL WFI WUY".split())
+WISCONSINMINE WYOMINGMINE""".split()) | {"WAK", "WWA"}
+SURVIVORS = set("WNZ WIS WTS WAK WPT WMG WHY WPX WMN WGL WFI WUY WWA".split())
+PERTH = "STATE_WESTERN_AUSTRALIA"
+PERTH_POPULATION = 2_947_600
+FOOTHOLDS = {"STATE_SOUTH_AUSTRALIA": 74_200, "STATE_VICTORIA": 88_600}
+REINFORCEMENTS = dict(WIS=1_243_800, WPX=2_186_400, WFI=2_241_700,
+                      WGL=2_164_900, WAK=2_638_500)
+FLEET_REGIONS = dict(WNZ="oceania", WHY="oceania", WUY="brazil", WPT="la_plata",
+                     WWA="oceania", WTS="oceania", WAK="pacific_coast",
+                     WIS="northern_europe", WMG="east_africa", WFI="oceania",
+                     WGL="northern_europe", WPX="indonesia")
+MAJOR = set("WNZ WHY WUY WPT WWA WTS WAK".split())
+CORE = MAJOR | {"WIS"}
+# The compatibility layer shadows Tech & Res's modern transport definition.
+# All three designs use the vanilla 200-crew transport unlocked by ironclad_tech.
+FLEETS = {
+    "major": dict(aircraft_carrier=2, super_dreadnought=2, light_cruiser=4,
+                  destroyer=8, submarine=4, troop_ship=6),
+    "iceland": dict(aircraft_carrier=1, dreadnought=1, light_cruiser=2,
+                    destroyer=6, submarine=2, troop_ship=5),
+    "mid": dict(dreadnought=1, light_cruiser=3, destroyer=5, submarine=2, troop_ship=4),
+}
+
+
+def fleet_composition(tag):
+    return FLEETS["major" if tag in MAJOR else "iceland" if tag == "WIS" else "mid"]
+
+
 BARRACKS = set("WMN WMG WNZ WPX WPT WUY".split())
 SPARSE = set("M32 K14 L00 N12".split())
 QUOTAS = dict(
     southern_europe=11, eastern_europe=8, russia=7, western_europe=9,
     balkans=9, north_africa=6, central_america=9, northern_europe=6,
     central_europe=6, siberia=3, central_asia=5, canada=3, east_africa=10,
-    west_africa=10, northeast_asia=8, oceania=8, nile_basin=4, arabia=2,
+    west_africa=10, northeast_asia=8, oceania=9, nile_basin=4, arabia=2,
     indochina=4, atlantic_coast=11, great_plains=3, pacific_coast=3,
     near_east=4, andes=3, southern_africa=3, equatorial_africa=7, himalayas=2,
     la_plata=4, north_india=10, south_india=6, south_china=10, north_china=9,

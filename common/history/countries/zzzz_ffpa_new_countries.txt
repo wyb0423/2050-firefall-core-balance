@@ -379,4 +379,105 @@ COUNTRIES = {
 			is_decaying = yes
 		}
 	}
+	c:WNZ ?= {
+		add_modifier = {
+			name = ffpa_enclave_fleet_subsidy_major
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:WHY ?= {
+		add_modifier = {
+			name = ffpa_enclave_fleet_subsidy_major
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:WUY ?= {
+		add_modifier = {
+			name = ffpa_enclave_fleet_subsidy_major
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:WPT ?= {
+		add_modifier = {
+			name = ffpa_enclave_fleet_subsidy_major
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:WWA ?= {
+		tff_laws_survivor_02 = yes
+		tff_tech_advanced = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_survivor
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_survivor
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = ffpa_enclave_fleet_subsidy_major
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:WTS ?= {
+		add_modifier = {
+			name = ffpa_enclave_fleet_subsidy_major
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:WAK ?= {
+		add_modifier = {
+			name = ffpa_enclave_fleet_subsidy_major
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:WIS ?= {
+		add_modifier = {
+			name = ffpa_enclave_fleet_subsidy_mid
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:WMG ?= {
+		add_modifier = {
+			name = ffpa_enclave_fleet_subsidy_mid
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:WFI ?= {
+		add_modifier = {
+			name = ffpa_enclave_fleet_subsidy_mid
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:WGL ?= {
+		add_modifier = {
+			name = ffpa_enclave_fleet_subsidy_mid
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:WPX ?= {
+		add_modifier = {
+			name = ffpa_enclave_fleet_subsidy_mid
+			years = 100
+			is_decaying = yes
+		}
+	}
 }

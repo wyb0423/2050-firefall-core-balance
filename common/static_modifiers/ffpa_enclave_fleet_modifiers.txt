@@ -1,0 +1,11 @@
+﻿ffpa_enclave_fleet_subsidy_major = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 25000
+	country_navy_goods_cost_mult = -0.25
+}
+
+ffpa_enclave_fleet_subsidy_mid = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 18000
+	country_navy_goods_cost_mult = -0.25
+}

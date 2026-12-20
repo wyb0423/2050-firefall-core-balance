@@ -6,19 +6,22 @@ import re
 import json
 
 import opening_spec as spec
-from generate_opening_rebalance import COUNTRY_DEFS, OBJECTIVES, arguments, connected
+from generate_opening_rebalance import COUNTRY_DEFS, FORMATIONS, OBJECTIVES, arguments, connected
 from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, FISH, LOG, TRADE, TRADE_PM,
-                             ResourceLimits, economy_roots, level, population_target)
+                             ResourceLimits, economy_roots, level, naval_inputs, population_target)
 from opening_world import (RESOURCES, SPARSE_FILE, Geography, History, history_path,
                            layered_files, read, read_defs)
-from pdx_script import ROOT, entries, mapping, parse
+from pdx_script import ROOT, entries, mapping, merged, parse
+
+SUBSIDY = "ffpa_enclave_fleet_subsidy_"
+FLEET_NAME = "ffpa_enclave_fleet_"
 
 
 def check_localization(tags):
     collections = []
     for lang in ("english", "simp_chinese"):
         found = set()
-        for path in sorted((ROOT / "localization" / lang).glob("*.yml")):
+        for path in sorted((ROOT / "localization" / lang).rglob("*.yml")):
             assert path.read_bytes().startswith(b"\xef\xbb\xbf"), path
             lines = read(path).splitlines()
             assert lines[0] == "l_" + lang + ":"
@@ -31,6 +34,7 @@ def check_localization(tags):
         collections.append(found)
     assert collections[0] == collections[1]
     assert tags | {t + "_ADJ" for t in tags} <= collections[0]
+    assert {SUBSIDY + "major", SUBSIDY + "mid"} | {FLEET_NAME + t for t in spec.FLEET_REGIONS} <= collections[0]
     return len(collections[0])
 
 
@@ -41,6 +45,9 @@ def check_objectives(compat, active, visible):
         assert fields.get("illustration"), (key, "missing 1.15 illustration")
         tags = fields["recommended_tags"]
         tags[:] = [tag for tag in tags if tag in active]
+        if key == "objective_tff_survivors":
+            tags.append("WWA")
+            assert len(tags) == 13 and set(tags) == spec.SURVIVORS
     assert ROOT / OBJECTIVES in visible, f"shadowed {OBJECTIVES}"
     assert parse(ROOT / OBJECTIVES) == expected, f"{OBJECTIVES} differs from filtered compatibility objectives"
     city_tags = mapping(mapping(expected)["objective_tff_city_states"])["recommended_tags"]
@@ -64,15 +71,13 @@ def check_objectives(compat, active, visible):
           f"all {total} recommended starts own land and are recognized")
 
 
-def check_playset(args, new, active):
-    mods = [Path(m["path"]).resolve() for m in json.loads(read(args.load_order))["enabledMods"]]
-    roots = [args.game_root] + mods
+def check_playset(args, roots, new, active):
     firefall, compat = args.firefall_root.resolve(), args.compat_root.resolve()
     assert all(r.is_dir() for r in roots) and roots.index(firefall) < roots.index(compat) < roots.index(ROOT)
     after_firefall = roots[roots.index(firefall):]
     resets = [json.loads(read(r / ".metadata/metadata.json")).get("game_custom_data", {}).get("replace_paths", [])
               for r in after_firefall]
-    required = [COUNTRY_DEFS, COUNTRY_HISTORY, Path(SPARSE_FILE), OBJECTIVES,
+    required = [COUNTRY_DEFS, COUNTRY_HISTORY, Path(SPARSE_FILE), OBJECTIVES, FORMATIONS,
                 Path("common/history/buildings") / COMPENSATION, Path("common/history/pops") / COMPENSATION]
     required.extend(history_path(kind) for kind in ("states", "pops", "buildings"))
     for directory in sorted({path.parent.as_posix() for path in required}):
@@ -98,7 +103,27 @@ def check_playset(args, new, active):
                         fields = mapping(body)
                         if not key.startswith("INJECT:") or "country_type" in fields:
                             assert fields.get("country_type") == "recognized", (p, tag)
-        elif directory != "common/history/countries":
+        elif directory == "common/history/countries":
+            profiles = defaultdict(list)
+            for path in visible:
+                for key, _, body in entries(mapping(parse(path))["COUNTRIES"]):
+                    tag = key.removeprefix("c:")
+                    if tag in spec.SURVIVORS:
+                        profiles[tag].extend(k for k, _, v in entries(body)
+                                             if k.startswith("tff_tech_") and v == "yes")
+                    if path != ROOT / COUNTRY_HISTORY:
+                        assert not any(k == "add_modifier" and mapping(v)["name"].startswith(SUBSIDY)
+                                       for k, _, v in entries(body)), (path, tag)
+            for tag in spec.SURVIVORS:
+                assert profiles[tag] == ["tff_tech_advanced" if tag in spec.CORE else "tff_tech_mid"], tag
+        elif directory == "common/history/military_formations":
+            for path in visible:
+                if path != ROOT / FORMATIONS:
+                    for key, _, body in entries(mapping(parse(path))["MILITARY_FORMATIONS"]):
+                        if key.removeprefix("c:") in spec.SURVIVORS:
+                            assert all(mapping(b).get("type") != "fleet" for k, _, b in entries(body)
+                                       if k == "create_military_formation"), (path, key)
+        else:
             for p in visible:
                 if ROOT in p.parents:
                     continue
@@ -171,6 +196,190 @@ def check_economy(world, base, defs, active, geo, limits):
               f"levels: {sum(n * count for n, count in by_type[b].items())}")
 
 
+def check_enclave_land(world, base, defs, geo, population, culture_roots):
+    state = spec.PERTH
+    assert defs["WWA"] == dict(color=["46", "112", "138"], country_type="recognized",
+                               tier="principality", cultures=["australian"], religion="protestant",
+                               capital=state)
+    assert geo.hubs[state]["city"] == "x835810" and geo.hubs[state]["port"] == "x79C4FB"
+    assert geo.naval_exits["STATE_VICTORIA"] == geo.naval_exits["STATE_TASMANIA"] == "3122"
+    assert geo.edges["x11C030"] & geo.edges[geo.hubs["STATE_TASMANIA"]["port"]] & geo.seas
+    for s, tag, hub, count in ((state, "WWA", "x835810", 549),
+                               ("STATE_SOUTH_AUSTRALIA", "WTS", "x90DF50", 205),
+                               ("STATE_VICTORIA", "WTS", "x11C030", 62)):
+        original = base.lands[s]["K48"]
+        land = world.lands[s][tag]
+        assert len(original) == count and hub in land and land <= original
+        assert not land & geo.impassable[s] and connected(hub, land, geo.edges) == land
+        assert world.lands[s]["K48"] == original - land
+        mainland = connected(hub, original, geo.edges)
+        assert len(original - mainland) == (2 if s == "STATE_SOUTH_AUSTRALIA" else 0)
+        rest = mainland - land
+        assert connected(min(rest), rest, geo.edges) == rest, s
+        coast = {p for p in land if geo.edges[p] & geo.seas}
+        assert hub in coast and connected(hub, coast, geo.edges) == coast
+        assert not world.buildings.get((s, "K48")) and min(world.pops[s, "K48"].values()) > 0
+        if tag == "WWA":
+            assert len(land) == 12 and len(coast) == 5 and "x79C4FB" in rest
+            assert "x49C9C9" in geo.edges[hub] & geo.edges["x79C4FB"] & geo.seas
+            original_pop = sum(base.pops[s, "K48"].values())
+            assert sum(world.pops[s, "K48"].values()) == original_pop - original_pop * len(land) // count
+            assert population[tag] == 2_947_600
+            people = world.pops[s, tag]
+            cultures = {dict(attrs)["culture"] for attrs in people}
+            available = {k for p in layered_files(culture_roots, "common/cultures") for k, _, _ in entries(parse(p))}
+            assert len(cultures) > 1 and cultures <= available, cultures - available
+            assert sum(n for attrs, n in people.items() if dict(attrs)["culture"] == "australian") > population[tag] * .9
+            assert {"soldiers", "officers", "machinists", "engineers", "farmers", "academics"} <= {
+                dict(attrs).get("pop_type") for attrs in people}
+        else:
+            assert geo.hubs[s]["port"] == hub and len(land) == len(coast) == 2
+            assert sum(world.pops[s, tag].values()) == spec.FOOTHOLDS[s]
+            assert world.pops[s, tag] + world.pops[s, "K48"] == base.pops[s, "K48"]
+    assert population["WTS"] == 2_947_431
+    assert world.pops["STATE_TASMANIA", "WTS"] == base.pops["STATE_TASMANIA", "WTS"]
+
+    assert set(world.lands["STATE_YUKON_TERRITORY"]) == {"M32"}
+    for tag, target in spec.REINFORCEMENTS.items():
+        assert population[tag] == target, (tag, population[tag], target)
+        original, final = Counter(), Counter()
+        for (s, t), counts in base.pops.items():
+            if t == tag:
+                # The unchanged sparse overlay resettles Yukon's WAK population in Alaska.
+                state = ALASKA[0] if tag == "WAK" else s
+                original.update({(state, attrs): n for attrs, n in counts.items()})
+        for (s, t), counts in world.pops.items():
+            if t == tag:
+                final.update({(s, attrs): n for attrs, n in counts.items()})
+        total = sum(original.values())
+        assert original.keys() == final.keys()
+        assert all(abs(final[k] * total - n * target) < total for k, n in original.items()), tag
+    for plot, counts in base.pops.items():
+        if plot[1] in spec.SURVIVORS - spec.REINFORCEMENTS.keys():
+            assert world.pops[plot] == counts, plot
+    print("PASS Perth 12 connected provinces, 2 Tasman coastal pairs, K48 components and population transfers; "
+          "5 proportional reinforcements including Alaska compensation")
+
+
+def check_enclave_assets(roots):
+    flag = ROOT / "common/flag_definitions/zzzz_ffpa_wwa_flags.txt"
+    arms = ROOT / "common/coat_of_arms/coat_of_arms/zzzz_ffpa_wwa_coa.txt"
+    grants = ROOT / "common/static_modifiers/ffpa_enclave_fleet_modifiers.txt"
+    for path, keys in ((flag, {"WWA"}), (arms, {"WWA"}), (grants, {SUBSIDY + "major", SUBSIDY + "mid"})):
+        visible = layered_files(roots, path.parent.relative_to(ROOT))
+        assert path in visible and Counter(k for k, _, _ in entries(parse(path))) == dict.fromkeys(keys, 1)
+        for other in visible:
+            if path != other:
+                assert not re.search(r"(?m)^\s*(?:\w+:)?(?:" + "|".join(keys) + r")\s*=", read(other)), other
+    definition = mapping(mapping(parse(flag))["WWA"])["flag_definition"]
+    assert mapping(definition)["coa"] == "WWA"
+    coa = mapping(parse(arms))["WWA"]
+    assets = roots[0] / "gfx/coat_of_arms"
+    assert (assets / "patterns" / mapping(coa)["pattern"].strip('"')).is_file()
+    textures = {mapping(row)["texture"].strip('"') for k, _, row in entries(coa) if k == "colored_emblem"}
+    assert {"ce_southern_cross_australia.dds", "ce_swan.dds"} <= textures
+    assert all((assets / "colored_emblems" / name).is_file() for name in textures)
+    modifiers = mapping(parse(grants))
+    for tier, income in (("major", "25000"), ("mid", "18000")):
+        fields = mapping(modifiers[SUBSIDY + tier])
+        assert (roots[0] / fields.pop("icon")).is_file()
+        assert fields == dict(country_tax_income_add=income, country_navy_goods_cost_mult="-0.25")
+
+
+def check_naval_buildings(world, defs, roots, limits):
+    facilities = defaultdict(dict)
+    for (s, tag), rows in world.buildings.items():
+        for row in rows:
+            name = mapping(row)["building"].strip('"')
+            if name == "building_naval_administration":
+                assert tag in spec.FLEET_REGIONS and s == defs[tag]["capital"]
+            if tag in spec.SURVIVORS:
+                assert name not in facilities[s, tag], (s, tag, name)
+                facilities[s, tag][name] = row
+    for state in spec.FOOTHOLDS:
+        assert level(facilities[state, "WTS"]["building_port"], state, "WTS") == 1
+    perth = facilities[spec.PERTH, "WWA"]
+    for name, n in dict(barrack=20, government_administration=8, power_plant=2, tooling_workshop=2,
+                        motor_industry=1, steel_mill=2, wheat_farm=3, university=2, paper_mill=5).items():
+        assert level(perth["building_" + name], spec.PERTH, "WWA") == n
+    buildings = merged(roots, "buildings", set(perth))
+    methods = merged(roots, "production_methods", {pm.strip('"') for row in perth.values()
+                     for pm in mapping(row).get("activate_production_methods", [])})
+    construction = mapping(methods["pm_metal_shipbuilding"]["country_modifiers"])
+    assert int(mapping(construction["workforce_scaled"])["country_ship_construction_add"]) > 0
+    levels = {}
+    for tag in spec.FLEET_REGIONS:
+        capital = defs[tag]["capital"]
+        site = facilities[capital, tag]
+        required = {"building_port": (2, "pm_basic_port"),
+                    "building_shipyard": (2 if tag in spec.CORE else 1, "pm_metal_shipbuilding"),
+                    "building_naval_administration": (14 if tag in spec.MAJOR else 8, "pm_simple_sailor_recruitment")}
+        for name, (n, pm) in required.items():
+            assert level(site[name], capital, tag) == n
+            assert mapping(site[name])["activate_production_methods"] == [f'"{pm}"']
+        for name in site if tag == "WWA" else required:
+            assert set(buildings[name].get("unlocking_technologies", [])) <= limits.technologies[tag], (tag, name)
+            for pm in mapping(site[name]).get("activate_production_methods", []):
+                assert set(methods[pm.strip('"')].get("unlocking_technologies", [])) <= limits.technologies[tag]
+        levels[tag] = level(site["building_naval_administration"], capital, tag)
+    return levels
+
+
+def check_fleets(world, defs, geo, roots, limits, histories):
+    assert spec.FLEET_REGIONS.keys() == spec.SURVIVORS - {"WMN"}
+    assert spec.MAJOR == set("WNZ WHY WUY WPT WWA WTS WAK".split())
+    assert spec.CORE == spec.MAJOR | {"WIS"}
+    expected_types = {"ship_type_" + ship for fleet in spec.FLEETS.values() for ship in fleet}
+    crews, unlocks, capacity = naval_inputs(roots, expected_types)
+    levels = check_naval_buildings(world, defs, roots, limits)
+    fleets = {}
+    for key, op, body in entries(mapping(parse(ROOT / FORMATIONS))["MILITARY_FORMATIONS"]):
+        tag = key.removeprefix("c:")
+        assert key == "c:" + tag and op == "?=" and tag not in fleets
+        (effect, op, fleet), = entries(body)
+        assert (effect, op) == ("create_military_formation", "=")
+        fleets[tag] = fleet
+    assert fleets.keys() == spec.FLEET_REGIONS.keys()
+    total_ships = total_crew = total_capacity = 0
+    for tag, fleet in fleets.items():
+        capital = defs[tag]["capital"]
+        fields = mapping(fleet)
+        assert fields["type"] == "fleet" and fields["name"] == FLEET_NAME + tag
+        assert fields["hq_region"] == "sr:region_" + geo.region[capital] == "sr:region_" + spec.FLEET_REGIONS[tag]
+        assert all(k in {"type", "name", "hq_region", "ship"} for k, _, _ in entries(fleet))
+        ships = {}
+        for k, _, row in entries(fleet):
+            if k == "ship":
+                data = mapping(row)
+                ship = data["type"].removeprefix("ship_type:")
+                assert data["type"] == "ship_type:" + ship and ship not in ships
+                assert unlocks[ship] <= limits.technologies[tag], (tag, ship)
+                ships[ship] = int(data["count"])
+        assert ships == {"ship_type_" + k: n for k, n in spec.fleet_composition(tag).items()}, tag
+        demand = sum(crews[k] * n for k, n in ships.items())
+        major = tag in spec.MAJOR
+        expected = (26, 9200) if major else (17, 5400) if tag == "WIS" else (15, 4900)
+        assert (sum(ships.values()), demand) == expected, (tag, ships, demand)
+        available = levels[tag] * capacity
+        assert available * 100 >= demand * 145, (tag, available, demand)
+        total_ships += sum(ships.values())
+        total_crew += demand
+        total_capacity += available
+        effects = list(entries(histories[tag]))
+        grants = []
+        if tag == "WWA":
+            assert effects[:2] == [("tff_laws_survivor_02", "=", "yes"), ("tff_tech_advanced", "=", "yes")]
+            effects = effects[2:]
+            grants += ["tff_startup_colonization", "tff_startup_income_survivor", "tff_startup_construction_survivor"]
+        grants.append(SUBSIDY + ("major" if major else "mid"))
+        assert all(k == "add_modifier" and op == "=" for k, op, _ in effects)
+        assert [mapping(row) for _, _, row in effects] == [
+            dict(name=name, years="100", is_decaying="yes") for name in grants], tag
+    assert (total_ships, total_crew, total_capacity) == (259, 89400, 138000)
+    print(f"PASS {len(fleets)} fleets, {total_ships} ships, {total_crew} crew, {total_capacity} staffed capacity; "
+          "all HQs, technologies, 1.45x reserves, shipyards and decaying grants")
+
+
 def main():
     args = arguments(check_loaded=True)
     roots = economy_roots(args)
@@ -197,10 +406,12 @@ def main():
     assert owners["xC02050"] == ("STATE_SOUTH_CAMEROON", "N53")
     tags = {t for _, t in owners.values()}
     active = {t for t in tags if defs[t]["country_type"] == "recognized"}
-    assert len(active) == 227
-    assert len(spec.TIER2) == 21 and spec.TIER2 | spec.SURVIVORS <= active
-    assert len(spec.SURVIVORS) == 12 and spec.SPARSE <= tags - active
-    assert new == {spec.new_tag(state, hub) for state, hub, _, _ in spec.NEW} <= active
+    assert len(active) == 228
+    assert len(spec.TIER2) == 22 and "WWA" in spec.TIER2 and spec.TIER2 | spec.SURVIVORS <= active
+    assert spec.SURVIVORS == set("WNZ WIS WTS WAK WPT WMG WHY WPX WMN WGL WFI WUY WWA".split())
+    assert spec.SPARSE <= tags - active
+    cities = {spec.new_tag(state, hub) for state, hub, _, _ in spec.NEW}
+    assert new == cities | {"WWA"} <= active
     quotas = Counter(geo.region[defs[t]["capital"]] for t in active)
     assert quotas == spec.QUOTAS, quotas
     split = {s for s, v in world.lands.items() if len(active & v.keys()) > 1}
@@ -238,7 +449,7 @@ def main():
             assert n > 0
             if b["building"] == '"building_port"':
                 assert (s, t) in coastal or geo.hubs[s].get("port") in world.lands[s][t], (s, t)
-                assert (s, t) not in ports and (t not in new or n == 1), (s, t, n)
+                assert (s, t) not in ports and (t not in cities or n == 1), (s, t, n)
                 ports.add((s, t))
             if b["building"] == '"building_barrack"':
                 barracks[t] += n
@@ -270,8 +481,12 @@ def main():
                 elif t not in active:
                     after += sum(counts.values())
         assert .75 <= after / (before - allocated) <= .85, (region, before, allocated, after)
-    histories = {k.removeprefix("c:"): body for k, op, body in entries(mapping(parse(ROOT / COUNTRY_HISTORY))["COUNTRIES"]) if op == "?="}
-    assert set(histories) == new
+    histories = {}
+    for key, op, body in entries(mapping(parse(ROOT / COUNTRY_HISTORY))["COUNTRIES"]):
+        tag = key.removeprefix("c:")
+        assert key == "c:" + tag and op == "?=" and tag not in histories, key
+        histories[tag] = body
+    assert set(histories) == cities | spec.FLEET_REGIONS.keys()
     for state, hub, *_ in spec.NEW:
         tag = spec.new_tag(state, hub)
         state = "STATE_" + state
@@ -289,9 +504,14 @@ def main():
         assert {mapping(b)["name"] for k, _, b in entries(data) if k == "add_modifier" and
                 mapping(b)["years"] == "100" and mapping(b)["is_decaying"] == "yes"} == {
                     "tff_startup_colonization", "tff_startup_income_city_state", "tff_startup_construction_city_state"}
-    check_economy(world, base, defs, active, geo, ResourceLimits(roots, args.firefall_root.resolve(), active))
+    firefall = args.firefall_root.resolve()
+    limits = ResourceLimits(roots, firefall, active)
+    check_enclave_land(world, base, defs, geo, population, roots[roots.index(firefall):])
+    check_enclave_assets(roots)
+    check_fleets(world, defs, geo, roots, limits, histories)
+    check_economy(world, base, defs, active, geo, limits)
     if args.load_order:
-        check_playset(args, new, active)
+        check_playset(args, roots, new, active)
     else:
         check_objectives(args.compat_root, active, [ROOT / OBJECTIVES])
     keys = check_localization(new)
@@ -299,7 +519,7 @@ def main():
         parse(path)
     json.loads(read(ROOT / ".metadata/metadata.json"))
     print(f"PASS {len(active)} recognized, {len(new)} new; {len(quotas)} regional quotas; "
-          "21/21 Tier-2, 12/12 survivors, 4/4 wilderness tags; Illinois sole split")
+          "22/22 Tier-2, 13/13 survivors, 4/4 wilderness tags; Illinois sole split")
     print(f"PASS {len(owners)} unique provinces, xC02050=N53; {len(ports)} ports cover "
           f"{len(coastal_countries)} coastal countries; no port without a coastal holding or its regional hub; "
           f"0 unmatched decentralized homelands, {len(active - islands)} mainland/frontier countries checked")

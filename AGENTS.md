@@ -88,7 +88,11 @@ AI 地区评分只控制殖民区域；`NDiplomacy` 只控制殖民地内部省�
 
 `scripts/pdx_script.py` 读取有序字段和分层定义。AI、开局投资与州恶名的离线检查共用 `scripts/ai_simulation.py`，生成器不依赖检查入口。
 
-用 `scripts/opening_spec.py` 维护配额、保护标签、新城邦与文化。用 `scripts/generate_opening_rebalance.py` 同步三份开局历史、国家定义、国家历史、双语本地化与推荐目标。推荐目标从 1.15 基础兼容包的 `common/objectives/tff_objectives.txt` 同路径生成，只移除已撤销标签，保留插图和其余卡片顺序。保留省色、持久标签与稀疏幸存者边界，完整命令见 README。工业与资源战略要对照上游完整子表。通过启动器加载清单检查下游机构表是否覆盖本包。
+用 `scripts/opening_spec.py` 维护配额、保护标签、新城邦、文化与飞地编成。用 `scripts/generate_opening_rebalance.py` 同步三份开局历史、国家定义、国家历史、城邦双语本地化、推荐目标与 `common/history/military_formations/zzzz_ffpa_enclave_fleets.txt`。推荐目标从 1.15 基础兼容包的 `common/objectives/tff_objectives.txt` 同路径生成，移除已撤销标签，在幸存者末尾追加 WWA，保留插图和其余卡片顺序。保留省色、持久标签与稀疏幸存者边界，完整命令见 README。工业与资源战略要对照上游完整子表。通过启动器加载清单检查下游机构表是否覆盖本包。
+
+开局校验覆盖 13 个幸存者。WWA 保持以珀斯为中心的 12 块连通聚落和同海域海岸，远端港口枢纽留给 K48。WTS 两处立足点各取包含港口的两块连续海岸，保持原有大陆与岛屿分量。五国按州、文化与职业等比补员，WAK 先计入育空迁回人口再扣除后加载量。不可重写稀疏边界和补偿文件。
+
+沿海 12 国使用 1.15.3 的 `ship` 编成、`building_shipyard` 和 `building_naval_administration`。从实际舰型与招募 PM 核对解锁和每国满员水兵上限至少为需求的 1.45 倍。兼容包遮蔽现代运兵舰，统一用 `ship_type_troop_ship`。WMN 不配舰队、海军机构或舰队补贴。同步核对两档百年衰减补贴、WWA 旗帜和 `ffpa_wwa_enclave_l_*.yml`。建筑清理只读复核，不跨包修改。
 
 `scripts/opening_economy.py` 读取开局科技、法律、资源限制与分裂州土地份额。生成时先确定最终边界和人口，再添加首都贸易中心和地块资源；校验时重读落盘建筑和后加载补偿。更新上游后按 README 复核建筑前置条件、贸易中心自持与普通交易量 PM、已探明资源、优质土地权重以及渔场实占海岸。WAK 在阿拉斯加的两级历史伐木是唯一超限例外，只能由原补偿文件提供，计入三级总额。生成器和校验器都应能报告零资源地块。
 

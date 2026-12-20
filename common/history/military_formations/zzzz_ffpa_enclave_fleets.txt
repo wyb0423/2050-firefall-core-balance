@@ -1,0 +1,358 @@
+﻿MILITARY_FORMATIONS = {
+	c:WNZ ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_oceania
+			name = ffpa_enclave_fleet_WNZ
+			ship = {
+				type = ship_type:ship_type_aircraft_carrier
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_super_dreadnought
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_light_cruiser
+				count = 4
+			}
+			ship = {
+				type = ship_type:ship_type_destroyer
+				count = 8
+			}
+			ship = {
+				type = ship_type:ship_type_submarine
+				count = 4
+			}
+			ship = {
+				type = ship_type:ship_type_troop_ship
+				count = 6
+			}
+		}
+	}
+	c:WHY ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_oceania
+			name = ffpa_enclave_fleet_WHY
+			ship = {
+				type = ship_type:ship_type_aircraft_carrier
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_super_dreadnought
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_light_cruiser
+				count = 4
+			}
+			ship = {
+				type = ship_type:ship_type_destroyer
+				count = 8
+			}
+			ship = {
+				type = ship_type:ship_type_submarine
+				count = 4
+			}
+			ship = {
+				type = ship_type:ship_type_troop_ship
+				count = 6
+			}
+		}
+	}
+	c:WUY ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_brazil
+			name = ffpa_enclave_fleet_WUY
+			ship = {
+				type = ship_type:ship_type_aircraft_carrier
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_super_dreadnought
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_light_cruiser
+				count = 4
+			}
+			ship = {
+				type = ship_type:ship_type_destroyer
+				count = 8
+			}
+			ship = {
+				type = ship_type:ship_type_submarine
+				count = 4
+			}
+			ship = {
+				type = ship_type:ship_type_troop_ship
+				count = 6
+			}
+		}
+	}
+	c:WPT ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_la_plata
+			name = ffpa_enclave_fleet_WPT
+			ship = {
+				type = ship_type:ship_type_aircraft_carrier
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_super_dreadnought
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_light_cruiser
+				count = 4
+			}
+			ship = {
+				type = ship_type:ship_type_destroyer
+				count = 8
+			}
+			ship = {
+				type = ship_type:ship_type_submarine
+				count = 4
+			}
+			ship = {
+				type = ship_type:ship_type_troop_ship
+				count = 6
+			}
+		}
+	}
+	c:WWA ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_oceania
+			name = ffpa_enclave_fleet_WWA
+			ship = {
+				type = ship_type:ship_type_aircraft_carrier
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_super_dreadnought
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_light_cruiser
+				count = 4
+			}
+			ship = {
+				type = ship_type:ship_type_destroyer
+				count = 8
+			}
+			ship = {
+				type = ship_type:ship_type_submarine
+				count = 4
+			}
+			ship = {
+				type = ship_type:ship_type_troop_ship
+				count = 6
+			}
+		}
+	}
+	c:WTS ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_oceania
+			name = ffpa_enclave_fleet_WTS
+			ship = {
+				type = ship_type:ship_type_aircraft_carrier
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_super_dreadnought
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_light_cruiser
+				count = 4
+			}
+			ship = {
+				type = ship_type:ship_type_destroyer
+				count = 8
+			}
+			ship = {
+				type = ship_type:ship_type_submarine
+				count = 4
+			}
+			ship = {
+				type = ship_type:ship_type_troop_ship
+				count = 6
+			}
+		}
+	}
+	c:WAK ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_pacific_coast
+			name = ffpa_enclave_fleet_WAK
+			ship = {
+				type = ship_type:ship_type_aircraft_carrier
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_super_dreadnought
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_light_cruiser
+				count = 4
+			}
+			ship = {
+				type = ship_type:ship_type_destroyer
+				count = 8
+			}
+			ship = {
+				type = ship_type:ship_type_submarine
+				count = 4
+			}
+			ship = {
+				type = ship_type:ship_type_troop_ship
+				count = 6
+			}
+		}
+	}
+	c:WIS ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_northern_europe
+			name = ffpa_enclave_fleet_WIS
+			ship = {
+				type = ship_type:ship_type_aircraft_carrier
+				count = 1
+			}
+			ship = {
+				type = ship_type:ship_type_dreadnought
+				count = 1
+			}
+			ship = {
+				type = ship_type:ship_type_light_cruiser
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_destroyer
+				count = 6
+			}
+			ship = {
+				type = ship_type:ship_type_submarine
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_troop_ship
+				count = 5
+			}
+		}
+	}
+	c:WMG ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_east_africa
+			name = ffpa_enclave_fleet_WMG
+			ship = {
+				type = ship_type:ship_type_dreadnought
+				count = 1
+			}
+			ship = {
+				type = ship_type:ship_type_light_cruiser
+				count = 3
+			}
+			ship = {
+				type = ship_type:ship_type_destroyer
+				count = 5
+			}
+			ship = {
+				type = ship_type:ship_type_submarine
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_troop_ship
+				count = 4
+			}
+		}
+	}
+	c:WFI ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_oceania
+			name = ffpa_enclave_fleet_WFI
+			ship = {
+				type = ship_type:ship_type_dreadnought
+				count = 1
+			}
+			ship = {
+				type = ship_type:ship_type_light_cruiser
+				count = 3
+			}
+			ship = {
+				type = ship_type:ship_type_destroyer
+				count = 5
+			}
+			ship = {
+				type = ship_type:ship_type_submarine
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_troop_ship
+				count = 4
+			}
+		}
+	}
+	c:WGL ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_northern_europe
+			name = ffpa_enclave_fleet_WGL
+			ship = {
+				type = ship_type:ship_type_dreadnought
+				count = 1
+			}
+			ship = {
+				type = ship_type:ship_type_light_cruiser
+				count = 3
+			}
+			ship = {
+				type = ship_type:ship_type_destroyer
+				count = 5
+			}
+			ship = {
+				type = ship_type:ship_type_submarine
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_troop_ship
+				count = 4
+			}
+		}
+	}
+	c:WPX ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_indonesia
+			name = ffpa_enclave_fleet_WPX
+			ship = {
+				type = ship_type:ship_type_dreadnought
+				count = 1
+			}
+			ship = {
+				type = ship_type:ship_type_light_cruiser
+				count = 3
+			}
+			ship = {
+				type = ship_type:ship_type_destroyer
+				count = 5
+			}
+			ship = {
+				type = ship_type:ship_type_submarine
+				count = 2
+			}
+			ship = {
+				type = ship_type:ship_type_troop_ship
+				count = 4
+			}
+		}
+	}
+}

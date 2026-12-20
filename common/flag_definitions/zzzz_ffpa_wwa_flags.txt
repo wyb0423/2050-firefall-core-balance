@@ -1,0 +1,6 @@
+﻿WWA = {
+	flag_definition = {
+		coa = WWA
+		priority = 10
+	}
+}

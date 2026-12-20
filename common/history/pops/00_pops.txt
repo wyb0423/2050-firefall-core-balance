@@ -160,15 +160,19 @@ POPS = {
 		region_state:WAK = {
 			create_pop = {
 				culture = anglo_american
-				size = 23123
+				size = 28959
+			}
+			create_pop = {
+				culture = anglo_canadian
+				size = 334141
 			}
 			create_pop = {
 				culture = german_american
-				size = 684514
+				size = 857264
 			}
 			create_pop = {
 				culture = russian
-				size = 75153
+				size = 94119
 			}
 		}
 	}
@@ -2820,23 +2824,23 @@ POPS = {
 		region_state:WPX = {
 			create_pop = {
 				culture = british
-				size = 180054
+				size = 279264
 			}
 			create_pop = {
 				culture = melanesian
-				size = 678975
+				size = 1053093
 			}
 			create_pop = {
 				culture = micronesian
-				size = 341
+				size = 529
 			}
 			create_pop = {
 				culture = moluccan
-				size = 8947
+				size = 13877
 			}
 			create_pop = {
 				culture = polynesian
-				size = 1448
+				size = 2246
 			}
 		}
 	}
@@ -3398,15 +3402,15 @@ POPS = {
 		region_state:WFI = {
 			create_pop = {
 				culture = british
-				size = 915314
+				size = 1252218
 			}
 			create_pop = {
 				culture = french
-				size = 4090
+				size = 5595
 			}
 			create_pop = {
 				culture = melanesian
-				size = 719176
+				size = 983887
 			}
 		}
 	}
@@ -3846,11 +3850,11 @@ POPS = {
 		region_state:WGL = {
 			create_pop = {
 				culture = danish
-				size = 717138
+				size = 946105
 			}
 			create_pop = {
 				culture = inuit
-				size = 923834
+				size = 1218795
 			}
 		}
 	}
@@ -4662,11 +4666,11 @@ POPS = {
 		region_state:WIS = {
 			create_pop = {
 				culture = icelandic
-				size = 341243
+				size = 1089029
 			}
 			create_pop = {
 				culture = norwegian
-				size = 48497
+				size = 154771
 			}
 		}
 	}
@@ -10246,7 +10250,13 @@ POPS = {
 		region_state:K48 = {
 			create_pop = {
 				culture = australian
-				size = 133286
+				size = 59086
+			}
+		}
+		region_state:WTS = {
+			create_pop = {
+				culture = australian
+				size = 74200
 			}
 		}
 	}
@@ -11617,7 +11627,13 @@ POPS = {
 		region_state:K48 = {
 			create_pop = {
 				culture = australian
-				size = 559805
+				size = 471205
+			}
+		}
+		region_state:WTS = {
+			create_pop = {
+				culture = australian
+				size = 88600
 			}
 		}
 	}
@@ -11951,7 +11967,51 @@ POPS = {
 		region_state:K48 = {
 			create_pop = {
 				culture = australian
-				size = 248802
+				size = 243364
+			}
+		}
+		region_state:WWA = {
+			create_pop = {
+				culture = australian
+				size = 2552900
+			}
+			create_pop = {
+				culture = australian
+				pop_type = academics
+				size = 9800
+			}
+			create_pop = {
+				culture = australian
+				pop_type = farmers
+				size = 63700
+			}
+			create_pop = {
+				culture = australian
+				pop_type = machinists
+				size = 41600
+			}
+			create_pop = {
+				culture = australian
+				pop_type = officers
+				size = 8200
+			}
+			create_pop = {
+				culture = australian
+				pop_type = soldiers
+				size = 128400
+			}
+			create_pop = {
+				culture = british
+				size = 96500
+			}
+			create_pop = {
+				culture = british
+				pop_type = engineers
+				size = 12300
+			}
+			create_pop = {
+				culture = maori
+				size = 34200
 			}
 		}
 	}
@@ -12031,11 +12091,11 @@ POPS = {
 		region_state:WPX = {
 			create_pop = {
 				culture = british
-				size = 1149
+				size = 1782
 			}
 			create_pop = {
 				culture = melanesian
-				size = 538754
+				size = 835609
 			}
 		}
 	}

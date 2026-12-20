@@ -1,9 +1,8 @@
 """Lossless readers for the repeated effects in Firefall's opening history."""
 from collections import Counter, defaultdict
 from pathlib import Path
-
-import numpy as np
-from PIL import Image
+import struct
+import zlib
 
 from pdx_script import ROOT, entries, mapping, parse
 
@@ -35,9 +34,87 @@ def province(value):
     return value.strip('"').upper().replace("X", "x")
 
 
+def rgb_rows(path):
+    """Decode non-interlaced 8-bit RGB PNGs for installs without NumPy/Pillow."""
+    data = path.read_bytes()
+    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise ValueError(f"Not a PNG: {path}")
+    offset, compressed = 8, bytearray()
+    while True:
+        size, kind = struct.unpack_from(">I4s", data, offset)
+        end = offset + 8 + size
+        if zlib.crc32(data[offset + 4:end]) != struct.unpack_from(">I", data, end)[0]:
+            raise ValueError(f"Invalid {kind!r} checksum: {path}")
+        payload = data[offset + 8:end]
+        if offset == 8:
+            width, height, *mode = struct.unpack(">IIBBBBB", payload)
+            if kind != b"IHDR" or mode != [8, 2, 0, 0, 0] or not width or not height:
+                raise ValueError(f"Expected non-interlaced RGB8: {path}")
+        elif kind == b"IDAT":
+            compressed.extend(payload)
+        elif kind == b"IEND":
+            break
+        offset = end + 4
+    pixels = zlib.decompress(compressed)
+    stride = width * 3 + 1
+    if len(pixels) != stride * height:
+        raise ValueError(f"Invalid PNG scanline count: {path}")
+    # A zero pixel before each row supplies the left edge for all five filters.
+    previous = bytearray(stride + 2)
+    for offset in range(0, len(pixels), stride):
+        mode = pixels[offset]
+        row = bytearray(3) + pixels[offset + 1:offset + stride]
+        if mode > 4:
+            raise ValueError(f"Invalid PNG filter {mode}: {path}")
+        if mode:
+            for i in range(3, len(row)):
+                left, above = row[i - 3], previous[i]
+                if mode == 1:
+                    prediction = left
+                elif mode == 2:
+                    prediction = above
+                elif mode == 3:
+                    prediction = (left + above) // 2
+                else:  # Paeth predictor, including its specified tie order.
+                    corner = previous[i - 3]
+                    if above == corner:
+                        prediction = left
+                    elif left == corner:
+                        prediction = above
+                    else:
+                        p = left + above - corner
+                        a, b, c = abs(p - left), abs(p - above), abs(p - corner)
+                        prediction = left if a <= b and a <= c else above if b <= c else corner
+                row[i] = (row[i] + prediction) & 255
+        yield row[3:]
+        previous = row
+
+
+def png_graph(path):
+    positions, edges = {}, defaultdict(set)
+    previous = None
+    for y, row in enumerate(rgb_rows(path)):
+        colors = [(r << 16) | (g << 8) | b for r, g, b in zip(row[::3], row[1::3], row[2::3])]
+        left = colors[-1]  # Wrap at the antimeridian, never at the poles.
+        for x, color in enumerate(colors):
+            if color not in positions:
+                positions[color] = (y, x)
+            if color != left:
+                edges[color].add(left)
+                edges[left].add(color)
+            if previous is not None and color != previous[x]:
+                edges[color].add(previous[x])
+                edges[previous[x]].add(color)
+            left = color
+        previous = colors
+    names = {v: f"x{v:06X}" for v in positions}
+    return (len(previous), {names[v]: point for v, point in positions.items()},
+            defaultdict(set, {names[v]: {names[n] for n in ns} for v, ns in edges.items()}))
+
+
 class Geography:
     def __init__(self, game, firefall, compat, map_roots=None):
-        self.hubs = {}
+        self.hubs, self.naval_exits = {}, {}
         self.provinces = {}
         self.prime, self.impassable, self.resources = {}, {}, {}
         # Alaska's farm hub is the sole downstream map overlay.
@@ -45,6 +122,7 @@ class Geography:
             for state, _, body in entries(parse(path)):
                 fields = mapping(body)
                 if "provinces" in fields:
+                    self.naval_exits[state] = fields.get("naval_exit_id")
                     self.provinces[state] = set(map(province, fields["provinces"]))
                     self.prime[state] = set(map(province, fields.get("prime_land", [])))
                     self.impassable[state] = set(map(province, fields.get("impassable", [])))
@@ -60,14 +138,32 @@ class Geography:
                     self.hubs[state] = {k: province(fields[k]) for k in
                                         ("city", "mine", "farm", "wood", "port") if k in fields}
         self.region = {}
-        for path in layered_files([game, firefall, compat], "common/strategic_regions"):
+        for path in layered_files(map_roots or [game, firefall, compat], "common/strategic_regions"):
             for region, _, body in entries(parse(path)):
                 self.region.update({s: region.removeprefix("region_")
                                     for s in mapping(body).get("states", [])})
 
         # Four-neighbour pixel edges, including the antimeridian. Sea starts and
         # lakes come from default.map. Strait links count for settlement only.
-        with Image.open(game / "map_data/provinces.png") as picture:
+        self.load_pixels(game / "map_data/provinces.png")
+        self.seas = {province(x) for x in mapping(parse(game / "map_data/default.map"))["sea_starts"]}
+        self.straits = defaultdict(set)
+        import csv
+        with (game / "map_data/adjacencies.csv").open(encoding="utf-8-sig") as stream:
+            for row in csv.DictReader(stream, delimiter=";"):
+                if row["Type"].strip().lower() == "sea" and not row["adjacency_rule_name"].strip():
+                    a, b = province(row["From"]), province(row["To"])
+                    self.straits[a].add(b)
+                    self.straits[b].add(a)
+
+    def load_pixels(self, path):
+        try:
+            import numpy as np
+            from PIL import Image
+        except ImportError:
+            self.width, self.position, self.edges = png_graph(path)
+            return
+        with Image.open(path) as picture:
             rgb = np.asarray(picture.convert("RGB"), dtype=np.uint32)
         ids = rgb[:, :, 0] << 16 | rgb[:, :, 1] << 8 | rgb[:, :, 2]
         del rgb
@@ -85,15 +181,6 @@ class Geography:
                 a, b = names[pair >> 24], names[pair & 0xffffff]
                 self.edges[a].add(b)
                 self.edges[b].add(a)
-        self.seas = {province(x) for x in mapping(parse(game / "map_data/default.map"))["sea_starts"]}
-        self.straits = defaultdict(set)
-        import csv
-        with (game / "map_data/adjacencies.csv").open(encoding="utf-8-sig") as stream:
-            for row in csv.DictReader(stream, delimiter=";"):
-                if row["Type"].strip().lower() == "sea" and not row["adjacency_rule_name"].strip():
-                    a, b = province(row["From"]), province(row["To"])
-                    self.straits[a].add(b)
-                    self.straits[b].add(a)
 
     def has_sea_coast(self, state, land):
         return any(self.edges[p] & self.seas for p in land - self.impassable[state])

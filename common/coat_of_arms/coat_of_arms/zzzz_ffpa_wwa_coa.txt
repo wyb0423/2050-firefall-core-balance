@@ -1,0 +1,31 @@
+﻿WWA = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	color2 = "pearl"
+
+	colored_emblem = {
+		texture = "ce_swan.dds"
+		color1 = "pearl"
+		color2 = "white"
+		color3 = "blue_steel"
+		instance = { position = { 0.28 0.46 } scale = { 0.54 0.54 } }
+	}
+	colored_emblem = {
+		texture = "ce_southern_cross_australia.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.74 0.43 } scale = { 0.58 0.58 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "pearl"
+		color2 = "pearl"
+		instance = { position = { 0.5 0.83 } scale = { 1.0 0.035 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue_steel"
+		color2 = "blue_steel"
+		instance = { position = { 0.5 0.935 } scale = { 1.0 0.13 } }
+	}
+}

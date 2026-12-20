@@ -17,6 +17,7 @@ from pdx_script import ROOT, entries, mapping, parse
 
 COUNTRY_DEFS = Path("common/country_definitions/zzzz_ffpa_opening_countries.txt")
 OBJECTIVES = Path("common/objectives/tff_objectives.txt")
+FORMATIONS = Path("common/history/military_formations/zzzz_ffpa_enclave_fleets.txt")
 
 
 def recommended_tag_spans(source):
@@ -56,13 +57,14 @@ def choose_retained(world, defs, geo, recommended):
     existing = {t for t, d in defs.items() if d["country_type"] == "recognized"}
     assert len(existing) == 282
     # These two local anchors are the only sources for their region's homelands.
-    keep = spec.TIER2 | spec.SURVIVORS | spec.ADD.keys() | {"ZZZGUATEMALAPORT", "ZZZFLANDERSPORT"}
+    keep = (spec.TIER2 | spec.SURVIVORS | spec.ADD.keys() | {"ZZZGUATEMALAPORT", "ZZZFLANDERSPORT"}) - {"WWA"}
     homes = {t: defs[t]["capital"] for t in existing}
     start = {t: min(world.lands[homes[t]][t]) for t in existing}
     regional = defaultdict(set)
     for t, state in homes.items():
         regional[geo.region[state]].add(t)
     incoming = Counter(geo.region["STATE_" + state] for state, *_ in spec.NEW)
+    incoming[geo.region[spec.PERTH]] += 1
     selected = set()
     for region, tags in sorted(regional.items()):
         quota = spec.QUOTAS[region] - incoming[region]
@@ -176,6 +178,123 @@ def building(tag, name, levels, pm=None):
     if pm:
         fields.extend(["activate_production_methods", "=", ['"pm_' + pm + '"']])
     return fields
+
+
+def settle_australia(world, defs, geo, religions):
+    state = spec.PERTH
+    assert "WWA" not in defs and set(world.lands[state]) == {"K48"}
+    defs["WWA"] = dict(color=["46", "112", "138"], country_type="recognized",
+                       tier="principality", cultures=["australian"], religion="protestant",
+                       capital=state)
+    donor = world.lands[state]["K48"]
+    city, port = geo.hubs[state]["city"], geo.hubs[state]["port"]
+    # The distant port hub is 19 land edges from Perth. Keep a compact city
+    # on the same sea instead of cutting K48 in two with an inland corridor.
+    assert city in donor and geo.edges[city] & geo.edges[port] & geo.seas
+    queue, cluster = deque([city]), {city}
+    while len(cluster) < 12:
+        neighbors = geo.edges[queue.popleft()] & donor - cluster - geo.impassable[state]
+        for p in sorted(neighbors, key=lambda p: (geo.distance(city, p), p)):
+            cluster.add(p)
+            queue.append(p)
+            if len(cluster) == 12:
+                break
+    assert port not in cluster and connected(port, donor - cluster, geo.edges) == donor - cluster
+    population = world.pops[state, "K48"]
+    local = distribute(population, sum(population.values()) * len(cluster) // len(donor))
+    population.subtract(local)
+    donor.difference_update(cluster)
+    world.lands[state]["WWA"] = cluster
+    # Firefall has no separate Aboriginal culture. Keep the local population,
+    # then add resettled workers and dependants from surviving cultures.
+    people = world.pops[state, "WWA"]
+    people.update(local)
+    for culture, job, size in (
+        ("australian", "soldiers", 128_400), ("australian", "officers", 8_200),
+        ("australian", "farmers", 63_700), ("australian", "machinists", 41_600),
+        ("australian", "academics", 9_800), ("british", "engineers", 12_300),
+        ("british", None, 96_500), ("maori", None, 34_200),
+    ):
+        assert culture in religions
+        attrs = (("culture", culture),) + ((("pop_type", job),) if job else ())
+        people[attrs] += size
+    people[(("culture", "australian"),)] += spec.PERTH_POPULATION - sum(people.values())
+    world.buildings[state, "WWA"] = [
+        building("WWA", "barrack", 20, "no_organization"),
+        building("WWA", "government_administration", 8, "vertical_filing_cabinets"),
+        building("WWA", "port", 2, "basic_port"),
+        building("WWA", "paper_mill", 5), building("WWA", "power_plant", 2),
+        building("WWA", "tooling_workshop", 2), building("WWA", "motor_industry", 1),
+        building("WWA", "steel_mill", 2), building("WWA", "wheat_farm", 3),
+        building("WWA", "university", 2),
+    ]
+    for state, size in spec.FOOTHOLDS.items():
+        donor = world.lands[state]["K48"]
+        port = geo.hubs[state]["port"]
+        assert port in donor
+        mainland = connected(port, donor, geo.edges)
+        # South Australia's offshore pair is a separate pre-existing component.
+        candidates = geo.edges[port] & mainland - geo.impassable[state]
+        for p in sorted(candidates, key=lambda p: (geo.distance(port, p), p)):
+            rest = mainland - {port, p}
+            if geo.edges[p] & geo.edges[port] & geo.seas and connected(min(rest), rest, geo.edges) == rest:
+                world.lands[state]["WTS"] = {port, p}
+                donor.difference_update({port, p})
+                break
+        else:
+            raise ValueError(f"No connected coastal foothold at {state}")
+        pool = world.pops[state, "K48"]
+        assert sum(pool.values()) > size
+        world.pops[state, "WTS"] = distribute(pool, size)
+        pool.subtract(world.pops[state, "WTS"])
+        world.buildings[state, "WTS"] = [building("WTS", "port", 1, "basic_port")]
+
+
+def reinforce_survivors(world):
+    overlay = History()
+    overlay.load(ROOT / "common/history/pops" / COMPENSATION, "pops")
+    for tag, target in spec.REINFORCEMENTS.items():
+        # Scale all holdings and occupations together. The later Alaska file
+        # still contributes its full share, so write only the difference here.
+        counts = {(state, attrs): size for (state, t), pops in world.pops.items()
+                  if t == tag for attrs, size in (pops + overlay.pops[state, t]).items()}
+        for (state, attrs), size in distribute(counts, target).items():
+            world.pops[state, tag][attrs] = size - overlay.pops[state, tag][attrs]
+            assert world.pops[state, tag][attrs] > 0
+
+
+def equip_enclaves(world, defs, geo):
+    """Add one fleet and one decaying grant per coastal survivor at game start."""
+    countries, formations = [], []
+    for tag, region in spec.FLEET_REGIONS.items():
+        capital = defs[tag]["capital"]
+        assert geo.region[capital] == region and geo.has_sea_coast(capital, world.lands[capital][tag]), tag
+        rows = world.buildings[capital, tag]
+        port, = [row for row in rows if mapping(row)["building"] == '"building_port"']
+        assert level(port, capital, tag) in (1, 2)
+        rows[rows.index(port)] = building(tag, "port", 2, "basic_port")
+        rows.append(building(tag, "naval_administration", 14 if tag in spec.MAJOR else 8,
+                             "simple_sailor_recruitment"))
+        # 1.15.3 supplies naval construction through the unified shipyard.
+        rows.append(building(tag, "shipyard", 2 if tag in spec.CORE else 1, "metal_shipbuilding"))
+
+        profile, grants = [], []
+        if tag == "WWA":
+            profile = ["tff_laws_survivor_02", "=", "yes", "tff_tech_advanced", "=", "yes"]
+            grants.extend(["tff_startup_colonization", "tff_startup_income_survivor",
+                           "tff_startup_construction_survivor"])
+        grants.append("ffpa_enclave_fleet_subsidy_" + ("major" if tag in spec.MAJOR else "mid"))
+        for name in grants:
+            profile.extend(["add_modifier", "=", dict(name=name, years="100", is_decaying="yes")])
+        countries.append(("c:" + tag, "?=", profile))
+
+        fleet = ["type", "=", "fleet", "hq_region", "=", "sr:region_" + region,
+                 "name", "=", "ffpa_enclave_fleet_" + tag]
+        for ship, count in spec.fleet_composition(tag).items():
+            fleet.extend(["ship", "=", dict(type="ship_type:ship_type_" + ship, count=str(count))])
+        formations.append(("c:" + tag, "?=", ["create_military_formation", "=", fleet]))
+    return ("\n".join(format_fields(countries, 1)) + "\n",
+            "\n".join(["MILITARY_FORMATIONS = {", *format_fields(formations, 1), "}", ""]))
 
 
 def found_cities(world, defs, geo, religions):
@@ -382,9 +501,12 @@ def compile_opening(args):
     for tag, adds in spec.ADD.items():
         assert tag in retained
         defs[tag]["cultures"] = list(dict.fromkeys(defs[tag]["cultures"] + adds))
-    cities = found_cities(world, defs, geo, culture_religions(ff))
+    religions = culture_religions(ff)
+    cities = found_cities(world, defs, geo, religions)
     smooth(world, defs, geo, retained)
     fix_ports(world, defs, geo)
+    settle_australia(world, defs, geo, religions)
+    reinforce_survivors(world)
     # New ports must not trigger the existing historical land transfers.
     for tag, _, _ in cities:
         state = defs[tag]["capital"]
@@ -395,13 +517,17 @@ def compile_opening(args):
     template = template[template.index("\tc:"):template.rindex("}")]
     history = [template.replace("ZZZNEWHAMPSHIREWOOD", tag).replace("tff_laws_07", f"tff_laws_{i % 11:02}")
                for i, (tag, _, _) in enumerate(cities)]
-    country_history = "COUNTRIES = {\n" + "".join(history) + "}\n"
-    active = retained | {tag for tag, _, _ in cities}
+    enclave_history, fleets = equip_enclaves(world, defs, geo)
+    country_history = "COUNTRIES = {\n" + "".join(history) + enclave_history + "}\n"
+    active = retained | {tag for tag, _, _ in cities} | {"WWA"}
     seed_economy(world, defs, geo, sparse, ResourceLimits(roots, ff.resolve(), active, country_history))
     files = {history_path(k): render_history(world, k).encode() for k in ("states", "pops", "buildings")}
     for tag, (start, end) in reversed(tag_spans):
         if tag in removed:
             objectives = objectives[:start] + objectives[end:]
+        elif tag == "WUY":
+            # Append to the survivor card without reformatting the compatibility file.
+            objectives = objectives[:end] + objectives[start:end].replace(b"WUY", b"WWA") + objectives[end:]
     files[OBJECTIVES] = objectives
     for st, tags in sparse.items():
         world.lands[st].update(tags)
@@ -411,6 +537,7 @@ def compile_opening(args):
     rows = [(("REPLACE:" if t in original else "") + t, "=", d) for t, d in sorted(changed.items())]
     files[COUNTRY_DEFS] = ("\n".join(format_fields(rows, 0)) + "\n").encode()
     files[COUNTRY_HISTORY] = country_history.encode()
+    files[FORMATIONS] = fleets.encode("utf-8-sig")
     for lang, index in (("english", 1), ("simp_chinese", 2)):
         lines = ["l_" + lang + ":"]
         for city in cities:
@@ -447,7 +574,7 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(data)
     print(f"{len(files)} opening files {'match' if args.check else 'written'}; "
-          f"{len(spec.NEW)} new countries; retired recommended tags: {sorted(retired_recommendations)}")
+          f"{len(spec.NEW)} new cities + WWA; retired recommended tags: {sorted(retired_recommendations)}")
 
 
 if __name__ == "__main__":

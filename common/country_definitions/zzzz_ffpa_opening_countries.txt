@@ -22,6 +22,14 @@ REPLACE:WUY = {
 	capital = STATE_URUGUAY
 	religion = catholic
 }
+WWA = {
+	color = { 46 112 138 }
+	country_type = recognized
+	tier = principality
+	cultures = { australian }
+	religion = protestant
+	capital = STATE_WESTERN_AUSTRALIA
+}
 REPLACE:ZZZALTOPARAGUAYWOOD = {
 	color = { 183 216 146 }
 	country_type = recognized

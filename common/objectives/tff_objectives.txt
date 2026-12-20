@@ -18,6 +18,7 @@ objective_tff_survivors = {
 		WGL
 		WFI
 		WUY
+		WWA
 	}
 
 	objective_subgoals = {

@@ -22,6 +22,13 @@ def economy_roots(args):
     ff, compat = args.firefall_root.resolve(), args.compat_root.resolve()
     if getattr(args, "load_order", None):
         mods = [Path(m["path"]).resolve() for m in json.loads(read(args.load_order))["enabledMods"]]
+        # A detached checkout must occupy the installed mod's actual slot, not
+        # silently validate the installed copy or append itself after overrides.
+        own_id = json.loads(read(ROOT / ".metadata/metadata.json"))["id"]
+        slots = [i for i, mod in enumerate(mods)
+                 if json.loads(read(mod / ".metadata/metadata.json")).get("id") == own_id]
+        assert len(slots) == 1, (own_id, slots)
+        mods[slots[0]] = ROOT
         candidates = mods
     else:
         mods = None
@@ -36,6 +43,42 @@ def economy_roots(args):
     roots = [args.game_root.resolve(), *(mods if mods is not None else [tech, ff, compat, ROOT])]
     assert roots.index(tech) < roots.index(ff) < roots.index(compat) < roots.index(ROOT)
     return roots
+
+
+def naval_inputs(roots, ships):
+    """Read crew, technology and fully staffed capacity from the visible 1.15 files."""
+    crews, unlocks = {}, {}
+    for path in layered_files(roots, "common/ship_types"):
+        for key, _, body in entries(parse(path)):
+            name = key.split(":")[-1]
+            if name not in ships:
+                continue
+            fields = mapping(body)
+            # A damage-only INJECT supplies no new crew value. A full
+            # replacement, in contrast, must supply the whole ship profile.
+            if key.startswith("INJECT:"):
+                assert name in crews, (path, key)
+            else:
+                assert key == name or key.startswith(("REPLACE:", "REPLACE_OR_CREATE:")), key
+                assert "unlocking_technologies" in fields and "ship_crew_max_add" in mapping(fields["modifier"])
+            modifiers = mapping(fields.get("modifier", []))
+            if "ship_crew_max_add" in modifiers:
+                crews[name] = int(modifiers["ship_crew_max_add"])
+            if "unlocking_technologies" in fields:
+                unlocks[name] = set(fields["unlocking_technologies"])
+    assert crews.keys() == unlocks.keys() == ships, ships - crews.keys()
+    group = "pmg_base_building_naval_administration"
+    pm = "pm_simple_sailor_recruitment"
+    building = merged(roots, "buildings", {"building_naval_administration"})["building_naval_administration"]
+    assert building["recruits_sailors"] == "yes" and group in building["production_method_groups"]
+    assert pm in merged(roots, "production_method_groups", {group})[group]["production_methods"]
+    method = merged(roots, "production_methods", {pm})[pm]
+    workforce = mapping(mapping(method["building_modifiers"])["level_scaled"])
+    assert workforce["building_employment_soldiers_add"] == "900"
+    assert workforce["building_employment_officers_add"] == "100"
+    capacity = int(mapping(mapping(method["country_modifiers"])["workforce_scaled"])["country_sailors_max_add"])
+    assert capacity == 1000
+    return crews, unlocks, capacity
 
 
 def land_shares(lands, prime, impassable, prime_weight):
