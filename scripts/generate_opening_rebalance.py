@@ -20,6 +20,26 @@ OBJECTIVES = Path("common/objectives/tff_objectives.txt")
 FORMATIONS = Path("common/history/military_formations/zzzz_ffpa_enclave_fleets.txt")
 
 
+def bind_opening_art(source):
+    """Replace only the two texture slots on each 1.15 recommended start."""
+    cards = {
+        'survivors': ('hegemony', 'hegemon'),
+        'state_regimes': ('egalitarian_society', 'great_game'),
+        'city_states': ('economic_dominance', 'economic_dominance'),
+    }
+    for key, (strip, portrait) in cards.items():
+        for field, directory, previous, suffix in [
+            ('illustration', 'illustrations/journal', f'game_obj_illu_{strip}', 'strip'),
+            ('enabled_background', 'icons/objectives', f'{portrait}_illu', 'portrait'),
+        ]:
+            slot = f'{field} = "gfx/interface/{directory}/'
+            old = (slot + previous + '.dds"').encode()
+            if source.count(old) != 1:
+                raise ValueError(f'Check compatibility art for {key}: {field}')
+            source = source.replace(old, (slot + f'ffcb_{key}_{suffix}.dds"').encode())
+    return source
+
+
 def recommended_tag_spans(source):
     """Yield each recommended tag and its removable byte range in the compat file."""
     # Include indentation and newline for a standalone tag. For inline tags or
@@ -528,7 +548,7 @@ def compile_opening(args):
         elif tag == "WUY":
             # Append to the survivor card without reformatting the compatibility file.
             objectives = objectives[:end] + objectives[start:end].replace(b"WUY", b"WWA") + objectives[end:]
-    files[OBJECTIVES] = objectives
+    files[OBJECTIVES] = bind_opening_art(objectives)
     for st, tags in sparse.items():
         world.lands[st].update(tags)
     # Validate / augment nearby culture coverage against the final borders.

@@ -1,8 +1,8 @@
 # The Fire Falls recommended starts (auto-generated)
 
 objective_tff_survivors = {
-	illustration = "gfx/interface/illustrations/journal/game_obj_illu_hegemony.dds"
-	enabled_background = "gfx/interface/icons/objectives/hegemon_illu.dds"
+	illustration = "gfx/interface/illustrations/journal/ffcb_survivors_strip.dds"
+	enabled_background = "gfx/interface/icons/objectives/ffcb_survivors_portrait.dds"
 	icon = "gfx/interface/icons/objectives/hegemon.dds"
 
 	recommended_tags = {
@@ -29,8 +29,8 @@ objective_tff_survivors = {
 }
 
 objective_tff_state_regimes = {
-	illustration = "gfx/interface/illustrations/journal/game_obj_illu_egalitarian_society.dds"
-	enabled_background = "gfx/interface/icons/objectives/great_game_illu.dds"
+	illustration = "gfx/interface/illustrations/journal/ffcb_state_regimes_strip.dds"
+	enabled_background = "gfx/interface/icons/objectives/ffcb_state_regimes_portrait.dds"
 	icon = "gfx/interface/icons/objectives/great_game.dds"
 
 	recommended_tags = {
@@ -52,8 +52,8 @@ objective_tff_state_regimes = {
 }
 
 objective_tff_city_states = {
-	illustration = "gfx/interface/illustrations/journal/game_obj_illu_economic_dominance.dds"
-	enabled_background = "gfx/interface/icons/objectives/economic_dominance_illu.dds"
+	illustration = "gfx/interface/illustrations/journal/ffcb_city_states_strip.dds"
+	enabled_background = "gfx/interface/icons/objectives/ffcb_city_states_portrait.dds"
 	icon = "gfx/interface/icons/objectives/economic_dominance.dds"
 
 	recommended_tags = {

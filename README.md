@@ -103,7 +103,7 @@ python3 scripts/check_ai_development.py --game-root GAME --techres-root TECHRES 
 python3 scripts/validate_state_wargoal_infamy.py --game-root GAME
 ```
 
-开局推荐沿用 1.15 基础兼容包的三张目标插图和推荐顺序。生成器从兼容包读取 `common/objectives/tff_objectives.txt`，移除已撤销的 `ZZZSHAOZHOUMINE`，保留香港港邦 `ZZZSHAOZHOUPORT`，在幸存者末尾追加 WWA。加载顺序检查会核对每张推荐卡片对应的政权在开局拥有领土且为认可政权。
+开局推荐沿用基础兼容包的排列。幸存飞地、州级政权和枢纽城邦各有独立的开局竖图与日志插图。运行 `python3 scripts/build_opening_art.py --check` 比较六张贴图，去掉 `--check` 可从 `../ffpa-art-src/2050-firefall-core-balance/objectives/` 重建。生成器从兼容包读取 `common/objectives/tff_objectives.txt`，移除已撤销的 `ZZZSHAOZHOUMINE`，保留香港港邦 `ZZZSHAOZHOUPORT`，在幸存者末尾追加 WWA。加载顺序检查会核对每张推荐卡片对应的政权在开局拥有领土且为认可政权。
 
 更新上游时重新生成三份同路径历史表、国家定义与历史、舰队、城邦本地化和推荐目标，复查 `tff_countries.txt`、州表、枢纽、保护标签、舰型和招募生产方式。另行维护 WWA 旗帜、两档静态补贴与 `ffpa_wwa_enclave_l_*.yml`。
 

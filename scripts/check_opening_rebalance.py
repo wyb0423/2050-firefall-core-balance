@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import re
 import json
+import struct
 
 import opening_spec as spec
 from generate_opening_rebalance import COUNTRY_DEFS, FORMATIONS, OBJECTIVES, arguments, connected
@@ -43,6 +44,28 @@ def check_objectives(compat, active, visible):
     for key, _, body in entries(expected):
         fields = mapping(body)
         assert fields.get("illustration"), (key, "missing 1.15 illustration")
+        assert fields.get("enabled_background"), (key, "missing 1.15 start card")
+        slug = key.removeprefix("objective_tff_")
+        for field, folder, suffix, w, h in (
+            ("illustration", "illustrations/journal", "strip", 1108, 300),
+            ("enabled_background", "icons/objectives", "portrait", 779, 1327),
+        ):
+            art = Path("gfx/interface") / folder / f"ffcb_{slug}_{suffix}.dds"
+            assert body.count(field) == 1 and body[body.index(field) + 1] == "="
+            body[body.index(field) + 2] = f'"{art.as_posix()}"'
+            raw = (ROOT / art).read_bytes()
+            assert raw[:4] == b"DDS " and struct.unpack_from("<II", raw, 12) == (h, w)
+            levels = max(w, h).bit_length()
+            assert struct.unpack_from("<I", raw, 28)[0] == levels
+            strip = suffix == "strip"
+            fmt = ((32, 4, b"DXT5", 0, 0, 0, 0, 0) if strip else
+                   (32, 0x41, bytes(4), 32, 0xff0000, 0xff00, 0xff, 0xff000000))
+            assert struct.unpack_from("<II4s5I", raw, 76) == fmt, art
+            length = 128
+            for i in range(levels):
+                lw, lh = max(1, w >> i), max(1, h >> i)
+                length += ((lw + 3) // 4) * ((lh + 3) // 4) * 16 if strip else lw * lh * 4
+            assert len(raw) == length, art
         tags = fields["recommended_tags"]
         tags[:] = [tag for tag in tags if tag in active]
         if key == "objective_tff_survivors":
@@ -67,7 +90,7 @@ def check_objectives(compat, active, visible):
                     inactive = set(tags) - active
                     assert not inactive, (path, key, sorted(inactive))
                     total += len(tags)
-    print(f"PASS {len(seen)} Firefall objectives with compatibility illustrations; "
+    print(f"PASS {len(seen)} Firefall objectives with local start and journal illustrations; "
           f"all {total} recommended starts own land and are recognized")
 
 
