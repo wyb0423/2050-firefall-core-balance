@@ -1,0 +1,61 @@
+# Only the first entry from the lobby initializes a new campaign.
+on_game_started_after_lobby = { on_actions = { ffpa_env_initialize } }
+on_monthly_pulse = { on_actions = { ffpa_env_month } }
+on_state_owner_change = { on_actions = { ffpa_env_transfer } }
+on_state_created = { on_actions = { ffpa_env_transfer } }
+
+ffpa_env_initialize = {
+	trigger = {
+		has_game_rule = ffpa_env_enabled
+		NOT = { has_global_variable = ffpa_env_initialized_v1 }
+	}
+	effect = {
+		set_global_variable = ffpa_env_initialized_v1
+		set_global_variable = { name = ffpa_env_month_v1 value = 0 }
+		ffpa_env_seed_atlas = yes
+		every_country = { ffpa_env_refresh_journal = yes }
+	}
+}
+
+# Recheck the whole region because a merger can keep the other administration.
+ffpa_env_transfer = {
+	trigger = { ffpa_env_active = yes }
+	effect = {
+		state_region = {
+			every_scope_state = {
+				limit = { exists = owner }
+				ffpa_env_guard_state = yes
+				owner = { ffpa_env_refresh_journal = yes }
+			}
+		}
+	}
+}
+
+ffpa_env_month = {
+	trigger = { ffpa_env_active = yes }
+	effect = {
+		# Immutable 338-entry list. Keeping cleared sites on the guard pass catches
+		# construction queued before cleanup, without a world building scan.
+		every_in_global_list = {
+			variable = ffpa_env_regions_v1
+			every_scope_state = { ffpa_env_guard_state = yes }
+			ffpa_env_tick_hazmat = yes
+			ffpa_env_tick_hydro = yes
+		}
+		change_global_variable = { name = ffpa_env_month_v1 add = 1 }
+		every_country = {
+			ffpa_env_refresh_journal = yes
+			if = {
+				limit = {
+					global_var:ffpa_env_month_v1 >= 3
+					ffpa_env_ai_ready = yes
+				}
+				ffpa_env_ai_assign = yes
+			}
+		}
+		if = {
+			limit = { global_var:ffpa_env_month_v1 >= 3 }
+			set_global_variable = { name = ffpa_env_month_v1 value = 0 }
+		}
+	}
+}

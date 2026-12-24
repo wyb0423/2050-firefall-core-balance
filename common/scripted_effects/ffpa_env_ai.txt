@@ -1,0 +1,17 @@
+# Country scope. Position 0 is the best affordable candidate; only one public
+# level is queued. Construction, inputs and hiring stay in the normal economy.
+ffpa_env_ai_assign = {
+	ordered_scope_state = {
+		limit = {
+			OR = { ffpa_env_ai_hazmat = yes ffpa_env_ai_hydro = yes }
+		}
+		order_by = ffpa_env_ai_rank
+		position = 0
+		check_range_bounds = no
+		if = {
+			limit = { ffpa_env_ai_hazmat = yes }
+			start_building_construction = building_ffpa_env_hazmat_station
+		}
+		else = { start_building_construction = building_ffpa_env_hydro_station }
+	}
+}

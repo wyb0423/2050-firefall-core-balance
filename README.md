@@ -1,6 +1,6 @@
 # 2050 Firefall — Core Balance Adapter
 
-面向 Victoria 3 1.15、`2050: The Fire Falls` 与 `[1.15] Tech & Res` 的个人核心平衡适配。该 Mod 从旧版 `2050 Firefall — Personal Preferences Adapter`（现 `FFPA — Firefall Flavor Pack`）中独立拆出，负责开局政权与人口、统一战争、AI 对外与国内战略、殖民塑形和通用平衡。
+面向 Victoria 3 1.15、`2050: The Fire Falls` 与 `[1.15] Tech & Res` 的个人核心平衡适配。该 Mod 从旧版 `2050 Firefall — Personal Preferences Adapter`（现 `FFPA — Firefall Flavor Pack`）中独立拆出，负责开局政权与人口、国土环境治理、统一战争、AI 对外与国内战略、殖民塑形和通用平衡。
 
 ## 依赖与加载顺序
 
@@ -154,6 +154,45 @@ python3 scripts/validate_state_wargoal_infamy.py --game-root GAME
 
 更新上游时重新生成三份同路径历史表、国家定义与历史、法律效果与逐国表、关系、舰队、名称和推荐目标，复查 `tff_countries.txt`、州表、枢纽、保护标签、舰型和招募生产方式。手写的 `localization/*/replace/zzzz_ffpa_opening_flavor_l_*.yml` 提供 33 个主要政权、路易港、12 个可成立国家和三类通用简介。另行维护 WWA 旗帜、两档静态补贴与 `ffpa_wwa_enclave_l_*.yml`。
 
+## 国土环境治理
+
+新战役默认开启「战后环境与治理」。675 个陆地州区中有 338 个受灾，35 个同时面临核化和水利问题。开局 229 个认可政权中有 117 个受影响。关闭这项规则将跳过灾害、治理站、总览日志和对应的 AI 调度。原有州界、资源和地貌保持不变。
+
+核爆废墟、核电泄漏、核尘沾染分别使当地生活水平降低 2、1.5、0.5 点。八档灾情还按类型影响死亡率、迁移吸引力或农业与种植园吞吐。两类灾情的影响相加，均不扣基础设施或建造效率。
+
+### 查看灾情与安排工程
+
+持有受灾辖区后，在「国家议程」中打开「国土环境治理」。顶部合计受灾州，双重受灾州只计一次。两栏分别列出正在修复、已排队、可新建、停工或受阻的州名。名单显示本国工程，分治各方共享全州区的治理进度。
+
+可以逐州建设，或用日志下方的两个按钮分批下单。政府未违约、建造未暂停且政府队列预计不足 26 周时，可为对应栏所有可新建州排入首级工程。同类按钮冷却 30 天。扩建需另行安排。
+
+| 政府建筑 | 治理范围 | 每级建造成本 | 基础工艺满编岗位 | 一级满编基础工艺全程用时 |
+|---|---|---:|---:|---|
+| 核化清污站 | 核污染与工业毒污 | 400 | 2,000 | 核爆废墟 139 月，核电泄漏 167 月，核尘沾染 59 月，重度和中度石化毒污 144 和 60 月 |
+| 水利复垦站 | 水利与农田损毁 | 200 | 2,500 | 水利溃废 180 月，灌区失修 96 月，耕地退化 36 月 |
+
+每类站点仅在对应灾区开放，每辖区各限 3 级。建站和基础工艺无科技要求。两类站分别使用现有商品并由政府付薪。有效队伍数为等级乘用工率，前三支每月依次贡献 1、0.6、0.4 点，不满一支按比例计算。两项进阶工艺将效率提高到 130% 和 165%。脚本读取建筑缺货标记，有缺货时工程量统一减半。停招至无人、当地失控或政府违约时暂停施工，已有进度保留。
+
+上表按单方施工且物资充足估算，未计建造与招工。每月各方施工量相加，核爆废墟和核尘沾染另有每档 480 个月的自然衰减。每条路径每月最多降一档。降档保留站点，完成后自动撤去同类站点。旧订单可能继续占用建造队列，完工后在下次月度复查时清理。辖区合并后超限的站按 3 级重建，尽量保留原工艺，可能需要重新招工。
+
+AI 每季度至多排入一级。战争、财政困难、严重短缺、已有治理工程在建或政府队列繁忙时暂缓。优先处理核电泄漏和核爆废墟，其次是核尘、工业毒污、水利与农田。按 1–2、3–7、8 个及以上辖区，分别限制为 1、2、4 座站。小国先保首级，大国扩建还需核对用工、供货、盈余和储备。
+
+### 环境数据与离线复核
+
+世界观仓库的 `plans/08–10` 记录分布、工期、AI 预算和美术清单。打开 `maps/2050-physical-environment-map.html` 可按州试算。环境特质、开局注入、查询和降档脚本由 `scripts/generate_environment.py` 生成。默认数据源为同级仓库的 `ffpa-worldbuilding/plans/data/2050-environment-states.json`，生成时可用 `--source PATH` 指定。游戏运行时只读取本包的生成结果。
+
+在本包根目录执行，目录参数与开局检查相同。更新环境数据后先去掉生成器的 `--check` 重建，并同步世界观仓库的环境图。
+
+```sh
+python3 scripts/generate_environment.py --check
+for check in check_env_stations check_env_journal check_environment; do
+    python3 scripts/$check.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
+    python3 scripts/$check.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT --load-order LOAD_ORDER
+done
+```
+
+离线回放读取实际脚本，检查规则开关、名单与批建、分治与易主、八条恢复路径、自然衰减和 AI 调度。实机复核需要开新局，观察两栏长州名、按钮、实际招工与缺货，再存读同一战役并推进到下个月，核对进度、撤站和队列。
+
 ## AI 宣称收复
 
 - Firefall 的“收复故土”外交战略同时面向实际宣称与主流文化故土，并优先处理实际宣称。
@@ -224,6 +263,8 @@ python3 scripts/validate_state_wargoal_infamy.py --game-root GAME
 - 验证目标国家时区分候选是否存在、目标是否可达及是否获得分数。历史日志中 `uw_homeland_strategies.txt` 的缺失目标仍需独立复测，不能用征服可达性检查替代。
 
 ## 存档兼容
+
+环境规则仅在新局首次进入时初始化。州区记录当前档位和累计工程量，按同版存读档设计，旧战役不补挂任何环境特质。不要在战役中途移除本包。
 
 拆分没有改变任何游戏规则、事件、modifier、scripted effect 或持久变量 ID。新局若需要国家风味内容，请同时启用本 Mod 与 `FFPA — Firefall Flavor Pack`。
 

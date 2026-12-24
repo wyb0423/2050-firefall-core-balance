@@ -1,0 +1,23 @@
+﻿je_ffpa_env_journal = {
+	group = je_group_historical_content
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	# Keep the native two-button row in both the base game and CMF.
+	widget = {
+		gui = "gui/ffpa_env_journal.gui"
+		name = "ffpa_env_journal_overview"
+		container = "custom_widget_container_2"
+	}
+	scripted_button = ffpa_env_journal_build_hazmat
+	scripted_button = ffpa_env_journal_build_hydro
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_ffpa_env_journal_conclusion
+		trigger = { ffpa_env_journal_needed = no }
+	}
+	weight = 0
+	transferable = no
+	can_revolution_inherit = no
+	should_be_pinned_by_default_uninvolved_or_context = no
+}

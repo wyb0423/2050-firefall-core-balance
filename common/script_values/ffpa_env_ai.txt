@@ -1,0 +1,59 @@
+# Count sites, not levels. Two hazards on one state can tie up two crews.
+ffpa_env_ai_sites = {
+	value = 0
+	every_scope_state = {
+		if = {
+			limit = {
+				exists = b:building_ffpa_env_hazmat_station
+				b:building_ffpa_env_hazmat_station = { level > 0 }
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				exists = b:building_ffpa_env_hydro_station
+				b:building_ffpa_env_hydro_station = { level > 0 }
+			}
+			add = 1
+		}
+	}
+}
+
+ffpa_env_ai_limit = {
+	value = 1
+	if = { limit = { num_states >= 8 } add = 3 }
+	else_if = { limit = { num_states >= 3 } add = 1 }
+}
+
+# State scope. Rank the highest eligible project on this specific holding.
+# Ties favour local hardship, capitals, settled production and population.
+ffpa_env_ai_rank = {
+	value = 0
+	if = {
+		limit = { ffpa_env_ai_hazmat = yes }
+		if = { limit = { has_state_trait = state_trait_ffpa_env_nuclear_meltdown } add = 120 }
+		else_if = { limit = { has_state_trait = state_trait_ffpa_env_nuclear_ruins } add = 110 }
+		else_if = { limit = { has_state_trait = state_trait_ffpa_env_nuclear_fallout } add = 80 }
+		else_if = { limit = { has_state_trait = state_trait_ffpa_env_petrochem_toxic_severe } add = 70 }
+		else = { add = 50 }
+		if = {
+			limit = {
+				average_sol < 10
+				OR = {
+					ffpa_env_severe_radiation = yes
+					has_state_trait = state_trait_ffpa_env_nuclear_fallout
+				}
+			}
+			add = 3
+		}
+	}
+	else_if = {
+		limit = { has_state_trait = state_trait_ffpa_env_hydro_collapse }
+		add = 40
+	}
+	else_if = { limit = { has_state_trait = state_trait_ffpa_env_irrigation_decay } add = 25 }
+	else = { add = 15 }
+	if = { limit = { is_capital = yes } add = 2 }
+	if = { limit = { state_has_building_levels >= 10 } add = 1 }
+	add = { value = state_population divide = 2000000 max = 3 }
+}

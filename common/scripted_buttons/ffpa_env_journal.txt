@@ -1,0 +1,63 @@
+﻿ffpa_env_journal_build_hazmat = {
+	name = ffpa_env_journal_build_hazmat
+	desc = ffpa_env_journal_order_desc
+	visible = { is_player = yes }
+	ai_chance = { value = 0 }
+	cooldown = { days = 30 }
+
+	possible = {
+		custom_tooltip = {
+			text = ffpa_env_journal_queue_ready
+			ffpa_env_journal_can_order = yes
+		}
+		custom_tooltip = {
+			text = ffpa_env_journal_site_hazmat
+			any_scope_state = { ffpa_env_unstarted_hazmat = yes }
+		}
+	}
+
+	effect = {
+		custom_tooltip = ffpa_env_journal_order_hazmat
+		hidden_effect = {
+			if = {
+				limit = { ffpa_env_journal_can_order = yes }
+				every_scope_state = {
+					limit = { ffpa_env_unstarted_hazmat = yes }
+					start_building_construction = building_ffpa_env_hazmat_station
+				}
+			}
+		}
+	}
+}
+
+ffpa_env_journal_build_hydro = {
+	name = ffpa_env_journal_build_hydro
+	desc = ffpa_env_journal_order_desc
+	visible = { is_player = yes }
+	ai_chance = { value = 0 }
+	cooldown = { days = 30 }
+
+	possible = {
+		custom_tooltip = {
+			text = ffpa_env_journal_queue_ready
+			ffpa_env_journal_can_order = yes
+		}
+		custom_tooltip = {
+			text = ffpa_env_journal_site_hydro
+			any_scope_state = { ffpa_env_unstarted_hydro = yes }
+		}
+	}
+
+	effect = {
+		custom_tooltip = ffpa_env_journal_order_hydro
+		hidden_effect = {
+			if = {
+				limit = { ffpa_env_journal_can_order = yes }
+				every_scope_state = {
+					limit = { ffpa_env_unstarted_hydro = yes }
+					start_building_construction = building_ffpa_env_hydro_station
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,23 @@
+ffpa_env_hazmat_eased = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/buildings.dds"
+	notification_type = feed
+}
+
+ffpa_env_hazmat_cleared = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/building_expanded.dds"
+	notification_type = toast
+}
+
+ffpa_env_hydro_eased = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/buildings.dds"
+	notification_type = feed
+}
+
+ffpa_env_hydro_cleared = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/building_expanded.dds"
+	notification_type = toast
+}

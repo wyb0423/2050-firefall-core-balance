@@ -1,0 +1,115 @@
+# Region scope. The presence of a numeric variable denotes the active tier.
+ffpa_env_begin_stage = {
+	add_state_trait = state_trait_ffpa_env_$TIER$
+	set_variable = { name = ffpa_env_$TIER$_v1 value = 0 }
+}
+
+# Optional preparation from another mod. Never skip a tier, consume a finished
+# project or move an existing fractional balance backwards. One unit = one crew-month.
+ffpa_env_credit_work = {
+	change_variable = { name = ffpa_env_$TIER$_v1 add = { value = $MONTHS$ min = 0 } }
+	clamp_variable = { name = ffpa_env_$TIER$_v1 min = 0 max = $CAP$ }
+}
+
+# Region scope. One natural increment, then sum each administration's own crews.
+ffpa_env_accumulate = {
+	set_local_variable = { name = ffpa_env_month_work value = $NATURAL$ }
+	every_scope_state = {
+		limit = { ffpa_env_operating_$TRACK$ = yes }
+		b:building_ffpa_env_$TRACK$_station = {
+			change_local_variable = { name = ffpa_env_month_work add = ffpa_env_monthly_work }
+		}
+	}
+	if = {
+		limit = { local_var:ffpa_env_month_work > 0 }
+		change_variable = { name = ffpa_env_$TIER$_v1 add = local_var:ffpa_env_month_work }
+	}
+}
+
+# Keep the site cap continuously available across a downgrade.
+ffpa_env_downgrade = {
+	ffpa_env_begin_stage = { TIER = $NEXT$ }
+	remove_state_trait = state_trait_ffpa_env_$OLD$
+	remove_variable = ffpa_env_$OLD$_v1
+	every_scope_state = {
+		limit = { exists = owner owner = { is_ai = no } }
+		save_scope_as = ffpa_env_notice_state
+		owner = { post_notification = ffpa_env_$TRACK$_eased }
+	}
+}
+
+ffpa_env_finish = {
+	every_scope_state = {
+		ffpa_env_remove_station = { TRACK = $TRACK$ }
+		if = {
+			limit = { exists = owner owner = { is_ai = no } }
+			save_scope_as = ffpa_env_notice_state
+			owner = { post_notification = ffpa_env_$TRACK$_cleared }
+		}
+	}
+	remove_state_trait = state_trait_ffpa_env_$OLD$
+	remove_variable = ffpa_env_$OLD$_v1
+}
+
+# State scope. Never remove the other track's station or reconstruct a zero-level site.
+ffpa_env_remove_station = {
+	if = {
+		limit = {
+			exists = b:building_ffpa_env_$TRACK$_station
+			b:building_ffpa_env_$TRACK$_station = { level > 0 }
+		}
+		remove_building = building_ffpa_env_$TRACK$_station
+	}
+}
+
+# 1.15 has whole-building removal, not a script effect to cut individual levels.
+# Only rebuild a merged site when it actually exceeds the per-owner cap.
+ffpa_env_trim_station = {
+	remove_building = building_ffpa_env_$TRACK$_station
+	create_building = {
+		building = building_ffpa_env_$TRACK$_station
+		level = 3
+	}
+	if = {
+		limit = {
+			can_activate_production_method = {
+				building_type = building_ffpa_env_$TRACK$_station
+				production_method = pm_ffpa_env_$TRACK$_$PM$
+			}
+		}
+		activate_production_method = {
+			building_type = building_ffpa_env_$TRACK$_station
+			production_method = pm_ffpa_env_$TRACK$_$PM$
+		}
+	}
+}
+
+ffpa_env_guard_station = {
+	if = {
+		limit = {
+			exists = b:building_ffpa_env_$TRACK$_station
+			b:building_ffpa_env_$TRACK$_station = { level > 0 }
+		}
+		if = {
+			limit = { ffpa_env_can_build_$TRACK$ = no }
+			remove_building = building_ffpa_env_$TRACK$_station
+		}
+		else_if = {
+			limit = { b:building_ffpa_env_$TRACK$_station = { level > 3 } }
+			if = {
+				limit = { b:building_ffpa_env_$TRACK$_station = { has_active_production_method = pm_ffpa_env_$TRACK$_3 } }
+				ffpa_env_trim_station = { TRACK = $TRACK$ PM = 3 }
+			}
+			else_if = {
+				limit = { b:building_ffpa_env_$TRACK$_station = { has_active_production_method = pm_ffpa_env_$TRACK$_2 } }
+				ffpa_env_trim_station = { TRACK = $TRACK$ PM = 2 }
+			}
+			else = { ffpa_env_trim_station = { TRACK = $TRACK$ PM = 1 } }
+		}
+	}
+}
+
+ffpa_env_guard_state = {
+	ffpa_env_guard_station = { TRACK = hazmat }
+	ffpa_env_guard_station = { TRACK = hydro }
+}

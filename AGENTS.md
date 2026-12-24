@@ -98,6 +98,16 @@ AI 地区评分只控制殖民区域；`NDiplomacy` 只控制殖民地内部省�
 
 `ffpa_state_wargoal_infamy.txt` 仅注入普通征服与归还的恶名。运行 `scripts/validate_state_wargoal_infamy.py --game-root GAME` 对照原版附庸修正与各档人口费用。统一战争继续独立维护。
 
+### 3.7 国土环境治理
+
+`ffpa_env_*` 独立维护开局规则、州特质、核化和水利两类政府建筑、月结、AI 季度调度、通知与全国日志。原版四个 on_action 只追加包装入口。治理站不进入私人投资、自动清理或普通工业扩张权重。日志使用 `custom_widget_container_2` 留出原生按钮区，名单和计数共用辖区状态。原版与 CMF 均须核对。
+
+地理数据与数值来自同级 `ffpa-worldbuilding/plans/data/2050-environment-states.json`。用 `scripts/generate_environment.py` 同步 `state_traits/ffpa_env_traits.txt`、`scripted_triggers/ffpa_env_traits.txt` 和 `scripted_effects/ffpa_env_{atlas,stages}.txt`，提交源数据和对应仓库产物。逐州落点、每档效果、工作量与降档路径变更时一并复查世界观仓库的环境图和计划 08–10。
+
+存档接口包括初始化标记 `ffpa_env_initialized_v1`、固定州区列表 `ffpa_env_regions_v1`、季度计数 `ffpa_env_month_v1` 和州区上各档进度 `ffpa_env_<数据键>_v1`。只有新局首次进入时播种。月结以州区为单位，自然恢复只计一次，分治各方的本地施工量分别计算。两个维度分别降档、撤站和检查迟到的旧订单。改变州界、易主和同版读档均不得重置进度。
+
+外部脚本可在 `state_region` 调用 `ffpa_env_has_<数据键>` 查询当前档位，用 `ffpa_env_prepare_hazmat = { MONTHS = 12 }` 或 `ffpa_env_prepare_hydro = { MONTHS = 12 }` 注入基础工艺满编月数。筹备量只加至当前档位阈值以下。禁止从本包反向调用故土拓殖或地区故事。
+
 ## 4. 外部边界
 
 本 Mod 不拥有：
@@ -151,6 +161,7 @@ AI 地区评分只控制殖民区域；`NDiplomacy` 只控制殖民地内部省�
 
 ## 7. 最低验证
 
+- 环境变更按 README 运行生成器一致性检查及基础和完整配置下的 `check_env_stations.py`、`check_env_journal.py`、`check_environment.py`。保留对八条路径、分治合并、无人工程、双灾计数、队列、财政门槛和双语资源的独立断言。`environment_replay.py` 只回放脚本逻辑，实机存读档、界面和经济运行需单独记录。
 - 开局检查同时运行 `check_opening_rebalance.py` 的基础与完整加载配置。内含 `check_opening_politics.py`，核对 229 国（13/20/196）、36 区、236 处持地、迁移前后的分组人口、法律互斥与私人建设份额、十组关系和双语卡片。检查原名单或人口基线变动时先审阅逐国及分组差异。
 
 - `.metadata/metadata.json` 可解析。

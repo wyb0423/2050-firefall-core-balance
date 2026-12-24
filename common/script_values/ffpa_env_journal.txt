@@ -1,0 +1,135 @@
+﻿# The report reads live data, including changes to the queue between monthly pulses.
+# A split region counts once for this owner. A dual hazard counts once in the total.
+ffpa_env_journal_total = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			OR = {
+				ffpa_env_can_build_hazmat = yes
+				ffpa_env_can_build_hydro = yes
+			}
+		}
+		add = 1
+	}
+}
+
+ffpa_env_journal_both = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			ffpa_env_can_build_hazmat = yes
+			ffpa_env_can_build_hydro = yes
+		}
+		add = 1
+	}
+}
+
+# The state rows and their country counters share this partition.
+# 0 clear, 1 operating, 2 first level queued, 3 can start, 4 idle or blocked.
+ffpa_env_journal_hazmat_phase = {
+	value = 0
+	if = {
+		limit = { ffpa_env_can_build_hazmat = yes }
+		if = { limit = { ffpa_env_operating_hazmat = yes } add = 1 }
+		else_if = { limit = { ffpa_env_queued_hazmat = yes } add = 2 }
+		else_if = { limit = { ffpa_env_unstarted_hazmat = yes } add = 3 }
+		else = { add = 4 }
+	}
+}
+
+ffpa_env_journal_hazmat_active = {
+	value = 0
+	every_scope_state = {
+		limit = { ffpa_env_journal_hazmat_phase = 1 }
+		add = 1
+	}
+}
+
+ffpa_env_journal_hazmat_queued = {
+	value = 0
+	every_scope_state = {
+		limit = { ffpa_env_journal_hazmat_phase = 2 }
+		add = 1
+	}
+}
+
+ffpa_env_journal_hazmat_available = {
+	value = 0
+	every_scope_state = {
+		limit = { ffpa_env_journal_hazmat_phase = 3 }
+		add = 1
+	}
+}
+
+ffpa_env_journal_hazmat_paused = {
+	value = 0
+	every_scope_state = {
+		limit = { ffpa_env_journal_hazmat_phase = 4 }
+		add = 1
+	}
+}
+
+ffpa_env_journal_hazmat_waiting = {
+	value = ffpa_env_journal_hazmat_queued
+	add = ffpa_env_journal_hazmat_available
+	add = ffpa_env_journal_hazmat_paused
+}
+
+ffpa_env_journal_hazmat_total = {
+	value = ffpa_env_journal_hazmat_active
+	add = ffpa_env_journal_hazmat_waiting
+}
+
+ffpa_env_journal_hydro_phase = {
+	value = 0
+	if = {
+		limit = { ffpa_env_can_build_hydro = yes }
+		if = { limit = { ffpa_env_operating_hydro = yes } add = 1 }
+		else_if = { limit = { ffpa_env_queued_hydro = yes } add = 2 }
+		else_if = { limit = { ffpa_env_unstarted_hydro = yes } add = 3 }
+		else = { add = 4 }
+	}
+}
+
+ffpa_env_journal_hydro_active = {
+	value = 0
+	every_scope_state = {
+		limit = { ffpa_env_journal_hydro_phase = 1 }
+		add = 1
+	}
+}
+
+ffpa_env_journal_hydro_queued = {
+	value = 0
+	every_scope_state = {
+		limit = { ffpa_env_journal_hydro_phase = 2 }
+		add = 1
+	}
+}
+
+ffpa_env_journal_hydro_available = {
+	value = 0
+	every_scope_state = {
+		limit = { ffpa_env_journal_hydro_phase = 3 }
+		add = 1
+	}
+}
+
+ffpa_env_journal_hydro_paused = {
+	value = 0
+	every_scope_state = {
+		limit = { ffpa_env_journal_hydro_phase = 4 }
+		add = 1
+	}
+}
+
+ffpa_env_journal_hydro_waiting = {
+	value = ffpa_env_journal_hydro_queued
+	add = ffpa_env_journal_hydro_available
+	add = ffpa_env_journal_hydro_paused
+}
+
+ffpa_env_journal_hydro_total = {
+	value = ffpa_env_journal_hydro_active
+	add = ffpa_env_journal_hydro_waiting
+}

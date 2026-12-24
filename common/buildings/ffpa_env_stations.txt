@@ -1,0 +1,41 @@
+﻿building_ffpa_env_hazmat_station = {
+	building_group = bg_ffpa_env_stations
+	icon = "gfx/interface/icons/building_icons/chemicals_industry.dds"
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+	city_type = city
+	levels_per_mesh = 3
+
+	has_max_level = yes
+	ignore_stateregion_max_level = yes
+	required_construction = construction_cost_medium
+	ownership_type = no_ownership
+	ai_value = 0
+
+	potential = { ffpa_env_can_build_hazmat = yes }
+	possible = { ffpa_env_can_build_hazmat = yes }
+	can_build_government = { ffpa_env_can_build_hazmat = yes }
+	can_build_private = { always = no }
+
+	production_method_groups = { pmg_ffpa_env_hazmat }
+}
+
+building_ffpa_env_hydro_station = {
+	building_group = bg_ffpa_env_stations
+	icon = "gfx/interface/icons/building_icons/building_water_plant.dds"
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+	city_type = city
+	levels_per_mesh = 3
+
+	has_max_level = yes
+	ignore_stateregion_max_level = yes
+	required_construction = construction_cost_low
+	ownership_type = no_ownership
+	ai_value = 0
+
+	potential = { ffpa_env_can_build_hydro = yes }
+	possible = { ffpa_env_can_build_hydro = yes }
+	can_build_government = { ffpa_env_can_build_hydro = yes }
+	can_build_private = { always = no }
+
+	production_method_groups = { pmg_ffpa_env_hydro }
+}

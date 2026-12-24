@@ -1,0 +1,9 @@
+﻿# Local public works. Each government pays for its own jurisdiction.
+bg_ffpa_env_stations = {
+	parent_group = bg_government
+	is_government_funded = yes
+	economy_of_scale = no
+	stateregion_max_level = no
+	infrastructure_usage_per_level = 0
+	urbanization = 0
+}

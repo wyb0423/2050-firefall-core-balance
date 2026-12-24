@@ -1,0 +1,188 @@
+# Native 520-wide journal insert. The host scroll area handles variable state lists.
+types ffpa_env_journal_types {
+	type ffpa_env_journal_heading = textbox {
+		size = { 238 38 }
+		align = hcenter|vcenter|nobaseline
+		fontsize_min = 14
+	}
+
+	type ffpa_env_journal_count = flowcontainer {
+		direction = horizontal
+		textbox = {
+			size = { 150 26 }
+			align = left|vcenter|nobaseline
+			block "label" {}
+		}
+		textbox = {
+			size = { 88 26 }
+			align = right|vcenter|nobaseline
+			block "amount" {}
+		}
+	}
+
+	# Use the journal owner's states. A name can take several lines without
+	# clipping or pushing the other column outside the journal panel.
+	type ffpa_env_journal_names = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		datamodel = "[Country.AccessStates]"
+		margin_left = 16
+		item = {
+			textbox = {
+				block "phase" {}
+				text = "[State.GetName]"
+				autoresize = yes
+				multiline = yes
+				max_width = 218
+				align = left|nobaseline
+			}
+		}
+	}
+}
+
+flowcontainer = {
+	name = "ffpa_env_journal_overview"
+	datacontext = "[JournalEntry.GetCountry]"
+	direction = horizontal
+	spacing = 6
+
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		margin = { 8 6 }
+		spacing = 2
+		background = { using = dark_area alpha = 0.55 }
+
+		ffpa_env_journal_heading = { text = "ffpa_env_journal_hazmat_title" }
+		divider_clean = { blockoverride "size" { size = { 238 2 } } }
+		ffpa_env_journal_count = {
+			blockoverride "label" { text = "ffpa_env_journal_total_label" }
+			blockoverride "amount" { text = "ffpa_env_journal_hazmat_total_count" }
+		}
+
+		divider_clean = { blockoverride "size" { size = { 238 2 } } }
+		ffpa_env_journal_count = {
+			blockoverride "label" { text = "ffpa_env_journal_active_label" }
+			blockoverride "amount" { text = "ffpa_env_journal_hazmat_active_count" }
+		}
+		ffpa_env_journal_names = {
+			blockoverride "phase" {
+				visible = "[EqualTo_CFixedPoint(State.MakeScope.ScriptValue('ffpa_env_journal_hazmat_phase'), '(CFixedPoint)1')]"
+			}
+		}
+
+		divider_gold = { size = { 238 3 } alpha = 0.65 }
+		ffpa_env_journal_count = {
+			blockoverride "label" { text = "ffpa_env_journal_waiting_label" }
+			blockoverride "amount" { text = "ffpa_env_journal_hazmat_waiting_count" }
+		}
+
+		divider_clean = { blockoverride "size" { size = { 238 2 } } }
+		ffpa_env_journal_count = {
+			blockoverride "label" { text = "ffpa_env_journal_queued_label" }
+			blockoverride "amount" { text = "ffpa_env_journal_hazmat_queued_count" }
+		}
+		ffpa_env_journal_names = {
+			blockoverride "phase" {
+				visible = "[EqualTo_CFixedPoint(State.MakeScope.ScriptValue('ffpa_env_journal_hazmat_phase'), '(CFixedPoint)2')]"
+			}
+		}
+
+		divider_clean = { blockoverride "size" { size = { 238 2 } } }
+		ffpa_env_journal_count = {
+			blockoverride "label" { text = "ffpa_env_journal_available_label" }
+			blockoverride "amount" { text = "ffpa_env_journal_hazmat_available_count" }
+		}
+		ffpa_env_journal_names = {
+			blockoverride "phase" {
+				visible = "[EqualTo_CFixedPoint(State.MakeScope.ScriptValue('ffpa_env_journal_hazmat_phase'), '(CFixedPoint)3')]"
+			}
+		}
+
+		flowcontainer = {
+			direction = vertical
+			visible = "[GreaterThan_CFixedPoint(Country.MakeScope.ScriptValue('ffpa_env_journal_hazmat_paused'), '(CFixedPoint)0')]"
+			divider_clean = { blockoverride "size" { size = { 238 2 } } }
+			ffpa_env_journal_count = {
+				blockoverride "label" { text = "ffpa_env_journal_paused_label" }
+				blockoverride "amount" { text = "ffpa_env_journal_hazmat_paused_count" }
+				tooltip = "ffpa_env_journal_paused_tt"
+			}
+			ffpa_env_journal_names = {
+				blockoverride "phase" {
+					visible = "[EqualTo_CFixedPoint(State.MakeScope.ScriptValue('ffpa_env_journal_hazmat_phase'), '(CFixedPoint)4')]"
+				}
+			}
+		}
+	}
+
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		margin = { 8 6 }
+		spacing = 2
+		background = { using = dark_area alpha = 0.55 }
+
+		ffpa_env_journal_heading = { text = "ffpa_env_journal_hydro_title" }
+		divider_clean = { blockoverride "size" { size = { 238 2 } } }
+		ffpa_env_journal_count = {
+			blockoverride "label" { text = "ffpa_env_journal_total_label" }
+			blockoverride "amount" { text = "ffpa_env_journal_hydro_total_count" }
+		}
+
+		divider_clean = { blockoverride "size" { size = { 238 2 } } }
+		ffpa_env_journal_count = {
+			blockoverride "label" { text = "ffpa_env_journal_active_label" }
+			blockoverride "amount" { text = "ffpa_env_journal_hydro_active_count" }
+		}
+		ffpa_env_journal_names = {
+			blockoverride "phase" {
+				visible = "[EqualTo_CFixedPoint(State.MakeScope.ScriptValue('ffpa_env_journal_hydro_phase'), '(CFixedPoint)1')]"
+			}
+		}
+
+		divider_gold = { size = { 238 3 } alpha = 0.65 }
+		ffpa_env_journal_count = {
+			blockoverride "label" { text = "ffpa_env_journal_waiting_label" }
+			blockoverride "amount" { text = "ffpa_env_journal_hydro_waiting_count" }
+		}
+
+		divider_clean = { blockoverride "size" { size = { 238 2 } } }
+		ffpa_env_journal_count = {
+			blockoverride "label" { text = "ffpa_env_journal_queued_label" }
+			blockoverride "amount" { text = "ffpa_env_journal_hydro_queued_count" }
+		}
+		ffpa_env_journal_names = {
+			blockoverride "phase" {
+				visible = "[EqualTo_CFixedPoint(State.MakeScope.ScriptValue('ffpa_env_journal_hydro_phase'), '(CFixedPoint)2')]"
+			}
+		}
+
+		divider_clean = { blockoverride "size" { size = { 238 2 } } }
+		ffpa_env_journal_count = {
+			blockoverride "label" { text = "ffpa_env_journal_available_label" }
+			blockoverride "amount" { text = "ffpa_env_journal_hydro_available_count" }
+		}
+		ffpa_env_journal_names = {
+			blockoverride "phase" {
+				visible = "[EqualTo_CFixedPoint(State.MakeScope.ScriptValue('ffpa_env_journal_hydro_phase'), '(CFixedPoint)3')]"
+			}
+		}
+
+		flowcontainer = {
+			direction = vertical
+			visible = "[GreaterThan_CFixedPoint(Country.MakeScope.ScriptValue('ffpa_env_journal_hydro_paused'), '(CFixedPoint)0')]"
+			divider_clean = { blockoverride "size" { size = { 238 2 } } }
+			ffpa_env_journal_count = {
+				blockoverride "label" { text = "ffpa_env_journal_paused_label" }
+				blockoverride "amount" { text = "ffpa_env_journal_hydro_paused_count" }
+				tooltip = "ffpa_env_journal_paused_tt"
+			}
+			ffpa_env_journal_names = {
+				blockoverride "phase" {
+					visible = "[EqualTo_CFixedPoint(State.MakeScope.ScriptValue('ffpa_env_journal_hydro_phase'), '(CFixedPoint)4')]"
+				}
+			}
+		}
+	}
+}

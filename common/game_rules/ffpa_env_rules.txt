@@ -1,0 +1,5 @@
+ffpa_env_environment = {
+	default = ffpa_env_enabled
+	ffpa_env_enabled = { }
+	ffpa_env_disabled = { }
+}

@@ -1,0 +1,105 @@
+# Public projects only. The decision is taken once per country per quarter.
+ffpa_env_ai_ready = {
+	is_ai = yes
+	ffpa_env_queue_available = yes
+	is_at_war = no
+	NOT = { has_modifier = declared_bankruptcy }
+	fixed_income > 0
+	fixed_expenses < fixed_income
+	net_total_income > 0
+	ffpa_critical_shortage = no
+	any_scope_state = {
+		OR = { ffpa_env_affected_hazmat = yes ffpa_env_affected_hydro = yes }
+	}
+	NOT = {
+		any_scope_state = {
+			OR = {
+				ffpa_env_pipeline = { TRACK = hazmat }
+				ffpa_env_pipeline = { TRACK = hydro }
+			}
+		}
+	}
+}
+
+# State scope. Includes expansions and a queued first level, even before work starts.
+ffpa_env_pipeline = {
+	exists = b:building_ffpa_env_$TRACK$_station
+	b:building_ffpa_env_$TRACK$_station = {
+		OR = {
+			is_under_construction = yes
+			level_after_queued_constructions > level
+		}
+	}
+}
+
+ffpa_env_severe_radiation = {
+	OR = {
+		has_state_trait = state_trait_ffpa_env_nuclear_meltdown
+		has_state_trait = state_trait_ffpa_env_nuclear_ruins
+	}
+}
+
+# Country scope. Estimate one additional level at stressed prices, weekly.
+ffpa_env_afford = {
+	fixed_income >= $INCOME$
+	net_fixed_income >= $COST$
+}
+
+ffpa_env_ai_open_slot = {
+	ffpa_env_ai_sites < ffpa_env_ai_limit
+}
+
+ffpa_env_ai_upgrade = {
+	exists = b:building_ffpa_env_$TRACK$_station
+	b:building_ffpa_env_$TRACK$_station = {
+		level > 0
+		level < 3
+		can_queue_building_levels = 1
+		occupancy >= 0.85
+		building_has_goods_shortage = no
+	}
+	owner = {
+		num_states > 2
+		net_total_income >= 1200
+		gold_reserves >= 15600
+	}
+}
+
+# An urgent first site can use up to 8% of recurring income with 26 weeks of
+# reserves. All routine levels require headroom for a further £600 / £500.
+ffpa_env_ai_hazmat = {
+	ffpa_env_can_build_hazmat = yes
+	ffpa_env_controlled = yes
+	OR = {
+		owner = { ffpa_env_afford = { INCOME = 12000 COST = 600 } }
+		AND = {
+			ffpa_env_severe_radiation = yes
+			ffpa_env_unstarted_hazmat = yes
+			owner = { fixed_income >= 7500 gold_reserves >= 15600 }
+		}
+	}
+	OR = {
+		AND = {
+			ffpa_env_unstarted_hazmat = yes
+			owner = { ffpa_env_ai_open_slot = yes }
+		}
+		ffpa_env_ai_upgrade = { TRACK = hazmat }
+	}
+}
+
+ffpa_env_ai_hydro = {
+	ffpa_env_can_build_hydro = yes
+	ffpa_env_controlled = yes
+	owner = {
+		ffpa_env_afford = { INCOME = 10000 COST = 500 }
+		net_total_income >= 500
+		gold_reserves >= 6500
+	}
+	OR = {
+		AND = {
+			ffpa_env_unstarted_hydro = yes
+			owner = { ffpa_env_ai_open_slot = yes }
+		}
+		ffpa_env_ai_upgrade = { TRACK = hydro }
+	}
+}

@@ -1,0 +1,79 @@
+# No re-seeding on load or on land transfers. Saves without the marker stay inert.
+ffpa_env_active = {
+	has_game_rule = ffpa_env_enabled
+	has_global_variable = ffpa_env_initialized_v1
+}
+
+# Country scope. Queue duration is in weeks and includes only public construction.
+ffpa_env_queue_available = {
+	ffpa_env_active = yes
+	NOT = { is_country_type = decentralized }
+	in_default = no
+	is_construction_paused = no
+	construction_queue_government_duration < 26
+}
+
+# State scope. Eligibility is independent of staffing and of the owner's budget.
+ffpa_env_can_build_hazmat = {
+	ffpa_env_active = yes
+	ffpa_env_affected_hazmat = yes
+	exists = owner
+	owner = { NOT = { is_country_type = decentralized } }
+}
+
+ffpa_env_can_build_hydro = {
+	ffpa_env_active = yes
+	ffpa_env_affected_hydro = yes
+	exists = owner
+	owner = { NOT = { is_country_type = decentralized } }
+}
+
+ffpa_env_controlled = {
+	OR = {
+		NOT = { exists = controller }
+		controller = owner
+	}
+}
+
+ffpa_env_unstarted = {
+	ffpa_env_can_build_$TRACK$ = yes
+	ffpa_env_controlled = yes
+	trigger_if = {
+		limit = { exists = b:building_ffpa_env_$TRACK$_station }
+		b:building_ffpa_env_$TRACK$_station = {
+			level = 0
+			level_after_queued_constructions = 0
+			is_under_construction = no
+		}
+	}
+}
+
+# Expanding a working station should never count as opening a second site.
+ffpa_env_queued = {
+	exists = b:building_ffpa_env_$TRACK$_station
+	b:building_ffpa_env_$TRACK$_station = {
+		level = 0
+		OR = {
+			is_under_construction = yes
+			level_after_queued_constructions > 0
+		}
+	}
+}
+
+ffpa_env_operating = {
+	ffpa_env_can_build_$TRACK$ = yes
+	ffpa_env_controlled = yes
+	owner = { in_default = no }
+	exists = b:building_ffpa_env_$TRACK$_station
+	b:building_ffpa_env_$TRACK$_station = {
+		level > 0
+		occupancy > 0
+	}
+}
+
+ffpa_env_unstarted_hazmat = { ffpa_env_unstarted = { TRACK = hazmat } }
+ffpa_env_unstarted_hydro = { ffpa_env_unstarted = { TRACK = hydro } }
+ffpa_env_queued_hazmat = { ffpa_env_queued = { TRACK = hazmat } }
+ffpa_env_queued_hydro = { ffpa_env_queued = { TRACK = hydro } }
+ffpa_env_operating_hazmat = { ffpa_env_operating = { TRACK = hazmat } }
+ffpa_env_operating_hydro = { ffpa_env_operating = { TRACK = hydro } }
