@@ -50,9 +50,10 @@ def station(track, level=1, pm=1, staff=1, shortage=False, queued=0):
 
 def country(**overrides):
     attrs = dict(is_ai=False, is_country_type="recognized", in_default=False, is_construction_paused=False,
-                 construction_queue_government_duration=0, is_at_war=False, has_modifier=set(),
+                 construction_queue_num_queued_government_levels=0, is_at_war=False, has_modifier=set(),
                  fixed_income=24000, fixed_expenses=18000, net_total_income=4000, gold_reserves=40000,
                  ffpa_critical_shortage=False, states=[], journals=set(), orders=[], notices=[])
+    attrs["modifier:country_construction_add"] = 30
     attrs.update(overrides)
     return attrs
 

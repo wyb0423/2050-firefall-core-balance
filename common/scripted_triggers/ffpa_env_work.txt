@@ -1,4 +1,4 @@
-# No re-seeding on load or on land transfers. Saves without the marker stay inert.
+﻿# No re-seeding on load or on land transfers. Saves without the marker stay inert.
 ffpa_env_active = {
 	has_game_rule = ffpa_env_enabled
 	has_global_variable = ffpa_env_initialized_v1
@@ -10,7 +10,18 @@ ffpa_env_queue_available = {
 	NOT = { is_country_type = decentralized }
 	in_default = no
 	is_construction_paused = no
-	construction_queue_government_duration < 26
+	modifier:country_construction_add > 0
+	# An empty queue has zero weeks. Estimating it before the first tick can
+	# log a zero-speed error every frame and return INT_MAX. Guard tooltips too.
+	trigger_if = {
+		limit = {
+			construction_queue_num_queued_government_levels > 0
+			modifier:country_construction_add > 0
+			is_construction_paused = no
+			in_default = no
+		}
+		construction_queue_government_duration < 26
+	}
 }
 
 # State scope. Eligibility is independent of staffing and of the owner's budget.

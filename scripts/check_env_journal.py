@@ -24,7 +24,8 @@ VALUES = journal('script_values')
 
 def check_scenarios():
     sim = Replay()
-    player = country(is_player=True, construction_queue_government_duration=25)
+    player = country(is_player=True, construction_queue_num_queued_government_levels=1,
+                     construction_queue_government_duration=25)
     raw = journal('journal_entries')[JE]
     je = mapping(raw)
     assert je['group'] == 'je_group_historical_content' and je['transferable'] == 'no'
@@ -106,8 +107,20 @@ def check_scenarios():
             assert not possible()
             order()
             player[field] = prior
-        assert possible()
+        assert possible()  # nonempty government queue, 25 weeks
+        # The estimator is unavailable at zero speed. Removing the field makes
+        # even a discarded read fail instead of conflating an error with 0 weeks.
+        duration = player.pop('construction_queue_government_duration')
+        for levels in (1, 0):
+            player['construction_queue_num_queued_government_levels'] = levels
+            player['modifier:country_construction_add'] = 0
+            assert not possible()
+            order()
+        player['modifier:country_construction_add'] = 30
+        assert possible()  # no public orders yet, no estimate needed
         order(free)
+        player['construction_queue_num_queued_government_levels'] = 1
+        player['construction_queue_government_duration'] = duration
         free[key] = station(t, level=0, queued=1)
         assert count('queued') == 2 and count('available') == 0
         assert not possible()
@@ -175,6 +188,10 @@ def check_interface(roots):
         assert set(rows) == labels and len(rows) == len(lines), (lang, set(rows) ^ labels)
         assert not re.search(r'历年治理成效|建造力|construction capacity', read(loc), re.I)
         assert set(re.findall(r"ScriptValue\('(\w+)'\)", gui + read(loc))) == set(VALUES)
+        status = rows[JE + '_status']
+        assert 'ROOT.' not in status
+        for counter in ('total', 'both'):
+            assert status.count(f"[JournalEntry.GetCountry.MakeScope.ScriptValue('{PREFIX}{counter}')|0]") == 1
         for t in TRACKS:
             assert f'$building_ffpa_env_{t}_station$' in rows[PREFIX + 'order_' + t]
             for s in (*CATEGORIES, 'total', 'waiting'):

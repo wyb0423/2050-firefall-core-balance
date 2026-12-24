@@ -244,9 +244,12 @@ def policies():
 
     for tier in TARGET:
         assert decision(tier)
+        assert decision(tier, construction_queue_num_queued_government_levels=1,
+                        construction_queue_government_duration=25)
         for block in [dict(in_default=True), dict(is_at_war=True), dict(is_construction_paused=True),
                       dict(has_modifier={"declared_bankruptcy"}), dict(net_total_income=-1),
-                      dict(construction_queue_government_duration=26), dict(ffpa_critical_shortage=True),
+                      dict(construction_queue_num_queued_government_levels=1, construction_queue_government_duration=26),
+                      {"modifier:country_construction_add": 0}, dict(ffpa_critical_shortage=True),
                       dict(fixed_expenses=25000), dict(is_country_type="decentralized")]:
             assert not decision(tier, **block), (tier, block)
     poor = dict(fixed_income=7500, fixed_expenses=7400, net_total_income=50, gold_reserves=15600)
