@@ -147,6 +147,9 @@ def country_choices(active, coastal, db):
         slots = {db[k]["group"]: k for k in template}
         assert len(slots) == len(template)
         locked = {"lawgroup_governance_principles", "lawgroup_navy_model", "lawgroup_colonization"}
+        if tag in spec.ISLAND_RESETTLEMENT:
+            assert tag in coastal and "colonial_resettlement" in row["overrides"].split(), tag
+            locked.remove("lawgroup_colonization")
         for group in ("distribution_of_power", "economic_system"):
             law = "law_" + row[group]
             key = "lawgroup_" + group

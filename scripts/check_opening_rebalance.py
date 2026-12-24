@@ -565,7 +565,7 @@ def main():
     history_layers = roots[roots.index(firefall):]
     check_resettlement(world, defs, active, population, geo)
     check_profiles(history_layers, active, defs)
-    check_institutions(roots, world, active, coastal_countries, limits)
+    check_institutions(roots, world, active, coastal_countries, limits, geo, frontiers)
     check_relations(history_layers, active)
     check_enclave_land(world, base, defs, geo, population, roots[roots.index(firefall):])
     check_enclave_assets(roots)

@@ -95,7 +95,13 @@ def check_profiles(roots, active, defs):
 
 
 def check_transitions(choices, world):
-    """Check the approved P2 list, then undo its six substitutions to revalidate all of P1."""
+    """Undo only the five geography fixes before verifying both frozen rosters."""
+    p2 = {tag: row.copy() for tag, row in choices.items()}
+    for tag in spec.ISLAND_RESETTLEMENT:
+        assert p2[tag]["colonization"] == "colonial_resettlement", tag
+        p2[tag]["colonization"] = "frontier_colonization"
+    assert p2["ZZZVRYSTAATWOOD"]["land_reform"] == "homesteading"
+    p2["ZZZVRYSTAATWOOD"]["land_reform"] = "peasant_proprietorship"
     replacements = {
         "ffpa_emergency_rationing": ("economic_system", "interventionism", 20),
         "ffpa_provisional_council": ("distribution_of_power", "oligarchy", 13),
@@ -105,7 +111,7 @@ def check_transitions(choices, world):
         "ffpa_primary_care_clinics": ("health_system", "no_health_system", 19),
     }
     p1, revised = {}, {}
-    for tag, row in choices.items():
+    for tag, row in p2.items():
         restored = row.copy()
         for group, name in row.items():
             if name not in replacements:
@@ -124,15 +130,31 @@ def check_transitions(choices, world):
     # and column order. A swap between two countries can preserve every total.
     for phase, roster, digest in (
         ("P1", p1, "8ca48d3b52ebf28a1d3a763219a739dc1192695ff8a9312f564e6d7140e3fa73"),
-        ("P2", choices, "72889b6437f1b74c12be6783764569a312bcc73eb97e659870b01077ca634810"),
+        ("P2", p2, "72889b6437f1b74c12be6783764569a312bcc73eb97e659870b01077ca634810"),
     ):
         policy = "\n".join(tag + " " + " ".join(sorted(row.values())) for tag, row in sorted(roster.items()))
         assert sha256(policy.encode()).hexdigest() == digest, (phase, "review the per-country law changes")
     print("PASS P1 baseline restored from P2: 95 single-law changes, 5 regimes + 90 cities, 104818025 people")
 
 
-def check_institutions(roots, world, active, coastal, limits):
+def check_colonial_policy(roots, db):
+    key = "law_colonial_exploitation"
+    upstream = merged(roots[:roots.index(ROOT)], "laws", {key})[key]
+    expected = upstream.copy()
+    for field in ("is_visible", "can_enact", "can_impose", "ai_will_do"):
+        expected[field] = ["always", "=", "no"]
+    for field in ("ai_enact_weight_modifier", "ai_impose_chance"):
+        expected[field] = ["value", "=", "0"]
+    assert db[key] == expected, "Check Colonial Exploitation gates and preserved upstream fields"
+    for law in ("law_frontier_colonization", "law_colonial_resettlement"):
+        assert db[law]["institution"] == "institution_colonial_affairs"
+        assert db[law]["unlocking_technologies"] == ["colonization"]
+        assert mapping(db[law]["modifier"])["state_migration_pull_unincorporated_mult"] == "0.5"
+
+
+def check_institutions(roots, world, active, coastal, limits, geo, frontiers):
     db = merged(roots, "laws")
+    check_colonial_policy(roots, db)
     rows = list(DictReader(read(ROOT / ROSTER).splitlines(), delimiter="\t"))
     assert Counter(row["tag"] for row in rows) == Counter(active)
     capitals = {r["tag"]: r["capital"] for r in rows}
@@ -153,6 +175,15 @@ def check_institutions(roots, world, active, coastal, limits):
             if name != "-":
                 assert db["law_" + name]["group"] == "lawgroup_" + group, (tag, name)
     check_transitions(choices, world)
+    assert sum(value != "-" for row in choices.values() for value in row.values()) == 5378
+    assert {t for t in active - spec.SURVIVORS if not frontiers[t]} == spec.ISLAND_RESETTLEMENT
+    regions = merged(roots, "geographic_regions", {"geographic_region_old_world", "geographic_region_new_world"})
+    for tag, row in choices.items():
+        land = row["land_reform"]
+        if land in {"homesteading", "peasant_proprietorship"}:
+            region = "geographic_region_new_world" if land == "homesteading" else "geographic_region_old_world"
+            assert "sr:region_" + geo.region[capitals[tag]] in regions[region]["strategic_regions"], (tag, land)
+    print("PASS 5378 laws, four island resettlement starts, capital regions and Colonial Exploitation gates")
     for key, expected in (
         ("governance_principles", dict(presidential_republic=99, monarchy=50, theocracy=25,
                                        parliamentary_republic=21, corporate_state=18, council_republic=16)),
@@ -162,7 +193,8 @@ def check_institutions(roots, world, active, coastal, limits):
                                  command_economy=12, agrarianism=7)),
         ("taxation", dict(land_based_taxation=120, per_capita_based_taxation=92,
                           proportional_taxation=7, ffpa_in_kind_requisition=10)),
-        ("land_reform", dict(tenant_farmers=142, peasant_proprietorship=39, homesteading=26,
+        ("colonization", dict(frontier_colonization=212, colonial_resettlement=17)),
+        ("land_reform", dict(tenant_farmers=142, peasant_proprietorship=38, homesteading=27,
                              commercialized_agriculture=3, ffpa_provisional_tenure=19)),
         ("army_model", dict(peasant_levies=100, national_militia=86, professional_army=29,
                             ffpa_local_defense_corps=14)),
@@ -185,7 +217,8 @@ def check_institutions(roots, world, active, coastal, limits):
         assert not banned & laws, (tag, banned & laws)
         groups = {db[k]["group"]: k for k in laws}
         assert len(groups) == 23 + (tag in coastal), (tag, groups)
-        colony = "law_colonial_resettlement" if tag in spec.SURVIVORS else "law_frontier_colonization"
+        colony = ("law_colonial_resettlement" if tag in spec.SURVIVORS | spec.ISLAND_RESETTLEMENT
+                  else "law_frontier_colonization")
         assert groups["lawgroup_colonization"] == colony, tag
         navy = "law_professional_navy" if tag in spec.SURVIVORS else "law_merchant_navy"
         assert groups.get("lawgroup_navy_model") == (navy if tag in coastal else None), tag

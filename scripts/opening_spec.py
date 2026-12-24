@@ -63,6 +63,8 @@ SELECTION_QUOTAS = dict(
 QUOTAS = dict(SELECTION_QUOTAS, western_europe=8, southern_europe=12, siberia=4)
 PARIS = "ZZZILEDEFRANCE"
 ISLAND = "ZZZINDIANOCEANTERRITORY"
+# City states without a land or strait frontier with a decentralized country.
+ISLAND_RESETTLEMENT = {"ZZZAZORESFARM", "ZZZBALEARICISLANDSPORT", "ZZZBERMUDACITY", ISLAND}
 REGIMES = {"ZZZRHONE": ("STATE_RHONE", 2_500_000), "ZZZURAL": ("STATE_URAL", 2_100_000)}
 # Only decentralized portions of the western rail corridor participate.
 EVACUATION = {"STATE_" + s for s in """
