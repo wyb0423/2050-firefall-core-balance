@@ -13,17 +13,6 @@ ffpa_env_journal_total = {
 	}
 }
 
-ffpa_env_journal_both = {
-	value = 0
-	every_scope_state = {
-		limit = {
-			ffpa_env_can_build_hazmat = yes
-			ffpa_env_can_build_hydro = yes
-		}
-		add = 1
-	}
-}
-
 # The state rows and their country counters share this partition.
 # 0 clear, 1 operating, 2 first level queued, 3 can start, 4 idle or blocked.
 ffpa_env_journal_hazmat_phase = {

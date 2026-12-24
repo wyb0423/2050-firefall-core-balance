@@ -1,6 +1,6 @@
 ﻿l_simp_chinese:
  je_ffpa_env_journal:0 "国土环境治理"
- je_ffpa_env_journal_status:0 "受灾州合计  #gold_value [JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_env_journal_total')|0]#!    |    其中双重受灾  #gold_value [JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_env_journal_both')|0]#!"
+ je_ffpa_env_journal_status:0 "受灾州合计  #gold_value [JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_env_journal_total')|0] 州#!"
  je_ffpa_env_journal_reason:0 "各州分别施工。若一州由多国分治，各方共享治理进度。\n灾情逐级减轻，对应灾害消除后，治理站自动撤除。"
  je_ffpa_env_journal_conclusion:0 "境内已无需要治理的受灾州。"
  ffpa_env_journal_hazmat_title:0 "#gold_value 核污染与工业毒污#!"

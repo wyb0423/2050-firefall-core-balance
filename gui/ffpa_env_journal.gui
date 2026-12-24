@@ -59,6 +59,11 @@ flowcontainer = {
 			blockoverride "label" { text = "ffpa_env_journal_total_label" }
 			blockoverride "amount" { text = "ffpa_env_journal_hazmat_total_count" }
 		}
+		ffpa_env_journal_names = {
+			blockoverride "phase" {
+				visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('ffpa_env_journal_hazmat_phase'), '(CFixedPoint)0')]"
+			}
+		}
 
 		divider_clean = { blockoverride "size" { size = { 238 2 } } }
 		ffpa_env_journal_count = {
@@ -128,6 +133,11 @@ flowcontainer = {
 		ffpa_env_journal_count = {
 			blockoverride "label" { text = "ffpa_env_journal_total_label" }
 			blockoverride "amount" { text = "ffpa_env_journal_hydro_total_count" }
+		}
+		ffpa_env_journal_names = {
+			blockoverride "phase" {
+				visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('ffpa_env_journal_hydro_phase'), '(CFixedPoint)0')]"
+			}
 		}
 
 		divider_clean = { blockoverride "size" { size = { 238 2 } } }

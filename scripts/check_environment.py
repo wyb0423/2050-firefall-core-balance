@@ -156,7 +156,11 @@ def atlas(roots, rows):
     assert all(r["ffpa_env_nuclear_ruins_v1"] == Decimal(".2") for r in game.regions
                if PREFIX+"nuclear_ruins" in r["traits"])
     assert sum(bool(c["journals"]) for c in game.countries) == 117
-    assert sum(game.value(c, "ffpa_env_journal_both") for c in game.countries) == 11
+    # Keep the dual-hazard regression independently of the removed UI field.
+    total = sum(game.value(c, "ffpa_env_journal_total") for c in game.countries)
+    by_track = sum(game.value(c, f"ffpa_env_journal_{track}_total")
+                   for c in game.countries for track in TRACKS.values())
+    assert total == 117 and by_track - total == 11
 
 
 def example(*tiers, **settings):

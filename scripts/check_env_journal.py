@@ -70,7 +70,12 @@ def check_scenarios():
     player['is_country_type'] = 'recognized'
     pulse(True, False)
     pulse(False, False)
-    assert [sim.value(player, PREFIX + k) for k in ('total', 'both')] == [6, 2]
+    # The banner counts the union. Shared sites still belong in both lists.
+    affected = [{i for i, s in enumerate(player['states'])
+                 if sim.value(s, f'{PREFIX}{t}_phase') > 0} for t in TRACKS]
+    assert affected == [{0, 1, 2, 5}, {0, 3, 4, 5}]
+    assert len(affected[0] & affected[1]) == 2
+    assert sim.value(player, PREFIX + 'total') == len(affected[0] | affected[1]) == 6
     # Verify each named row, not just totals that would also match swapped labels.
     phases = ([3, 1, 2, 0, 0, 4, 0], [3, 0, 0, 2, 4, 4, 0])
     for t, key, rows in zip(TRACKS, keys, phases):
@@ -179,8 +184,11 @@ def check_interface(roots):
     assert 'name = ' + widget['name'] in gui and '[JournalEntry.GetCountry]' in gui
     assert '[Country.AccessStates]' in gui and '[State.GetName]' in gui and 'multiline = yes' in gui
     assert 'custom_widget_container_buttons' not in gui and 'ComJournal' not in gui
-    assert gui.count('ffpa_env_journal_names = {') == 8 and 'ignoreinvisible = yes' in gui
+    assert gui.count('ffpa_env_journal_names = {') == 10 and 'ignoreinvisible = yes' in gui
     for t in TRACKS:
+        section = gui.split(f'{PREFIX}{t}_total_count"', 1)[1].split('ffpa_env_journal_count =', 1)[0]
+        assert section.count('ffpa_env_journal_names = {') == 1
+        assert f"GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('{PREFIX}{t}_phase'), '(CFixedPoint)0')" in section
         for index, category in enumerate(CATEGORIES, 1):
             section = gui.split(f'{PREFIX}{t}_{category}_count"', 1)[1].split('ffpa_env_journal_count =', 1)[0]
             assert f"ScriptValue('{PREFIX}{t}_phase'), '(CFixedPoint){index}')" in section
@@ -201,8 +209,9 @@ def check_interface(roots):
         assert set(re.findall(r"ScriptValue\('(\w+)'\)", gui + read(loc))) == set(VALUES)
         status = rows[JE + '_status']
         assert 'ROOT.' not in status
-        for counter in ('total', 'both'):
-            assert status.count(f"[JournalEntry.GetCountry.MakeScope.ScriptValue('{PREFIX}{counter}')|0]") == 1
+        assert status.count('ScriptValue(') == 1
+        assert f"[JournalEntry.GetCountry.MakeScope.ScriptValue('{PREFIX}total')|0]" in status
+        assert not re.search(r'双重受灾|Both hazards|journal_both', status, re.I)
         for t in TRACKS:
             assert f'$building_ffpa_env_{t}_station$' in rows[PREFIX + 'order_' + t]
             for s in (*CATEGORIES, 'total', 'waiting'):
@@ -210,7 +219,7 @@ def check_interface(roots):
                 assert f"Country.MakeScope.ScriptValue('{key}')" in rows[key + '_count']
         assert '26' in rows[PREFIX + 'queue_ready'] and '30' in rows[PREFIX + 'order_desc']
     print(f'PASS: {len(roots)-1} mods, journal layouts {len(hosts)}, {len(labels)} bilingual keys, '
-          'dual hazards, 8 live state lists, silent re-entry and public queue orders')
+          'deduplicated total, 2 affected lists, 8 status lists, silent re-entry and public queue orders')
 
 
 if __name__ == '__main__':

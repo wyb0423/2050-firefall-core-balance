@@ -1,6 +1,6 @@
 ﻿l_english:
  je_ffpa_env_journal:0 "National Remediation"
- je_ffpa_env_journal_status:0 "Affected states  #gold_value [JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_env_journal_total')|0]#!    |    Both hazards  #gold_value [JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_env_journal_both')|0]#!"
+ je_ffpa_env_journal_status:0 "Affected states  #gold_value [JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_env_journal_total')|0]#!"
  je_ffpa_env_journal_reason:0 "Each state manages its own works. In a divided state, all owners share the progress made.\nDamage recedes in stages. Once a hazard is gone, the stations treating it close automatically."
  je_ffpa_env_journal_conclusion:0 "No states under our control require further work."
  ffpa_env_journal_hazmat_title:0 "#gold_value Radiation & Toxic Waste#!"
