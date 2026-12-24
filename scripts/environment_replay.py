@@ -61,6 +61,9 @@ def country(**overrides):
 def holding(region, owner, **attrs):
     state = dict(state_region=region, owner=owner, controller=owner, state_population=500000,
                  is_capital=False, state_has_building_levels=5, average_sol=12, **attrs)
+    # Supply the native government validation result independently of traits.
+    state.setdefault("can_construct_building", {"building_ffpa_env_hazmat_station",
+                                                "building_ffpa_env_hydro_station"})
     region["states"].append(state)
     owner["states"].append(state)
     return state
@@ -138,6 +141,8 @@ class Replay:
             return self.enabled == (rhs == "ffpa_env_enabled")
         if key == "has_active_production_method":
             return rhs == s["pm"]
+        if key == "can_construct_building":
+            return rhs in s[key]
         if key == "can_queue_building_levels":
             return s[key] >= self.value(s, rhs)
         if key == "can_activate_production_method":

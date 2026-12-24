@@ -57,7 +57,6 @@ def load(path):
 
 def traits(catalog):
     for key, row in catalog.items():
-        track = TRACKS[row["dimension"]]
         yield f"state_trait_ffpa_env_{key} = {{"
         yield f'\ticon = "gfx/interface/icons/state_trait_icons/{ICONS[key]}.dds"'
         yield "\tmodifier = {"
@@ -67,7 +66,6 @@ def traits(catalog):
             ("state_standard_of_living_add", row["sol"]),
             ("building_group_bg_agriculture_throughput_add", Decimal(row["agriculture_pct"]) / 100),
             ("building_group_bg_plantations_throughput_add", Decimal(row["agriculture_pct"]) / 100),
-            (f"state_building_ffpa_env_{track}_station_max_level_add", 3),
         ):
             if value:
                 yield f"\t\t{field} = {value}"

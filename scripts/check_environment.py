@@ -8,7 +8,7 @@ from environment_replay import Replay, country, holding, region, station
 from generate_environment import SOURCE, TRACKS, load, outputs
 from generate_opening_rebalance import arguments
 from opening_economy import economy_roots
-from opening_world import layered_files
+from opening_world import History, layered_files
 from pdx_script import ROOT, entries, mapping, merged, parse
 
 HAZMAT = "b:building_ffpa_env_hazmat_station"
@@ -54,9 +54,9 @@ def registry(roots, catalog, rows):
               "state_standard_of_living_add")
     for name, (count, mortality, migration, agri, sol, _, _) in TARGET.items():
         trait = mods[PREFIX+name]
-        track = TRACKS[catalog[name]["dimension"]]
+        dimension = catalog[name]["dimension"]
+        assert sum(r[dimension] == name for r in rows) == count
         values = dict(zip(fields, [mortality/100, migration/100, agri/100, agri/100, sol]))
-        values[f"state_building_ffpa_env_{track}_station_max_level_add"] = 3
         assert {k: float(v) for k, v in mapping(trait["modifier"]).items()} == {k: v for k, v in values.items() if v}
         assert any((r / trait["icon"].strip('"')).is_file() for r in roots)
         assert sum(name in [r["dim1"], r["dim2"]] for r in rows) == count
@@ -97,14 +97,26 @@ def registry(roots, catalog, rows):
     return len(all_keys[0])
 
 
-def atlas(rows):
+def atlas(roots, rows):
+    # The atlas lists recognized owners only. Include the other holdings from
+    # the loaded map so a port and its hinterland cannot look like a whole state.
+    history = History()
+    for path in layered_files(roots, "common/history/states"):
+        if "create_state" in path.read_text(encoding="utf-8-sig"):
+            history.load(path, "states")
+    tags = set().union(*history.lands.values())
+    defs = merged(roots, "country_definitions", tags)
+    owners = {tag: country(is_country_type=defs[tag]["country_type"]) for tag in sorted(tags)}
+    assert Counter(c["is_country_type"] for c in owners.values()) == dict(recognized=229, decentralized=517)
     game = Replay(False)
-    owners = {}
     for row in rows:
         site = game.world["s:"+row["key"]] = region()
-        for who in row["owners_2050_base"]:
-            holding(site, owners.setdefault(who["tag"], country()))
-    assert len(owners) == 229
+        land = history.lands[row["key"]]
+        assert {k for k in land if defs[k]["country_type"] == "recognized"} == {
+            who["tag"] for who in row["owners_2050_base"]
+        }
+        for tag in land:
+            holding(site, owners[tag], tag=tag)
     game.countries = list(owners.values())
     game.fire("on_game_started_after_lobby")
     game.fire("on_monthly_pulse")
@@ -116,6 +128,8 @@ def atlas(rows):
     game.fire("on_game_started_after_lobby")
     assert len(game.regions) == len(set(map(id, game.regions))) == 338
     by_role = Counter()
+    split_sites = Counter()
+    split_regions = set()
     for row in rows:
         site = game.world["s:"+row["key"]]
         expected = {PREFIX + row[d] for d in TRACKS if row[d]}
@@ -124,7 +138,17 @@ def atlas(rows):
             by_role[row["polity_role"]] += 1
         for state in site["states"]:
             for dim, track in TRACKS.items():
-                assert game.test(state, "ffpa_env_unstarted_"+track, "=", "yes") == bool(row[dim])
+                eligible = bool(row[dim]) and state["owner"]["is_country_type"] == "recognized"
+                available = game.test(state, "ffpa_env_unstarted_"+track, "=", "yes")
+                assert available == eligible, (row["key"], state["tag"], track)
+                if eligible and len(site["states"]) > 1:
+                    split_regions.add(row["key"])
+                    split_sites[track] += 1
+    assert len(split_regions) == 97 and split_sites == dict(hazmat=54, hydro=54)
+    assert sum(len(r["states"]) > 1 for r in game.regions) == 104
+    yantai, = owners["ZZZSHANDONGWOOD"]["states"]
+    assert yantai["state_region"] is game.world["s:STATE_SHANDONG"]
+    assert all(game.test(yantai, "ffpa_env_unstarted_"+track, "=", "yes") for track in TRACKS.values())
     assert by_role == dict(enclave=18, state_regime=20)
     game.fire("on_monthly_pulse")
     game.fire("on_game_started_after_lobby")
@@ -244,6 +268,12 @@ def policies():
 
     for tier in TARGET:
         assert decision(tier)
+        # A blocked native first order must also be skipped on the AI path.
+        game, _, state = example(tier, is_ai=True)
+        state["can_construct_building"].clear()
+        for _ in range(3):
+            game.fire("on_monthly_pulse")
+        assert not state["owner"]["orders"], tier
         assert decision(tier, construction_queue_num_queued_government_levels=1,
                         construction_queue_government_duration=25)
         for block in [dict(in_default=True), dict(is_at_war=True), dict(is_construction_paused=True),
@@ -286,9 +316,9 @@ if __name__ == "__main__":
     catalog, rows = load(SOURCE)
     roots = economy_roots(arguments(check_loaded=True))
     keys = registry(roots, catalog, rows)
-    atlas(rows)
+    atlas(roots, rows)
     routes(catalog)
     transfers()
     policies()
     print(f"PASS: {len(roots)-1} mods, {keys} bilingual keys, 373 placements, 117 governments, "
-          "8 routes, 960 unattended months, split/merge, queued cleanup, quarterly AI")
+          "104 split regions, 108 split sites, 8 routes, 960 unattended months, split/merge, queued cleanup, quarterly AI")

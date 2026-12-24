@@ -108,6 +108,17 @@ def check_scenarios():
             order()
             player[field] = prior
         assert possible()  # nonempty government queue, 25 weeks
+        # A native refusal can affect one building only. Never drop the site
+        # from the hazard total, or let a stale click bypass the refusal.
+        free['can_construct_building'].remove(key[2:])
+        assert not possible()
+        order()
+        assert sim.value(free, phase) == 4 and count('available') == 0
+        assert count('paused') == expected[3] + 1 and count('total') == sum(expected)
+        other = 'hydro' if t == 'hazmat' else 'hazmat'
+        assert sim.value(free, f'{PREFIX}{other}_phase') == 3
+        free['can_construct_building'].add(key[2:])
+        assert possible() and count('available') == 1
         # The estimator is unavailable at zero speed. Removing the field makes
         # even a discarded read fail instead of conflating an error with 0 weeks.
         duration = player.pop('construction_queue_government_duration')

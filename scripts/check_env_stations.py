@@ -78,9 +78,18 @@ def check_access(roots, kind, building, costs):
     expected = {v for k, op, v in affected if (k, op) == ("has_state_trait", "=")}
     assert len(expected) == len(affected) == (5 if kind == "hazmat" else 3)
     modifier = "state_building_ffpa_env_" + kind + "_station_max_level_add"
-    providers = {k: mapping(v.get("modifier", []))[modifier] for k, v in merged(roots, "state_traits").items()
-                 if modifier in v.get("modifier", [])}
-    assert providers == {k: "3" for k in expected}, (modifier, providers)
+    # The ceiling is per state, including minority holdings. Regional hazards
+    # only unlock sites: adding another +3 there would double the full-state cap.
+    traits = merged(roots, "state_traits")
+    assert expected <= traits.keys()
+    assert all(modifier not in v.get("modifier", []) for v in traits.values())
+    providers = [(k, val) for k, _, body in records(roots, "static_modifiers")
+                 if modifier in body for field, _, val in entries(body) if field == modifier]
+    assert providers == [("INJECT:base_values", "3")], (modifier, providers)
+    base = merged(roots, "static_modifiers", {"base_values"})["base_values"]
+    assert base[modifier] == "3"
+    assert base["state_building_naval_fortification_max_level_add"] == "5"
+    assert float(base["unit_recovery_rate_add"]) == .20
     return expected
 
 
@@ -182,7 +191,7 @@ def check(roots):
             check_method(kind, i, methods[name], prices, weights, wage)
     check_localization(labels, methods)
     check_work_rates(roots)
-    print(f"PASS: {len(roots)-1} mods, 2 government stations, {len(hazards)} trait caps, "
+    print(f"PASS: {len(roots)-1} mods, 2 per-state caps, {len(hazards)} hazard gates, "
           f"{len(methods)} production methods and {len(labels)} bilingual keys")
 
 

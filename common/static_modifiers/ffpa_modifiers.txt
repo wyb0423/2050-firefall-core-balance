@@ -31,7 +31,12 @@ ffpa_double_technology_spread = {
 	country_tech_spread_mult = 1.0
 }
 
-# Give units a recovery bonus even without medical mobilization options.
 INJECT:base_values = {
+	# Give units a recovery bonus even without medical mobilization options.
 	unit_recovery_rate_add = 0.20
+
+	# Every jurisdiction has its own ceiling, even before a regional trait
+	# refresh. The stations' potential and possible checks gate actual access.
+	state_building_ffpa_env_hazmat_station_max_level_add = 3
+	state_building_ffpa_env_hydro_station_max_level_add = 3
 }

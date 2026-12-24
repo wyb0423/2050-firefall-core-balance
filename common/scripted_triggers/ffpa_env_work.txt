@@ -57,6 +57,9 @@ ffpa_env_unstarted = {
 			is_under_construction = no
 		}
 	}
+	# Check the actual government order here, never in building potential
+	# or possible: the engine evaluates both during this very check.
+	can_construct_building = building_ffpa_env_$TRACK$_station
 }
 
 # Expanding a working station should never count as opening a second site.
