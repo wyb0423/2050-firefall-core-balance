@@ -183,7 +183,7 @@ AI 每季度至多排入一级。战争、财政困难、严重短缺、已有�
 
 ### 环境数据与离线复核
 
-世界观仓库的 `plans/08–10` 记录分布、工期、AI 预算和美术清单。打开 `maps/2050-physical-environment-map.html` 可按州试算。环境特质、开局注入、查询和降档脚本由 `scripts/generate_environment.py` 生成。默认数据源为同级仓库的 `ffpa-worldbuilding/plans/data/2050-environment-states.json`，生成时可用 `--source PATH` 指定。游戏运行时只读取本包的生成结果。
+世界观仓库的 `plans/08–10` 记录分布、工期和 AI 预算，`plans/12` 记录图标选稿与验收。打开 `maps/2050-physical-environment-map.html` 可按州试算。环境特质、开局注入、查询和降档脚本由 `scripts/generate_environment.py` 生成。默认数据源为同级仓库的 `ffpa-worldbuilding/plans/data/2050-environment-states.json`，生成时可用 `--source PATH` 指定。游戏运行时只读取本包的生成结果。
 
 在本包根目录执行，目录参数与开局检查相同。更新环境数据后先去掉生成器的 `--check` 重建，并同步世界观仓库的环境图。
 
@@ -196,6 +196,19 @@ done
 ```
 
 离线回放读取实际脚本，检查规则开关、名单与批建、分治与易主、八条恢复路径、自然衰减和 AI 调度。实机复核需要开新局，观察两栏长州名、按钮、实际招工与缺货，再存读同一战役并推进到下个月，核对进度、撤站和队列。
+
+### 过渡法与治理图标
+
+六项过渡法、八档州特质、两座治理站、六项生产方式和全国日志徽章分别使用本包的 23 枚 `ffcb_*.dds`。建筑面板背景、生产方式组、通知、日志组横幅和双栏标题保持原样。此次只改贴图引用，不涉及开局、法律效果或存档变量。
+
+[清单](docs/core_icons.tsv)逐项记录对象键、定稿批次、成品路径和 PNG、DDS 的 SHA-256。[美术规格](docs/superpowers/specs/2026-12-06-core-balance-art-spec.md)列出五类尺寸。母图在工作区的 `../ffpa-art-src/2050-firefall-core-balance/icons/`，与成品同名。游戏和专项检查只读取本仓库成品与清单。仅重建或逐字节核对源稿时需要母图和 Pillow（本批使用 11.3.0）。
+
+```sh
+python3 scripts/core_icons.py --check
+python3 -m unittest discover -s scripts -p 'test_core_icons.py'
+```
+
+更新母图时在 [core_icons.py](scripts/core_icons.py) 登记批次，去掉 `--check` 重建成品和清单。州特质引用由 `generate_environment.py` 同步。按上文分别运行法律与环境专项检查，核对最终对象、专图唯一提供者、格式、完整 mip 链和文件摘要。若查看器将 302 或 150 像素的图标显示成斜条，可用 Pillow 直接解码 DDS 复核。
 
 ## AI 宣称收复
 

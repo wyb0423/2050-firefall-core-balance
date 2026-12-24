@@ -1,6 +1,6 @@
 ﻿building_ffpa_env_hazmat_station = {
 	building_group = bg_ffpa_env_stations
-	icon = "gfx/interface/icons/building_icons/chemicals_industry.dds"
+	icon = "gfx/interface/icons/building_icons/ffcb_env_hazmat_station.dds"
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 	city_type = city
 	levels_per_mesh = 3
@@ -21,7 +21,7 @@
 
 building_ffpa_env_hydro_station = {
 	building_group = bg_ffpa_env_stations
-	icon = "gfx/interface/icons/building_icons/building_water_plant.dds"
+	icon = "gfx/interface/icons/building_icons/ffcb_env_hydro_station.dds"
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 	city_type = city
 	levels_per_mesh = 3

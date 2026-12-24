@@ -1,6 +1,7 @@
 """Check both public works chains in the resolved stack and price one fully staffed level."""
 import re
 
+from core_icons import check_icon
 from generate_opening_rebalance import arguments
 from opening_economy import economy_roots
 from opening_world import layered_files, read
@@ -166,9 +167,12 @@ def check(roots):
         assert cap == {"decimals": "0", "color": "good", "game_data": ["ai_value", "=", "0"]}
     chains = station_table(roots, "production_method_groups", ["pmg_ffpa_env_" + k for k in TARGETS])
     methods = station_table(roots, "production_methods", [f"pm_ffpa_env_{k}_{n}" for k in TARGETS for n in (1, 2, 3)])
-    for obj in [*buildings.values(), *chains.values(), *methods.values()]:
-        for field in (("icon", "background") if "building_group" in obj else ("texture",)):
-            assert any((root / obj[field].strip('"')).is_file() for root in roots), obj[field]
+    for key, obj in {**buildings, **methods}.items():
+        check_icon(roots, key, obj)
+    for obj in buildings.values():
+        assert any((root / obj["background"].strip('"')).is_file() for root in roots), obj["background"]
+    for obj in chains.values():
+        assert any((root / obj["texture"].strip('"')).is_file() for root in roots), obj["texture"]
     costs = {k: v for k, _, v in records(roots, "script_values") if k.startswith("construction_cost_")}
     techs = merged(roots, "technology/technologies", set(TECH[1:]))
     assert [techs[k]["era"] for k in TECH[1:]] == ["era_7", "era_8"]

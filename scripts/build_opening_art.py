@@ -35,6 +35,11 @@ def encode(path, strip):
             raise ValueError(f'Unexpected master format: {path}')
         base = master.convert('RGBA')
     base.putalpha(ui_mask(*base.size, strip))
+    return encode_dds(base, w, h, strip)
+
+
+def encode_dds(base, w, h, strip=False):
+    """Filter premultiplied pixels for each mip, then store straight alpha."""
     base = base.convert('RGBa')
     levels = max(w, h).bit_length()
     payload = bytearray()

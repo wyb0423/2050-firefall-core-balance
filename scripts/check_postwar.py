@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import operator
 import re
 
+from core_icons import check_icon
 from generate_postwar import (LAWS, RATION, COUNCIL, KIND, TENURE, CORPS, CLINIC,
                               destinations, inputs, outputs)
 from pdx_script import ROOT, entries, mapping, merged, parse, parse_text
@@ -175,7 +176,7 @@ def check_stack(roots):
     for key, data in LAWS.items():
         law = laws[key]
         assert law == mapping(data)
-        assert (roots[0] / law['icon'].strip('"')).is_file()
+        check_icon(roots, key, law)
         entry_groups.add(law['group'])
         for other in law.get('disallowing_laws', []):
             if key != CORPS:

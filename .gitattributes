@@ -6,3 +6,4 @@
 /localization/simp_chinese/replace/zzzz_firefall_aircraft_l_simp_chinese.yml -text
 # Match the sparse border generator on all platforms
 /common/history/states/zzzz_ffpa_sparse_survivor_borders.txt text eol=lf
+/docs/core_icons.tsv text eol=lf

@@ -1,5 +1,5 @@
 ﻿pm_ffpa_env_hazmat_1 = {
-	texture = "gfx/interface/icons/production_method_icons/wooden_buildings.dds"
+	texture = "gfx/interface/icons/production_method_icons/ffcb_pm_hazmat_1.dds"
 	is_default = yes
 
 	building_modifiers = {
@@ -20,7 +20,7 @@
 }
 
 pm_ffpa_env_hazmat_2 = {
-	texture = "gfx/interface/icons/production_method_icons/arc_welded_buildings.dds"
+	texture = "gfx/interface/icons/production_method_icons/ffcb_pm_hazmat_2.dds"
 	unlocking_technologies = { heavy_machinery }
 	required_input_goods = electricity
 
@@ -44,7 +44,7 @@ pm_ffpa_env_hazmat_2 = {
 }
 
 pm_ffpa_env_hazmat_3 = {
-	texture = "gfx/interface/icons/production_method_icons/cobots.dds"
+	texture = "gfx/interface/icons/production_method_icons/ffcb_pm_hazmat_3.dds"
 	unlocking_technologies = { automated_industrial_robots }
 	required_input_goods = electricity
 
@@ -67,7 +67,7 @@ pm_ffpa_env_hazmat_3 = {
 }
 
 pm_ffpa_env_hydro_1 = {
-	texture = "gfx/interface/icons/production_method_icons/pm_hand_pumped_water.dds"
+	texture = "gfx/interface/icons/production_method_icons/ffcb_pm_hydro_1.dds"
 	is_default = yes
 
 	building_modifiers = {
@@ -88,7 +88,7 @@ pm_ffpa_env_hydro_1 = {
 }
 
 pm_ffpa_env_hydro_2 = {
-	texture = "gfx/interface/icons/production_method_icons/pumps.dds"
+	texture = "gfx/interface/icons/production_method_icons/ffcb_pm_hydro_2.dds"
 	unlocking_technologies = { heavy_machinery }
 
 	building_modifiers = {
@@ -110,7 +110,7 @@ pm_ffpa_env_hydro_2 = {
 }
 
 pm_ffpa_env_hydro_3 = {
-	texture = "gfx/interface/icons/production_method_icons/pm_automated_hydro_control_systems.dds"
+	texture = "gfx/interface/icons/production_method_icons/ffcb_pm_hydro_3.dds"
 	unlocking_technologies = { automated_industrial_robots }
 	required_input_goods = electricity
 

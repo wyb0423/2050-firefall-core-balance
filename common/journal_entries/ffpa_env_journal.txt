@@ -1,6 +1,6 @@
 ﻿je_ffpa_env_journal = {
 	group = je_group_historical_content
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/event_icons/ffcb_env_remediation.dds"
 
 	# Keep the native two-button row in both the base game and CMF.
 	widget = {

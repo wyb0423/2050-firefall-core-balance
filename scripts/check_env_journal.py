@@ -1,6 +1,7 @@
 """Exercise live environmental journal counters, owner changes and player orders offline."""
 import re
 
+from core_icons import check_icon
 from environment_replay import EFFECTS, Replay, country, holding, region, station
 from generate_opening_rebalance import arguments
 from opening_economy import economy_roots
@@ -176,7 +177,8 @@ def check_interface(roots):
                 assert host.index('name = ' + widget['container']) < button_anchor
                 assert 'datamodel_wrap = 2' in host and 'size = { 260 60 }' in host
                 hosts.append(name)
-    assert 'journal_entry.gui' in hosts and (roots[0] / je['icon'].strip('"')).is_file()
+    assert 'journal_entry.gui' in hosts
+    check_icon(roots, JE, je)
     gui_path = widget['gui'].strip('"')
     assert [r for r in roots if (r / gui_path).exists()] == [ROOT]
     parse(ROOT / gui_path)  # balanced braces and quoted expressions

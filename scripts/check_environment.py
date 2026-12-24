@@ -4,6 +4,7 @@ from copy import deepcopy
 from decimal import Decimal
 import re
 
+from core_icons import check_icon
 from environment_replay import Replay, country, holding, region, station
 from generate_environment import SOURCE, TRACKS, load, outputs
 from generate_opening_rebalance import arguments
@@ -58,7 +59,7 @@ def registry(roots, catalog, rows):
         assert sum(r[dimension] == name for r in rows) == count
         values = dict(zip(fields, [mortality/100, migration/100, agri/100, agri/100, sol]))
         assert {k: float(v) for k, v in mapping(trait["modifier"]).items()} == {k: v for k, v in values.items() if v}
-        assert any((r / trait["icon"].strip('"')).is_file() for r in roots)
+        check_icon(roots, PREFIX + name, trait)
         assert sum(name in [r["dim1"], r["dim2"]] for r in rows) == count
     rules = merged(roots, "game_rules", {"ffpa_env_environment"})
     assert rules["ffpa_env_environment"] == {
