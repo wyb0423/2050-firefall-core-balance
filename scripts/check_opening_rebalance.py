@@ -7,6 +7,8 @@ import json
 import struct
 
 import opening_spec as spec
+from check_opening_politics import check_institutions, check_profiles, check_relations, check_resettlement
+from opening_politics import DIPLOMACY, ISLAND_HISTORY, LAWS, PRINCIPAL
 from generate_opening_rebalance import COUNTRY_DEFS, FORMATIONS, OBJECTIVES, arguments, connected
 from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, FISH, LOG, TRADE, TRADE_PM,
                              ResourceLimits, economy_roots, level, naval_inputs, population_target)
@@ -18,10 +20,10 @@ SUBSIDY = "ffpa_enclave_fleet_subsidy_"
 FLEET_NAME = "ffpa_enclave_fleet_"
 
 
-def check_localization(tags):
+def check_localization(tags, firefall, active):
     collections = []
     for lang in ("english", "simp_chinese"):
-        found = set()
+        found = {}
         for path in sorted((ROOT / "localization" / lang).rglob("*.yml")):
             assert path.read_bytes().startswith(b"\xef\xbb\xbf"), path
             lines = read(path).splitlines()
@@ -29,10 +31,30 @@ def check_localization(tags):
             for line in lines[1:]:
                 if not line.strip() or line.lstrip().startswith("#"):
                     continue
-                match = re.match(r'^\s*([^\s:]+):\d*\s+".+"\s*$', line)
+                match = re.match(r'^\s*([^\s:]+):\d*\s+"(.+)"\s*$', line)
                 assert match and match[1] not in found, (path, line)
-                found.add(match[1])
-        collections.append(found)
+                found[match[1]] = match[2]
+        collections.append(set(found))
+        for tag, names in spec.NAMES.items():
+            assert found[tag] == names[0 if lang == "english" else 1] and found[tag + "_ADJ"] == found[tag]
+        distinct = set(PRINCIPAL) | set("CHI USA RUS BHT BRZ IDN GBR FRA GER GRE BYZ TUR".split()) | {spec.ISLAND}
+        descriptions = {found[t + "_FLAVOR_TEXT"] for t in distinct}
+        assert len(descriptions) == len(distinct) and all("$" not in s and len(s) > 30 for s in descriptions)
+        baseline = {}
+        for name in ("country_flavor_text", "tff_objectives"):
+            path = firefall / "localization" / lang / f"{name}_l_{lang}.yml"
+            baseline.update(re.findall(r'^\s*([^\s:]+):\d*\s+"(.+)"\s*$', read(path), re.M))
+        strings = baseline | found
+        for tag in active - distinct:
+            assert strings[tag + "_FLAVOR_TEXT"] == "$TFF_CITY_FLAVOR_TEXT$", tag
+        for key, _, body in entries(parse(ROOT / OBJECTIVES)):
+            group = key.removeprefix("objective_tff_")
+            category = {"survivors": "SURVIVOR", "state_regimes": "STATE", "city_states": "CITY"}[group]
+            generic = "TFF_" + category + "_FLAVOR_TEXT"
+            assert generic in found and found[key + "_desc"] == "$" + generic + "$"
+            for tag in mapping(body)["recommended_tags"]:
+                assert "$" + tag + "$" in strings[key + "_name_" + tag], tag
+                assert "$" + tag + "_FLAVOR_TEXT$" in strings[key + "_desc_" + tag], tag
     assert collections[0] == collections[1]
     assert tags | {t + "_ADJ" for t in tags} <= collections[0]
     assert {SUBSIDY + "major", SUBSIDY + "mid"} | {FLEET_NAME + t for t in spec.FLEET_REGIONS} <= collections[0]
@@ -67,10 +89,19 @@ def check_objectives(compat, active, visible):
                 length += ((lw + 3) // 4) * ((lh + 3) // 4) * 16 if strip else lw * lh * 4
             assert len(raw) == length, art
         tags = fields["recommended_tags"]
+        if key == "objective_tff_state_regimes":
+            i = tags.index(spec.PARIS)
+            tags[i:i + 1] = ["ZZZRHONE", "ZZZURAL"]
+            assert set(spec.REGIMES) <= active
         tags[:] = [tag for tag in tags if tag in active]
         if key == "objective_tff_survivors":
             tags.append("WWA")
             assert len(tags) == 13 and set(tags) == spec.SURVIVORS
+        elif key == "objective_tff_state_regimes":
+            assert len(tags) == 9 and set(tags) <= PRINCIPAL.keys() - spec.SURVIVORS
+        elif key == "objective_tff_city_states":
+            assert len(tags) == 11 and set(tags).isdisjoint(PRINCIPAL)
+        assert len(set(tags)) == len(tags), key
     assert ROOT / OBJECTIVES in visible, f"shadowed {OBJECTIVES}"
     assert parse(ROOT / OBJECTIVES) == expected, f"{OBJECTIVES} differs from filtered compatibility objectives"
     city_tags = mapping(mapping(expected)["objective_tff_city_states"])["recommended_tags"]
@@ -100,7 +131,9 @@ def check_playset(args, roots, new, active):
     after_firefall = roots[roots.index(firefall):]
     resets = [json.loads(read(r / ".metadata/metadata.json")).get("game_custom_data", {}).get("replace_paths", [])
               for r in after_firefall]
-    required = [COUNTRY_DEFS, COUNTRY_HISTORY, Path(SPARSE_FILE), OBJECTIVES, FORMATIONS,
+    assert not any("common/scripted_effects" in paths for paths in resets[1:])
+    assert ROOT / LAWS in layered_files(roots, "common/scripted_effects")
+    required = [COUNTRY_DEFS, COUNTRY_HISTORY, ISLAND_HISTORY, DIPLOMACY, Path(SPARSE_FILE), OBJECTIVES, FORMATIONS,
                 Path("common/history/buildings") / COMPENSATION, Path("common/history/pops") / COMPENSATION]
     required.extend(history_path(kind) for kind in ("states", "pops", "buildings"))
     for directory in sorted({path.parent.as_posix() for path in required}):
@@ -429,12 +462,12 @@ def main():
     assert owners["xC02050"] == ("STATE_SOUTH_CAMEROON", "N53")
     tags = {t for _, t in owners.values()}
     active = {t for t in tags if defs[t]["country_type"] == "recognized"}
-    assert len(active) == 228
+    assert len(active) == 229
     assert len(spec.TIER2) == 22 and "WWA" in spec.TIER2 and spec.TIER2 | spec.SURVIVORS <= active
     assert spec.SURVIVORS == set("WNZ WIS WTS WAK WPT WMG WHY WPX WMN WGL WFI WUY WWA".split())
     assert spec.SPARSE <= tags - active
     cities = {spec.new_tag(state, hub) for state, hub, _, _ in spec.NEW}
-    assert new == cities | {"WWA"} <= active
+    assert new == cities | {"WWA", "ZZZRHONE", "ZZZURAL"} <= active
     quotas = Counter(geo.region[defs[t]["capital"]] for t in active)
     assert quotas == spec.QUOTAS, quotas
     split = {s for s, v in world.lands.items() if len(active & v.keys()) > 1}
@@ -509,7 +542,7 @@ def main():
         tag = key.removeprefix("c:")
         assert key == "c:" + tag and op == "?=" and tag not in histories, key
         histories[tag] = body
-    assert set(histories) == cities | spec.FLEET_REGIONS.keys()
+    assert set(histories) == cities | spec.FLEET_REGIONS.keys() | spec.REGIMES.keys()
     for state, hub, *_ in spec.NEW:
         tag = spec.new_tag(state, hub)
         state = "STATE_" + state
@@ -529,6 +562,11 @@ def main():
                     "tff_startup_colonization", "tff_startup_income_city_state", "tff_startup_construction_city_state"}
     firefall = args.firefall_root.resolve()
     limits = ResourceLimits(roots, firefall, active)
+    history_layers = roots[roots.index(firefall):]
+    check_resettlement(world, defs, active, population, geo)
+    check_profiles(history_layers, active, defs)
+    check_institutions(roots, world, active, coastal_countries, limits)
+    check_relations(history_layers, active)
     check_enclave_land(world, base, defs, geo, population, roots[roots.index(firefall):])
     check_enclave_assets(roots)
     check_fleets(world, defs, geo, roots, limits, histories)
@@ -537,7 +575,7 @@ def main():
         check_playset(args, roots, new, active)
     else:
         check_objectives(args.compat_root, active, [ROOT / OBJECTIVES])
-    keys = check_localization(new)
+    keys = check_localization(new, firefall, active)
     for path in (ROOT / "common").rglob("*.txt"):
         parse(path)
     json.loads(read(ROOT / ".metadata/metadata.json"))

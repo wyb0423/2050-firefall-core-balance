@@ -34,7 +34,8 @@ def fleet_composition(tag):
 
 BARRACKS = set("WMN WMG WNZ WPX WPT WUY".split())
 SPARSE = set("M32 K14 L00 N12".split())
-QUOTAS = dict(
+# Preserve the upstream selection before relocating France and adding the Urals.
+SELECTION_QUOTAS = dict(
     southern_europe=11, eastern_europe=8, russia=7, western_europe=9,
     balkans=9, north_africa=6, central_america=9, northern_europe=6,
     central_europe=6, siberia=3, central_asia=5, canada=3, east_africa=10,
@@ -44,6 +45,34 @@ QUOTAS = dict(
     la_plata=4, north_india=10, south_india=6, south_china=10, north_china=9,
     indonesia=8, brazil=6, greater_persia=7, gran_colombia=3,
 )
+QUOTAS = dict(SELECTION_QUOTAS, western_europe=8, southern_europe=12, siberia=4)
+PARIS = "ZZZILEDEFRANCE"
+ISLAND = "ZZZINDIANOCEANTERRITORY"
+REGIMES = {"ZZZRHONE": ("STATE_RHONE", 2_500_000), "ZZZURAL": ("STATE_URAL", 2_100_000)}
+# Only decentralized portions of the western rail corridor participate.
+EVACUATION = {"STATE_" + s for s in """
+INGRIA TVER MOSCOW RYAZAN KURSK TAMBOV CHUVASHIA KAZAN
+TARTARIA SAMARA VYATKA PERM""".split()}
+PRIMARY = {"WAK": "anglo_canadian", "WNZ": "maori", "WPT": "chilean",
+           "ZZZBUENOSAIRES": "argentine"}
+NAMES = {
+    "N83": ("Île-de-France Communities", "法兰西岛各市镇"),
+    "ZZZRHONE": ("Rhône Administration", "罗讷州政权"),
+    "ZZZURAL": ("Ural Military District", "乌拉尔军区"),
+    ISLAND: ("Port Louis", "路易港邦"),
+    "ZZZMEXICOCITY": ("Mexico City", "墨西哥城邦"),
+    "ZZZLOWEREGYPTFARM": ("Banha Valley District", "本哈河谷区"),
+    "ZZZSHANDONGWOOD": ("Yantai Port Authority", "烟台港务区"),
+    "ZZZXIANWOOD": ("Yan’an District", "延安管区"),
+    "ZZZGUIZHOUFARM": ("Zhaotong District", "昭通管区"),
+}
+RELATIONS = [
+    ("ZZZBUENOSAIRES", "WUY", -30), ("ZZZBUENOSAIRES", "WPT", -35),
+    ("WUY", "WPT", -15), ("WTS", "ZZZQUEENSLAND", -20), ("WNZ", "WWA", 15),
+    ("ZZZGEORGIA", "ZZZCONNECTICUT", -25), ("ZZZILLINOISCITY", "ZZZILLINOISWOOD", -20),
+    ("ZZZALEPPO", "ZZZSYRIA", -25), ("ZZZEASTGALICIA", "ZZZWESTGALICIA", -25),
+    ("ZZZEASTERNTHRACEWOOD", "ZZZWESTERNTHRACECITY", -20),
+]
 # State, hub type, English and simplified Chinese names. IDs follow Firefall.
 NEW = [
     ("BIHAR", "city", "Patna City", "巴特那城邦"),

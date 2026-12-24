@@ -1,0 +1,21 @@
+﻿COUNTRIES = {
+	c:ZZZINDIANOCEANTERRITORY ?= {
+		tff_laws_00 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_city_state
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_city_state
+			years = 100
+			is_decaying = yes
+		}
+	}
+}

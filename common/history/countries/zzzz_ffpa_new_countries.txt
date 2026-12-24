@@ -379,6 +379,44 @@ COUNTRIES = {
 			is_decaying = yes
 		}
 	}
+	c:ZZZRHONE ?= {
+		tff_laws_09 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_state_regime
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_state_regime
+			years = 100
+			is_decaying = yes
+		}
+	}
+	c:ZZZURAL ?= {
+		tff_laws_01 = yes
+		tff_tech_low = yes
+		add_modifier = {
+			name = tff_startup_colonization
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_income_state_regime
+			years = 100
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = tff_startup_construction_state_regime
+			years = 100
+			is_decaying = yes
+		}
+	}
 	c:WNZ ?= {
 		add_modifier = {
 			name = ffpa_enclave_fleet_subsidy_major

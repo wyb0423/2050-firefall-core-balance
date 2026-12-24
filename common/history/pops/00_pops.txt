@@ -2160,43 +2160,43 @@ POPS = {
 		region_state:K97 = {
 			create_pop = {
 				culture = russian
-				size = 227265
+				size = 130742
 			}
 			create_pop = {
 				culture = tatar
-				size = 36087
+				size = 20760
 			}
 			create_pop = {
 				culture = ugrian
-				size = 7273
+				size = 4184
 			}
 		}
 		region_state:K98 = {
 			create_pop = {
 				culture = russian
-				size = 20329
+				size = 11695
 			}
 			create_pop = {
 				culture = tatar
-				size = 3228
+				size = 1857
 			}
 			create_pop = {
 				culture = ugrian
-				size = 651
+				size = 374
 			}
 		}
 		region_state:K99 = {
 			create_pop = {
 				culture = russian
-				size = 6776
+				size = 3898
 			}
 			create_pop = {
 				culture = tatar
-				size = 1075
+				size = 619
 			}
 			create_pop = {
 				culture = ugrian
-				size = 218
+				size = 125
 			}
 		}
 		region_state:ZZZCHUVASHIACITY = {
@@ -4709,18 +4709,18 @@ POPS = {
 	}
 
 	s:STATE_ILE_DE_FRANCE = {
-		region_state:ZZZILEDEFRANCE = {
+		region_state:N83 = {
 			create_pop = {
 				culture = arab
-				size = 7244
+				size = 2216
 			}
 			create_pop = {
 				culture = british
-				size = 3420
+				size = 1046
 			}
 			create_pop = {
 				culture = french
-				size = 2739336
+				size = 837906
 			}
 		}
 	}
@@ -4808,15 +4808,15 @@ POPS = {
 		region_state:K79 = {
 			create_pop = {
 				culture = estonian
-				size = 36358
+				size = 20916
 			}
 			create_pop = {
 				culture = russian
-				size = 354830
+				size = 204128
 			}
 			create_pop = {
 				culture = ugrian
-				size = 9569
+				size = 5505
 			}
 		}
 	}
@@ -5328,15 +5328,15 @@ POPS = {
 		region_state:L24 = {
 			create_pop = {
 				culture = russian
-				size = 257506
+				size = 148138
 			}
 			create_pop = {
 				culture = tatar
-				size = 40889
+				size = 23523
 			}
 			create_pop = {
 				culture = ugrian
-				size = 8241
+				size = 4741
 			}
 		}
 	}
@@ -5692,15 +5692,15 @@ POPS = {
 		region_state:K62 = {
 			create_pop = {
 				culture = byelorussian
-				size = 4365
+				size = 2511
 			}
 			create_pop = {
 				culture = russian
-				size = 494547
+				size = 284505
 			}
 			create_pop = {
 				culture = ukrainian
-				size = 23789
+				size = 13685
 			}
 		}
 	}
@@ -7031,11 +7031,11 @@ POPS = {
 		region_state:L66 = {
 			create_pop = {
 				culture = german
-				size = 1035
+				size = 595
 			}
 			create_pop = {
 				culture = russian
-				size = 396995
+				size = 228385
 			}
 		}
 	}
@@ -8599,11 +8599,11 @@ POPS = {
 		region_state:M61 = {
 			create_pop = {
 				culture = russian
-				size = 175079
+				size = 100720
 			}
 			create_pop = {
 				culture = ugrian
-				size = 10190
+				size = 5862
 			}
 		}
 		region_state:ZZZPERMMINE = {
@@ -9044,16 +9044,18 @@ POPS = {
 	}
 
 	s:STATE_RHONE = {
-		region_state:N83 = {
+		region_state:ZZZRHONE = {
 			create_pop = {
-				culture = french
-				size = 566588
+				culture = arab
+				size = 5028
 			}
-		}
-		region_state:N84 = {
+			create_pop = {
+				culture = british
+				size = 2374
+			}
 			create_pop = {
 				culture = french
-				size = 24580
+				size = 2492598
 			}
 		}
 	}
@@ -9281,11 +9283,11 @@ POPS = {
 		region_state:M00 = {
 			create_pop = {
 				culture = german
-				size = 1639
+				size = 943
 			}
 			create_pop = {
 				culture = russian
-				size = 628576
+				size = 361609
 			}
 		}
 		region_state:ZZZRYAZANFARM = {
@@ -9381,7 +9383,7 @@ POPS = {
 		region_state:L24 = {
 			create_pop = {
 				culture = russian
-				size = 817657
+				size = 470384
 			}
 		}
 	}
@@ -10654,11 +10656,11 @@ POPS = {
 		region_state:L59 = {
 			create_pop = {
 				culture = german
-				size = 7449
+				size = 4285
 			}
 			create_pop = {
 				culture = russian
-				size = 213624
+				size = 122894
 			}
 		}
 	}
@@ -10729,11 +10731,11 @@ POPS = {
 		region_state:L59 = {
 			create_pop = {
 				culture = german
-				size = 8357
+				size = 4808
 			}
 			create_pop = {
 				culture = russian
-				size = 239676
+				size = 137881
 			}
 		}
 	}
@@ -11228,21 +11230,21 @@ POPS = {
 		region_state:N54 = {
 			create_pop = {
 				culture = russian
-				size = 144008
+				size = 82845
 			}
 			create_pop = {
 				culture = ugrian
-				size = 14803
+				size = 8516
 			}
 		}
 		region_state:N55 = {
 			create_pop = {
 				culture = russian
-				size = 18783
+				size = 10805
 			}
 			create_pop = {
 				culture = ugrian
-				size = 1931
+				size = 1111
 			}
 		}
 		region_state:ZZZTVERFARM = {
@@ -11425,14 +11427,34 @@ POPS = {
 	}
 
 	s:STATE_URAL = {
-		region_state:L74 = {
+		region_state:ZZZURAL = {
+			create_pop = {
+				culture = byelorussian
+				size = 1854
+			}
+			create_pop = {
+				culture = estonian
+				size = 15442
+			}
+			create_pop = {
+				culture = german
+				size = 7849
+			}
 			create_pop = {
 				culture = russian
-				size = 249729
+				size = 1998365
+			}
+			create_pop = {
+				culture = tatar
+				size = 34520
 			}
 			create_pop = {
 				culture = ugrian
-				size = 6404
+				size = 31866
+			}
+			create_pop = {
+				culture = ukrainian
+				size = 10104
 			}
 		}
 	}
@@ -11853,11 +11875,11 @@ POPS = {
 		region_state:L75 = {
 			create_pop = {
 				culture = russian
-				size = 121525
+				size = 69911
 			}
 			create_pop = {
 				culture = ugrian
-				size = 7073
+				size = 4069
 			}
 		}
 	}

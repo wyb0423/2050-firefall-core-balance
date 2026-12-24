@@ -6734,66 +6734,6 @@ BUILDINGS = {
 		}
 	}
 
-	s:STATE_ILE_DE_FRANCE = {
-		region_state:ZZZILEDEFRANCE = {
-			create_building = {
-				building = "building_government_administration"
-				add_ownership = {
-					country = {
-						country = "c:ZZZILEDEFRANCE"
-						levels = 8
-					}
-				}
-				reserves = 1
-				activate_production_methods = { "pm_vertical_filing_cabinets" }
-			}
-			create_building = {
-				building = "building_paper_mill"
-				add_ownership = {
-					country = {
-						country = "c:ZZZILEDEFRANCE"
-						levels = 5
-					}
-				}
-				reserves = 1
-			}
-			create_building = {
-				building = "building_barrack"
-				add_ownership = {
-					country = {
-						country = "c:ZZZILEDEFRANCE"
-						levels = 20
-					}
-				}
-				reserves = 1
-				activate_production_methods = { "pm_no_organization" }
-			}
-			create_building = {
-				building = "building_trade_center"
-				add_ownership = {
-					building = {
-						type = "building_trade_center"
-						country = "c:ZZZILEDEFRANCE"
-						levels = 1
-						region = "STATE_ILE_DE_FRANCE"
-					}
-				}
-				reserves = 1
-				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
-			}
-			create_building = {
-				building = "building_logging_camp"
-				add_ownership = {
-					country = {
-						country = "c:ZZZILEDEFRANCE"
-						levels = 3
-					}
-				}
-				reserves = 1
-			}
-		}
-	}
-
 	s:STATE_ILLINOIS = {
 		region_state:ZZZILLINOISCITY = {
 			create_building = {
@@ -11261,6 +11201,76 @@ BUILDINGS = {
 		}
 	}
 
+	s:STATE_RHONE = {
+		region_state:ZZZRHONE = {
+			create_building = {
+				building = "building_government_administration"
+				add_ownership = {
+					country = {
+						country = "c:ZZZRHONE"
+						levels = 8
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_vertical_filing_cabinets" }
+			}
+			create_building = {
+				building = "building_paper_mill"
+				add_ownership = {
+					country = {
+						country = "c:ZZZRHONE"
+						levels = 5
+					}
+				}
+				reserves = 1
+			}
+			create_building = {
+				building = "building_barrack"
+				add_ownership = {
+					country = {
+						country = "c:ZZZRHONE"
+						levels = 20
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_no_organization" }
+			}
+			create_building = {
+				building = "building_trade_center"
+				add_ownership = {
+					building = {
+						type = "building_trade_center"
+						country = "c:ZZZRHONE"
+						levels = 1
+						region = "STATE_RHONE"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
+			}
+			create_building = {
+				building = "building_coal_mine"
+				add_ownership = {
+					country = {
+						country = "c:ZZZRHONE"
+						levels = 1
+					}
+				}
+				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZRHONE"
+						levels = 2
+					}
+				}
+				reserves = 1
+			}
+		}
+	}
+
 	s:STATE_RIO_GRANDE_DO_NORTE = {
 		region_state:ZZZRIOGRANDEDONORTEPORT = {
 			create_building = {
@@ -14681,6 +14691,86 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZUPPEREGYPTFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+			}
+		}
+	}
+
+	s:STATE_URAL = {
+		region_state:ZZZURAL = {
+			create_building = {
+				building = "building_government_administration"
+				add_ownership = {
+					country = {
+						country = "c:ZZZURAL"
+						levels = 4
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_vertical_filing_cabinets" }
+			}
+			create_building = {
+				building = "building_paper_mill"
+				add_ownership = {
+					country = {
+						country = "c:ZZZURAL"
+						levels = 5
+					}
+				}
+				reserves = 1
+			}
+			create_building = {
+				building = "building_barrack"
+				add_ownership = {
+					country = {
+						country = "c:ZZZURAL"
+						levels = 8
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_no_organization" }
+			}
+			create_building = {
+				building = "building_trade_center"
+				add_ownership = {
+					building = {
+						type = "building_trade_center"
+						country = "c:ZZZURAL"
+						levels = 1
+						region = "STATE_URAL"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
+			}
+			create_building = {
+				building = "building_iron_mine"
+				add_ownership = {
+					country = {
+						country = "c:ZZZURAL"
+						levels = 1
+					}
+				}
+				reserves = 1
+			}
+			create_building = {
+				building = "building_coal_mine"
+				add_ownership = {
+					country = {
+						country = "c:ZZZURAL"
+						levels = 1
+					}
+				}
+				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZURAL"
 						levels = 1
 					}
 				}

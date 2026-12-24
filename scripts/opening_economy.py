@@ -99,31 +99,58 @@ def land_shares(lands, prime, impassable, prime_weight):
     return shares
 
 
-def country_start(roots, firefall, active, generated_history):
+def routed_laws(body, tag, profiles):
+    """Evaluate the restricted country-definition selector emitted for Firefall's profiles."""
+    if body[0] != "if":
+        return body
+    selected = []
+    for i, (branch, op, row) in enumerate(entries(body)):
+        if branch == "else":
+            continue
+        assert branch == ("if" if not i else "else_if") and op == "="
+        condition, action = entries(row)
+        assert condition[:2] == ("limit", "=")
+        tests, = entries(condition[2])
+        assert tests[:2] == ("OR", "=")
+        for key, operator, value in entries(tests[2]):
+            assert (key, operator) == ("country_definition", "=") and value.startswith("cd:")
+            if value == "cd:" + tag:
+                assert action[0].startswith("ffpa_opening_") and action[1:] == ("=", "yes")
+                selected.append(profiles[action[0]])
+    assert len(selected) == 1, (tag, "missing or ambiguous law branch")
+    return selected[0]
+
+
+def country_start(roots, firefall, active, generated):
     """Replay the Firefall profiles and explicit grants in visible country histories."""
     profiles = {}
-    for path in layered_files(roots, "common/scripted_effects"):
-        source = read(path)
+
+    def inputs(folder, layers):
+        paths = {p.name: p for p in layered_files(layers, folder)}
+        for path in generated or {}:
+            if path.parent == Path(folder):
+                paths[path.name] = ROOT / path
+        for _, path in sorted(paths.items()):
+            data = (generated or {}).get(path.relative_to(ROOT)) if ROOT in path.parents else None
+            yield path, data.decode("utf-8-sig") if data is not None else read(path)
+
+    for path, source in inputs("common/scripted_effects", roots):
         if not re.search(r"(?m)^\s*(?:\w+:)?tff_(?:tech|laws)_\w+\s*=", source):
             continue
         for key, _, body in entries(parse_text(source, path)):
             name = key.split(":")[-1]
-            if name.startswith(("tff_tech_", "tff_laws_")):
+            if name.startswith(("tff_tech_", "tff_laws_", "ffpa_opening_")):
                 if key == name:
                     assert name not in profiles, (path, key)
                 else:
                     assert key == "REPLACE:" + name and name in profiles, (path, key)
+                    if name.startswith("tff_laws_"):
+                        assert list(entries(body))[-1] == ("else", "=", profiles[name]), (path, "changed fallback", name)
                 profiles[name] = body
     laws = merged(roots, "laws")
     technologies, legislation = defaultdict(set), defaultdict(dict)
-    history_files = {p.name: p for p in layered_files(roots[roots.index(firefall):], "common/history/countries")}
-    if generated_history is not None:
-        history_files[COUNTRY_HISTORY.name] = ROOT / COUNTRY_HISTORY
-    for name, path in sorted(history_files.items()):
-        if generated_history is not None and name == COUNTRY_HISTORY.name:
-            data = parse_text(generated_history, path)
-        else:
-            data = parse(path)
+    for path, source in inputs("common/history/countries", roots[roots.index(firefall):]):
+        data = parse_text(source, path)
         for key, _, body in entries(mapping(data)["COUNTRIES"]):
             tag = key.removeprefix("c:")
             if tag not in active:
@@ -131,7 +158,7 @@ def country_start(roots, firefall, active, generated_history):
             for effect, _, value in entries(body):
                 if effect in profiles:
                     assert value == "yes", (tag, effect, value)
-                    commands = entries(profiles[effect])
+                    commands = entries(routed_laws(profiles[effect], tag, profiles))
                 else:
                     commands = [(effect, "=", value)]
                 for command, _, arg in commands:
@@ -139,7 +166,9 @@ def country_start(roots, firefall, active, generated_history):
                         technologies[tag].add(arg)
                     elif command == "activate_law":
                         law = arg.removeprefix("law_type:")
-                        legislation[tag][laws[law]["group"]] = law
+                        group = laws[law]["group"]
+                        assert group not in legislation[tag], (tag, group, law)
+                        legislation[tag][group] = law
                     else:
                         assert command == "add_modifier", (tag, command)
     assert technologies.keys() == legislation.keys() == active, "missing opening country profile"
@@ -147,6 +176,11 @@ def country_start(roots, firefall, active, generated_history):
     for tag, groups in legislation.items():
         selected = set(groups.values())
         selected.update(laws[k]["parent"] for k in groups.values() if "parent" in laws[k])
+        for name in selected:
+            fields = laws[name]
+            missing = set(fields.get("unlocking_technologies", [])) - technologies[tag]
+            conflicts = set(fields.get("disallowing_laws", [])) & selected
+            assert not missing and not conflicts, (tag, name, missing, conflicts)
         effective[tag] = selected
     return technologies, effective
 

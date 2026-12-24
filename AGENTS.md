@@ -88,7 +88,7 @@ AI 地区评分只控制殖民区域；`NDiplomacy` 只控制殖民地内部省�
 
 `scripts/pdx_script.py` 读取有序字段和分层定义。AI、开局投资与州恶名的离线检查共用 `scripts/ai_simulation.py`，生成器不依赖检查入口。
 
-用 `scripts/opening_spec.py` 维护配额、保护标签、新城邦、文化与飞地编成。用 `scripts/generate_opening_rebalance.py` 同步三份开局历史、国家定义、国家历史、城邦双语本地化、推荐目标与 `common/history/military_formations/zzzz_ffpa_enclave_fleets.txt`。推荐目标从 1.15 基础兼容包的 `common/objectives/tff_objectives.txt` 同路径生成，移除已撤销标签，在幸存者末尾追加 WWA，保留插图和其余卡片顺序。保留省色、持久标签与稀疏幸存者边界，完整命令见 README。工业与资源战略要对照上游完整子表。通过启动器加载清单检查下游机构表是否覆盖本包。
+用 `scripts/opening_spec.py` 维护筛选配额、最终配额、迁移来源、保护标签、新城邦、文化、十组关系与飞地编成。`scripts/opening_politics.py` 维护法律分派，沿用上游首次激活入口，保留非名册调用方的默认分支。用 `scripts/generate_opening_rebalance.py` 同步三份开局历史、国家定义、国家与外交历史、法律效果、`docs/opening_roster.tsv`、城邦双语本地化、推荐目标与 `common/history/military_formations/zzzz_ffpa_enclave_fleets.txt`。推荐目标从 1.15 基础兼容包的 `common/objectives/tff_objectives.txt` 同路径生成，移除已撤销标签，在幸存者末尾追加 WWA，法兰西岛位置换为罗讷和乌拉尔，保留插图和其余卡片顺序。保留省色、持久标签与稀疏幸存者边界，完整命令见 README。工业与资源战略要对照上游完整子表。通过启动器加载清单检查下游机构表是否覆盖本包。
 
 开局校验覆盖 13 个幸存者。WWA 保持以珀斯为中心的 12 块连通聚落和同海域海岸，远端港口枢纽留给 K48。WTS 两处立足点各取包含港口的两块连续海岸，保持原有大陆与岛屿分量。五国按州、文化与职业等比补员，WAK 先计入育空迁回人口再扣除后加载量。不可重写稀疏边界和补偿文件。
 
@@ -150,6 +150,8 @@ AI 地区评分只控制殖民区域；`NDiplomacy` 只控制殖民地内部省�
 - 不在本地化或 README 中承诺脚本未实现的行为。
 
 ## 7. 最低验证
+
+- 开局检查同时运行 `check_opening_rebalance.py` 的基础与完整加载配置。内含 `check_opening_politics.py`，核对 229 国（13/20/196）、36 区、236 处持地、迁移前后的分组人口、法律互斥与私人建设份额、十组关系和双语卡片。检查原名单或人口基线变动时先审阅逐国及分组差异。
 
 - `.metadata/metadata.json` 可解析。
 - 修改脚本的括号、字符串、注释和顶层结构正常。

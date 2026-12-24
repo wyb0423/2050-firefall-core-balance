@@ -1,0 +1,30 @@
+﻿DIPLOMACY = {
+	c:ZZZBUENOSAIRES ?= {
+		set_relations = { country = c:WUY value = -30 }
+		set_relations = { country = c:WPT value = -35 }
+	}
+	c:WUY ?= {
+		set_relations = { country = c:WPT value = -15 }
+	}
+	c:WTS ?= {
+		set_relations = { country = c:ZZZQUEENSLAND value = -20 }
+	}
+	c:WNZ ?= {
+		set_relations = { country = c:WWA value = 15 }
+	}
+	c:ZZZGEORGIA ?= {
+		set_relations = { country = c:ZZZCONNECTICUT value = -25 }
+	}
+	c:ZZZILLINOISCITY ?= {
+		set_relations = { country = c:ZZZILLINOISWOOD value = -20 }
+	}
+	c:ZZZALEPPO ?= {
+		set_relations = { country = c:ZZZSYRIA value = -25 }
+	}
+	c:ZZZEASTGALICIA ?= {
+		set_relations = { country = c:ZZZWESTGALICIA value = -25 }
+	}
+	c:ZZZEASTERNTHRACEWOOD ?= {
+		set_relations = { country = c:ZZZWESTERNTHRACECITY value = -20 }
+	}
+}

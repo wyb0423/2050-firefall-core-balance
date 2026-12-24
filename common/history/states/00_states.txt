@@ -3521,7 +3521,7 @@ STATES = {
 
 	s:STATE_ILE_DE_FRANCE = {
 		create_state = {
-			country = c:ZZZILEDEFRANCE
+			country = c:N83
 			owned_provinces = { x12462D x7080DF x71DA2E x906000 }
 		}
 		add_homeland = cu:french
@@ -7389,12 +7389,8 @@ STATES = {
 
 	s:STATE_RHONE = {
 		create_state = {
-			country = c:N83
-			owned_provinces = { x1B4B66 x30C060 x3369C6 x704060 x71A804 x73F176 x7516B6 x8E88DA xB04060 xEF4060 }
-		}
-		create_state = {
-			country = c:N84
-			owned_provinces = { xB8E48D }
+			country = c:ZZZRHONE
+			owned_provinces = { x1B4B66 x30C060 x3369C6 x704060 x71A804 x73F176 x7516B6 x8E88DA xB04060 xB8E48D xEF4060 }
 		}
 		add_homeland = cu:french
 	}
@@ -9399,7 +9395,7 @@ STATES = {
 
 	s:STATE_URAL = {
 		create_state = {
-			country = c:L74
+			country = c:ZZZURAL
 			owned_provinces = {
 				x03FC8B x0452E2 x045539 x078B1C x08919A x147BDF x149A38 x15EF69 x17BFE1 x198BFB x19AC83 x19D9D1
 				x19FC0B x1A12D2 x1AE7D1 x1B5FD5 x1CDC2D x200DF5 x2300DC x236987 x242720 x25E5EC x2C0531 x317252

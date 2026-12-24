@@ -57,9 +57,9 @@
 
 ## 2050 开局分布
 
-新开局有 228 个认可政权。原有 282 国中撤销 75 国，另建 20 个五省城邦和西澳珀斯飞地。北印度、南印度、华南、华北、印尼、巴西、大波斯和大哥伦比亚分别有 10、6、10、9、8、6、7、3 国。伊利诺伊保留两个北美前驱。同州撤销方的人口归还当地松散政权，原本仅有双城邦的四州并入保留国。
+新开局有 229 个认可政权，分为 13 个飞地、20 个州级政权和 196 个城邦。上游 282 国撤去 76 国，新增 20 个五省城邦、西澳珀斯飞地、罗讷和乌拉尔。北印度、南印度、华南、华北、印尼、巴西、大波斯和大哥伦比亚分别有 10、6、10、9、8、6、7、3 国。伊利诺伊保留两个北美前驱。一般撤销方的人口归还当地松散政权，原本仅有双城邦的四州并入保留国。
 
-北印、华南和华北的剩余松散人口池各下调 20%。超密微邦削至 275 万，布宜诺斯艾利斯与南满各 500 万，南卡罗来纳 95 万。六个原有 50 级兵营的幸存者降至 24 级。新城邦沿用 Firefall 的低科技、法律组、百年衰减修正与通用旗帜机制。
+北印、华南和华北的剩余松散人口池各下调 20%。超密微邦削至 275 万，布宜诺斯艾利斯与南满各 500 万，南卡罗来纳 95 万。六个原有 50 级兵营的幸存者降至 24 级。新城邦沿用 Firefall 的低科技、百年衰减修正与通用旗帜机制。
 
 埃里温获得阿塞拜疆与格鲁吉亚文化，巴勒斯坦增加阿拉伯故土。其余增配与清理逐国列在 `scripts/opening_spec.py`。静态验收分别检查松散州的全球故土匹配，以及保留的大陆政权是否有实际相邻的匹配目标。海岛远征、疟疾门槛和项目调度要在游戏内观察。
 
@@ -67,9 +67,27 @@
 
 重复省 `xC02050` 仅归南喀麦隆 N53。1.15 对照存档中南喀麦隆有 38 省、北安哥拉有 22 省；地图源分别列 38 和 23 省。北安哥拉 M63 原有的 34,421 人按原文化并入本州 M62。稀疏幸存者与阿拉斯加补偿仍由三个既有后加载文件各应用一次。
 
-228 个认可政权各在首都拥有一级贸易中心，沿用原版建筑自持和普通交易量生产方式。资源建筑按各国实占的 `region_state` 分配。地块人口不足 50 万、50 万至不足 150 万、至少 150 万时，铁矿、煤矿、伐木场与渔场的合计目标分别为 1、2、3 级。已有合法等级计入总数，新增等级优先分给地块上等级较少的可建种类。当前 235 个地块中，合计 0、1、2、3 级的分别有 8、65、104、58 个。
+229 个认可政权各在首都拥有一级贸易中心，沿用原版建筑自持和普通交易量生产方式。资源建筑按各国实占的 `region_state` 分配。地块人口不足 50 万、50 万至不足 150 万、至少 150 万时，铁矿、煤矿、伐木场与渔场的合计目标分别为 1、2、3 级。已有合法等级计入总数，新增等级优先分给地块上等级较少的可建种类。当前 236 个地块中，合计 0、1、2、3 级的分别有 8、65、104、59 个。
 
 生成器读取各国历史中的开局科技和法律，以及兼容包地图按建筑键记录的固定资源和已探明矿藏。铁、煤需要 `shaft_mining`，渔场要求实占至少一个临海省。1.15.3 的分裂州容量按各持有方可通行省份的加权份额计算，普通省权重为 1，优质土地取 `SPLIT_STATE_PRIME_LAND_WEIGHT`（当前为 5），资源等级就近取整。没有合法容量时保留空地。阿拉斯加是唯一历史例外：WAK 的 2 级伐木补偿由原补偿文件提供，超过其开局伐木上限 0，仍占用两个名额；主建筑历史仅为该地块补 1 级渔场。历史写入量与引擎在新战役中最终保留的等级需分别核对。
+
+### 罗讷、路易港与乌拉尔
+
+| 地区 | 开局安排 |
+|---|---|
+| 罗讷（`ZZZRHONE`） | 里昂领全州 11 省。原有 591,168 人，从法兰西岛迁来 1,908,832 人，共 250 万。法兰西岛四省交给松散政权 N83，留下 841,168 人。 |
+| 路易港（`ZZZINDIANOCEANTERRITORY`） | 保留三个岛省、250,704 人、港口与认可身份。改用城邦等级、两项城邦启动补助及 W2-C 法律。 |
+| 乌拉尔（`ZZZURAL`） | 叶卡捷琳堡领全州 123 省。原有 256,133 人，另从俄国西部 12 州的 15 处松散辖区按人口比例迁来 1,843,867 人，共 210 万。L74 迁治乌法。俄罗斯战略区七个城邦全部保留。 |
+
+生成器先按原配额筛选，再迁移。最终西欧 8 国、南欧 12 国、西伯利亚 4 国，其他 33 区配额不变。用最大余数法先分摊到各迁出地，再按原人口记录分摊。含阿拉斯加补偿，全球共 585,642,492 人，认可政权合计 276,235,286 人，占 47.17%。阿拉斯加、奥特亚罗瓦、巴塔哥尼亚、布宜诺斯艾利斯分别增列英裔加拿大人、毛利人、智利人、阿根廷人为主流文化。
+
+### 开局法律与外交
+
+[逐国法律表](docs/opening_roster.tsv)列出 229 国的预设、首府和显式法律，列名省去 `lawgroup_`，值省去 `law_`。横线表示未显式启用。13 个飞地采用 E1–E5，20 个州级政权采用 W1–W8。城邦有港口时采用 W2-C，内陆稀疏农林聚落采用 W8-C，其余按旧预设和当地产业分配。国民民兵每州最多支持 5 级兵营，超限者保留驻军并使用农民征召或职业军队。仅临海国家写入海军法。
+
+`scripts/opening_politics.py` 从原国家历史的法律入口按国家分派，每个法律组只激活一次。后置覆盖保留原效果作为其他调用者的默认分支。城邦与州级政权保留边疆殖民，飞地保留殖民安置。全部经济法有正的私人建设份额，14 国采用传统主义。低科技军政预设使用审查制。委员会共和以干预主义初始化，未启用工厂委员会，正常立法仍受革命和工厂委员会相关条件限制。没有显式启用全国电网、基本数据隐私或民用铀政策。技术模组的默认法律、政府合法性、首年财政与实际投资须在新战役中另验。
+
+`common/history/diplomacy/zzzz_ffpa_opening_relations.txt` 仅设置十组关系，范围为 −35 至 +15。新地图、人口、外交与法律按新战役写入，同版载入沿用存档，不添加月度重放或旧档迁移。
 
 ### 13 个幸存飞地与蓝水舰队
 
@@ -97,15 +115,16 @@
 python3 scripts/generate_opening_rebalance.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
 python3 scripts/generate_opening_rebalance.py --check --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
 python3 scripts/check_opening_rebalance.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT --load-order LOAD_ORDER
+python3 scripts/check_opening_investment.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
 python3 scripts/generate_sparse_survivor_borders.py --check FIREFALL
 python3 scripts/check_ai_development.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL
 python3 scripts/check_ai_development.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --load-order LOAD_ORDER
 python3 scripts/validate_state_wargoal_infamy.py --game-root GAME
 ```
 
-开局推荐沿用基础兼容包的排列。幸存飞地、州级政权和枢纽城邦各有独立的开局竖图与日志插图。运行 `python3 scripts/build_opening_art.py --check` 比较六张贴图，去掉 `--check` 可从 `../ffpa-art-src/2050-firefall-core-balance/objectives/` 重建。生成器从兼容包读取 `common/objectives/tff_objectives.txt`，移除已撤销的 `ZZZSHAOZHOUMINE`，保留香港港邦 `ZZZSHAOZHOUPORT`，在幸存者末尾追加 WWA。加载顺序检查会核对每张推荐卡片对应的政权在开局拥有领土且为认可政权。
+开局推荐沿用基础兼容包的排列。幸存飞地、州级政权和枢纽城邦各有独立的开局竖图与日志插图。运行 `python3 scripts/build_opening_art.py --check` 比较六张贴图，去掉 `--check` 可从 `../ffpa-art-src/2050-firefall-core-balance/objectives/` 重建。生成器从兼容包读取 `common/objectives/tff_objectives.txt`，移除已撤销的 `ZZZSHAOZHOUMINE`，保留香港港邦 `ZZZSHAOZHOUPORT`，在幸存者末尾追加 WWA，将法兰西岛推荐位换为罗讷与乌拉尔。加载顺序检查会核对每张推荐卡片对应的政权在开局拥有领土且为认可政权。
 
-更新上游时重新生成三份同路径历史表、国家定义与历史、舰队、城邦本地化和推荐目标，复查 `tff_countries.txt`、州表、枢纽、保护标签、舰型和招募生产方式。另行维护 WWA 旗帜、两档静态补贴与 `ffpa_wwa_enclave_l_*.yml`。
+更新上游时重新生成三份同路径历史表、国家定义与历史、法律效果与逐国表、关系、舰队、名称和推荐目标，复查 `tff_countries.txt`、州表、枢纽、保护标签、舰型和招募生产方式。手写的 `localization/*/replace/zzzz_ffpa_opening_flavor_l_*.yml` 提供 33 个主要政权、路易港、12 个可成立国家和三类通用简介。另行维护 WWA 旗帜、两档静态补贴与 `ffpa_wwa_enclave_l_*.yml`。
 
 ## AI 宣称收复
 

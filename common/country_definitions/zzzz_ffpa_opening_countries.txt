@@ -1,3 +1,27 @@
+REPLACE:L74 = {
+	color = { 121 67 11 }
+	country_type = decentralized
+	tier = principality
+	cultures = { russian }
+	capital = STATE_UFA
+	religion = orthodox
+}
+REPLACE:N83 = {
+	color = { 176 64 96 }
+	country_type = decentralized
+	tier = principality
+	cultures = { french }
+	capital = STATE_ILE_DE_FRANCE
+	religion = catholic
+}
+REPLACE:WAK = {
+	color = { 70 90 140 }
+	country_type = recognized
+	tier = principality
+	cultures = { german_american anglo_canadian }
+	capital = STATE_ALASKA
+	religion = protestant
+}
 REPLACE:WFI = {
 	color = { 40 160 180 }
 	country_type = recognized
@@ -5,6 +29,22 @@ REPLACE:WFI = {
 	cultures = { melanesian }
 	capital = STATE_FIJI
 	religion = protestant
+}
+REPLACE:WNZ = {
+	color = { 40 120 90 }
+	country_type = recognized
+	tier = kingdom
+	cultures = { new_zealander maori }
+	capital = STATE_NORTH_ISLAND
+	religion = protestant
+}
+REPLACE:WPT = {
+	color = { 140 90 60 }
+	country_type = recognized
+	tier = kingdom
+	cultures = { italian spanish chilean }
+	capital = STATE_PATAGONIA
+	religion = catholic
 }
 REPLACE:WPX = {
 	color = { 80 110 50 }
@@ -101,6 +141,14 @@ REPLACE:ZZZBOTSWANAFARM = {
 	cultures = { tswana herero khoisan }
 	capital = STATE_BOTSWANA
 	religion = protestant
+}
+REPLACE:ZZZBUENOSAIRES = {
+	color = { 54 90 91 }
+	country_type = recognized
+	tier = principality
+	cultures = { italian spanish argentine }
+	capital = STATE_BUENOS_AIRES
+	religion = catholic
 }
 REPLACE:ZZZBUKOVINACITY = {
 	color = { 0 167 244 }
@@ -254,6 +302,14 @@ REPLACE:ZZZICAFARM = {
 	capital = STATE_ICA
 	religion = catholic
 }
+REPLACE:ZZZINDIANOCEANTERRITORY = {
+	color = { 214 144 224 }
+	country_type = recognized
+	tier = city_state
+	cultures = { french }
+	capital = STATE_INDIAN_OCEAN_TERRITORY
+	religion = catholic
+}
 ZZZJIANGSUCITY = {
 	color = { 183 129 49 }
 	country_type = recognized
@@ -349,6 +405,14 @@ REPLACE:ZZZQUETTACITY = {
 	cultures = { baluchi panjabi pashtun }
 	capital = STATE_QUETTA
 	religion = sunni
+}
+ZZZRHONE = {
+	color = { 69 109 163 }
+	country_type = recognized
+	tier = principality
+	capital = STATE_RHONE
+	cultures = { french }
+	religion = catholic
 }
 REPLACE:ZZZSANTIAGOWOOD = {
 	color = { 175 190 9 }
@@ -477,6 +541,14 @@ REPLACE:ZZZUBANGISHARIFARM = {
 	cultures = { baya banda mongo }
 	capital = STATE_UBANGI_SHARI
 	religion = catholic
+}
+ZZZURAL = {
+	color = { 129 84 65 }
+	country_type = recognized
+	tier = principality
+	capital = STATE_URAL
+	cultures = { russian }
+	religion = orthodox
 }
 ZZZWESTJAVACITY = {
 	color = { 84 52 86 }

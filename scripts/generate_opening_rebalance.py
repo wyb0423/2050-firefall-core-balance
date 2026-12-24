@@ -9,6 +9,7 @@ import re
 from zlib import crc32
 
 import opening_spec as spec
+from opening_politics import political_files
 from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, LOG, TRADE, TRADE_PM,
                              ResourceLimits, economy_roots, level, population_target)
 from opening_world import (RESOURCES, SPARSE_FILE, Geography, History, distribute,
@@ -87,7 +88,7 @@ def choose_retained(world, defs, geo, recommended):
     incoming[geo.region[spec.PERTH]] += 1
     selected = set()
     for region, tags in sorted(regional.items()):
-        quota = spec.QUOTAS[region] - incoming[region]
+        quota = spec.SELECTION_QUOTAS[region] - incoming[region]
         chosen = tags & keep
         # A full-state singleton has no decentralized local recipient.
         chosen |= {t for t in tags if len(world.lands[homes[t]]) == 1}
@@ -437,6 +438,59 @@ def smooth(world, defs, geo, retained):
                         levels[levels.index("levels") + 2] = "24"
 
 
+def resettle(world, defs, active):
+    """Transfer real holdings and complete population records after the legacy population pass."""
+    before = sum(world.pops.values(), Counter())
+    paris, rhone, ural = "STATE_ILE_DE_FRANCE", "STATE_RHONE", "STATE_URAL"
+    assert set(world.lands[paris]) == {spec.PARIS}
+    assert set(world.lands[rhone]) == {"N83", "N84"}
+    assert set(world.lands[ural]) == {"L74"}
+    assert all("N83" not in land for s, land in world.lands.items() if s != rhone)
+    assert world.lands["STATE_UFA"]["L74"]
+    # N83 has surrendered its entire Rhône holding. L74 still governs Ufa and Surgut.
+    defs["N83"]["capital"] = paris
+    defs["L74"]["capital"] = "STATE_UFA"
+    defs[spec.ISLAND]["tier"] = "city_state"
+    for tag, extra in spec.PRIMARY.items():
+        if extra not in defs[tag]["cultures"]:
+            defs[tag]["cultures"].append(extra)
+    for tag, (state, target) in spec.REGIMES.items():
+        assert tag not in defs
+        french = state == rhone
+        defs[tag] = dict(color=["69", "109", "163"] if french else ["129", "84", "65"],
+                         country_type="recognized", tier="principality", capital=state,
+                         cultures=["french" if french else "russian"],
+                         religion="catholic" if french else "orthodox")
+        lands = world.lands[state]
+        for old in lands:
+            world.pops[state, tag].update(world.pops.pop((state, old)))
+            assert not world.buildings.pop((state, old), [])
+        world.lands[state] = {tag: set.union(*lands.values())}
+        if french:
+            donors = {(paris, spec.PARIS)}
+        else:
+            donors = {(s, t) for s, t in world.pops if s in spec.EVACUATION
+                      and defs[t]["country_type"] == "decentralized"}
+        sizes = {plot: sum(world.pops[plot].values()) for plot in donors}
+        for plot, n in distribute(sizes, target - sum(world.pops[state, tag].values())).items():
+            assert 0 < n < sizes[plot]
+            people = distribute(world.pops[plot], n)
+            world.pops[plot] -= people
+            world.pops[state, tag].update(people)
+        assert sum(world.pops[state, tag].values()) == target
+        world.buildings[state, tag] = [
+            building(tag, "government_administration", 8 if french else 4, "vertical_filing_cabinets"),
+            building(tag, "paper_mill", 5),
+            building(tag, "barrack", 20 if french else 8, "no_organization"),
+        ]
+    world.lands[paris] = {"N83": world.lands[paris][spec.PARIS]}
+    world.pops[paris, "N83"] = world.pops.pop((paris, spec.PARIS))
+    world.buildings.pop((paris, spec.PARIS))
+    active.remove(spec.PARIS)
+    active.update(spec.REGIMES)
+    assert before == sum(world.pops.values(), Counter())
+
+
 def seed_economy(world, defs, geo, sparse, limits):
     overlay = History()
     for kind in ("pops", "buildings"):
@@ -527,6 +581,8 @@ def compile_opening(args):
     fix_ports(world, defs, geo)
     settle_australia(world, defs, geo, religions)
     reinforce_survivors(world)
+    active = retained | {tag for tag, _, _ in cities} | {"WWA"}
+    resettle(world, defs, active)
     # New ports must not trigger the existing historical land transfers.
     for tag, _, _ in cities:
         state = defs[tag]["capital"]
@@ -537,13 +593,21 @@ def compile_opening(args):
     template = template[template.index("\tc:"):template.rindex("}")]
     history = [template.replace("ZZZNEWHAMPSHIREWOOD", tag).replace("tff_laws_07", f"tff_laws_{i % 11:02}")
                for i, (tag, _, _) in enumerate(cities)]
+    for tag, template_tag in (("ZZZRHONE", spec.PARIS), ("ZZZURAL", "ZZZSYRIA")):
+        source = read(ff / f"common/history/countries/{template_tag.lower()}.txt")
+        history.append(source[source.index("\tc:"):source.rindex("}")].replace(template_tag, tag))
     enclave_history, fleets = equip_enclaves(world, defs, geo)
     country_history = "COUNTRIES = {\n" + "".join(history) + enclave_history + "}\n"
-    active = retained | {tag for tag, _, _ in cities} | {"WWA"}
-    seed_economy(world, defs, geo, sparse, ResourceLimits(roots, ff.resolve(), active, country_history))
-    files = {history_path(k): render_history(world, k).encode() for k in ("states", "pops", "buildings")}
+    files = political_files(roots, ff, world, defs, geo, active, country_history)
+    files[COUNTRY_HISTORY] = country_history.encode()
+    seed_economy(world, defs, geo, sparse, ResourceLimits(roots, ff.resolve(), active, files))
+    files.update({history_path(k): render_history(world, k).encode() for k in ("states", "pops", "buildings")})
     for tag, (start, end) in reversed(tag_spans):
-        if tag in removed:
+        if tag == spec.PARIS:
+            slot = objectives[start:end]
+            replacements = b"".join(slot.replace(tag.encode(), t.encode()) for t in spec.REGIMES)
+            objectives = objectives[:start] + replacements + objectives[end:]
+        elif tag in removed:
             objectives = objectives[:start] + objectives[end:]
         elif tag == "WUY":
             # Append to the survivor card without reformatting the compatibility file.
@@ -556,14 +620,22 @@ def compile_opening(args):
     changed = {tag: data for tag, data in defs.items() if tag not in removed and data != original.get(tag)}
     rows = [(("REPLACE:" if t in original else "") + t, "=", d) for t, d in sorted(changed.items())]
     files[COUNTRY_DEFS] = ("\n".join(format_fields(rows, 0)) + "\n").encode()
-    files[COUNTRY_HISTORY] = country_history.encode()
     files[FORMATIONS] = fleets.encode("utf-8-sig")
     for lang, index in (("english", 1), ("simp_chinese", 2)):
         lines = ["l_" + lang + ":"]
         for city in cities:
             lines.extend(f' {city[0]}{suffix}:0 "{city[index]}"' for suffix in ("", "_ADJ"))
+            lines.append(f' {city[0]}_FLAVOR_TEXT:0 "$TFF_CITY_FLAVOR_TEXT$"')
         files[Path(f"localization/{lang}/ffpa_opening_countries_l_{lang}.yml")] = ("\n".join(lines) + "\n").encode("utf-8-sig")
-    return files, removed & recommended
+        lines = ["l_" + lang + ":"]
+        for tag, names in spec.NAMES.items():
+            lines.extend(f' {tag}{suffix}:0 "{names[index-1]}"' for suffix in ("", "_ADJ"))
+        for tag in ("WWA", *spec.REGIMES):
+            group = "survivors" if tag == "WWA" else "state_regimes"
+            lines.extend([f' objective_tff_{group}_name_{tag}:0 "#v ${tag}$#!"',
+                          f' objective_tff_{group}_desc_{tag}:0 "#lore ${tag}_FLAVOR_TEXT$#!"'])
+        files[Path(f"localization/{lang}/replace/zzzz_ffpa_roster_l_{lang}.yml")] = ("\n".join(lines) + "\n").encode("utf-8-sig")
+    return files, (removed | {spec.PARIS}) & recommended
 
 
 def extend_cultures(world, defs, geo, retained):
@@ -594,7 +666,7 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(data)
     print(f"{len(files)} opening files {'match' if args.check else 'written'}; "
-          f"{len(spec.NEW)} new cities + WWA; retired recommended tags: {sorted(retired_recommendations)}")
+          f"{len(spec.NEW)} new cities + WWA + Rhône and Urals; retired recommended tags: {sorted(retired_recommendations)}")
 
 
 if __name__ == "__main__":
