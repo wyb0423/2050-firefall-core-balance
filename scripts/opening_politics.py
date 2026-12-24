@@ -1,11 +1,11 @@
 """Postwar institutions. Resolve a single initial law per group, before play begins."""
 from collections import defaultdict
+from csv import DictReader
 from pathlib import Path
 
 import opening_spec as spec
-from opening_economy import level
-from opening_world import layered_files, read
-from pdx_script import entries, mapping, merged, parse, parse_text
+from opening_world import read
+from pdx_script import ROOT, entries, mapping, merged, parse, parse_text
 
 ISLAND_HISTORY = Path("common/history/countries/zzzindianoceanterritory.txt")
 LAWS = Path("common/scripted_effects/zzzz_ffpa_opening_laws.txt")
@@ -28,9 +28,9 @@ ENCLAVES = {
 }
 PRINCIPAL = {"ZZZ" + name: p for p, row in REGIMES.items() for name in row.split()}
 PRINCIPAL.update({tag: p for p, row in ENCLAVES.items() for tag in row.split()})
-# Ports rely on merchant assemblies. For other towns, keep the local political
-# tradition of the old profile, subject to the constraints of the actual district.
-TOWN = ("W1", "W2", "W1", "W7", "W2", "W3", "W5", "W4", "W6", "W3", "W6")
+CHOICES = Path("scripts/opening_law_choices.tsv")
+# These are baseline laws for the published template effects. Country choices
+# always set their own franchise and economy before any law is activated.
 CIVIC = {
     "W1": "presidential_republic oligarchy",
     "W2": "parliamentary_republic wealth_voting",
@@ -48,19 +48,8 @@ CIVIC = {
 }
 
 
-def town_profile(tag, inherited, pop, port):
-    if port or tag == spec.ISLAND:
-        return "W2-C"
-    if tag.endswith(("FARM", "WOOD")) and pop < 400_000:
-        return "W8-C"
-    code = TOWN[int(inherited[-2:])]
-    if code in ("W4", "W5") and not tag.endswith(("CITY", "MINE")):
-        code = "W1"
-    return code + "-C"
-
-
-def legislation(profile, new_world, garrison):
-    """W3 lacks political agitation. No initial factory councils or forced revolution."""
+def legislation(profile, *, homesteading=False, army=None):
+    """Build a template before applying explicit country choices."""
     p = profile[:2]
     city, junior, enclave = profile.endswith("-C"), profile.endswith("-L"), p.startswith("E")
     governance, franchise = CIVIC[p].split()
@@ -75,7 +64,7 @@ def legislation(profile, new_world, garrison):
               "total_separation" if p in ("W5", "E1", "E2", "E5") else "freedom_of_conscience")
     farms = "tenant_farmers"
     if p in ("W2", "W5", "E3", "E5"):
-        farms = "homesteading" if new_world else "peasant_proprietorship"
+        farms = "homesteading" if homesteading else "peasant_proprietorship"
     if profile == "E2":
         farms = "commercialized_agriculture"
     school = "no_schools"
@@ -94,12 +83,9 @@ def legislation(profile, new_world, garrison):
     elif not city and profile != "W3-civil" and p in ("W3", "W4", "E2", "E3", "E5"):
         police = "dedicated_police"
     security = "national_guard" if p in ("E1", "E2", "E4") or profile in ("W3", "W4", "E5") else "no_home_affairs"
-    # The militia law supports just five regular battalions per state.
-    army = "national_militia"
-    if enclave or profile in ("W3", "W3-civil", "W4"):
-        army = "professional_army"
-    elif p == "W8" or (city and p == "W6") or garrison > 5:
-        army = "peasant_levies" if city or p in ("W6", "W7", "W8") else "professional_army"
+    if army is None:
+        army = ("professional_army" if enclave or profile in ("W3", "W3-civil", "W4") else
+                "peasant_levies" if p == "W8" or profile == "W6-C" else "national_militia")
     speech = ("right_of_assembly" if p in ("W2", "E3") else
               "outlawed_dissent" if p == "E1" else "censorship")
     association = {"W4": "corporatized_unions", "W5": "right_to_associate",
@@ -116,9 +102,72 @@ def legislation(profile, new_world, garrison):
     ))
 
 
-def roster_table(roots, roster):
+def template_effects():
+    """Preserve the existing scripted effect interface, including unused variants."""
+    labels = """
+    e1_l_professional_army e1_professional_army e2_l_professional_army e2_l_professional_army_inland
+    e2_professional_army e3_homesteading_professional_army e3_l_homesteading_professional_army
+    e3_professional_army e4_professional_army e5_homesteading_professional_army w1 w1_c_inland
+    w1_c_peasant_levies_inland w1_inland w1_professional_army_inland w2_c w2_c_homesteading
+    w2_c_homesteading_inland w2_c_homesteading_peasant_levies w2_c_homesteading_peasant_levies_inland
+    w2_c_inland w2_c_peasant_levies w2_c_peasant_levies_inland w2_homesteading_professional_army
+    w2_inland w2_professional_army w3_c_inland w3_c_peasant_levies_inland w3_civil_professional_army
+    w3_professional_army w3_professional_army_inland w4_c_inland w4_professional_army_inland w5_c_inland
+    w5_c_peasant_levies_inland w5_homesteading_professional_army w6 w6_c_peasant_levies_inland w6_inland
+    w6_peasant_levies_inland w7_c_inland w7_c_peasant_levies_inland w7_inland w7_peasant_levies_inland
+    w8_c_peasant_levies_inland w8_peasant_levies_inland
+    """.split()
+    presets = {}
+    for label in labels:
+        parts = label.split("_")
+        variant = {"civil": "-civil", "c": "-C", "l": "-L"}.get(parts[1], "") if len(parts) > 1 else ""
+        army = next((k for k in ("professional_army", "peasant_levies") if k in label), "national_militia")
+        laws = legislation(parts[0].upper() + variant, homesteading="homesteading" in parts, army=army)
+        if label.endswith("_inland"):
+            laws = tuple(k for k in laws if not k.endswith("_navy"))
+        presets["ffpa_opening_" + label] = laws
+    return presets
+
+
+def country_choices(active, coastal, db):
+    """Replace template slots in memory. Never activate a base law then switch it."""
+    source = DictReader(read(ROOT / CHOICES).splitlines(), delimiter="\t")
+    assert source.fieldnames == ["tag", "profile", "distribution_of_power", "economic_system", "overrides"]
+    rows = list(source)
+    assert len(rows) == len(active) and {r["tag"] for r in rows} == active, "opening law roster mismatch"
+    choices = {}
+    for row in rows:
+        tag, profile = row["tag"], row["profile"]
+        if tag in PRINCIPAL:
+            assert profile == PRINCIPAL[tag], (tag, profile)
+        else:
+            assert profile in {f"W{n}-C" for n in range(1, 9)}, (tag, profile)
+        template = legislation(profile)
+        slots = {db[k]["group"]: k for k in template}
+        assert len(slots) == len(template)
+        locked = {"lawgroup_governance_principles", "lawgroup_navy_model", "lawgroup_colonization"}
+        for group in ("distribution_of_power", "economic_system"):
+            law = "law_" + row[group]
+            key = "lawgroup_" + group
+            assert db[law]["group"] == key, (tag, law)
+            slots[key] = law
+            locked.add(key)
+        if row["overrides"] != "-":
+            for name in row["overrides"].split():
+                law = "law_" + name
+                key = db[law]["group"]
+                assert key in slots and key not in locked, (tag, key, law)
+                assert slots[key] != law, (tag, "redundant override", law)
+                slots[key] = law
+                locked.add(key)
+        if tag not in coastal:
+            del slots["lawgroup_navy_model"]
+        choices[tag] = profile, tuple(slots.values())
+    return choices
+
+
+def roster_table(db, roster):
     """Keep the explicit choices reviewable without expanding scripted effects by hand."""
-    db = merged(roots, "laws")
     columns = ["governance_principles", "distribution_of_power", "economic_system", "taxation"]
     rows = []
     for tag, (profile, state, laws) in roster.items():
@@ -137,18 +186,16 @@ def political_files(roots, ff, world, defs, geo, active, extra):
     original = read(ff / ISLAND_HISTORY)
     assert original.count("_state_regime") == 2
     island = original.replace("_state_regime", "_city_state")
-    geo_regions = {k: mapping(v) for path in layered_files(roots, "common/geographic_regions")
-                   for k, _, v in entries(parse(path)) if k in ("geographic_region_new_world", "geographic_region_old_world")}
-    new_world = set(geo_regions["geographic_region_new_world"]["strategic_regions"])
-    old_world = set(geo_regions["geographic_region_old_world"]["strategic_regions"])
-    assert not new_world & old_world
     legacy = mapping(parse(ff / "common/scripted_effects/tff_country_laws.txt"))
     added = {k[2:]: b for k, _, b in entries(mapping(parse_text(extra, "new histories"))["COUNTRIES"])}
     branches = defaultdict(lambda: defaultdict(list))
-    presets = {}
+    presets = template_effects()
+    names = {laws: name for name, laws in presets.items()}
     roster = {}
     coastal = {t for s, holdings in world.lands.items() for t, land in holdings.items()
                if t in active and geo.has_sea_coast(s, land)}
+    db = merged(roots, "laws")
+    choices = country_choices(active, coastal, db)
     for tag in sorted(active):
         state = defs[tag]["capital"]
         history = added.get(tag, [])
@@ -159,26 +206,10 @@ def political_files(roots, ff, world, defs, geo, active, extra):
             history = country[2]
         original_key, = [k for k, _, v in entries(history) if k.startswith("tff_laws_") and v == "yes"]
         assert original_key in legacy
-        rows = world.buildings[state, tag]
-        garrison = sum(level(b, state, tag) for b in rows if mapping(b)["building"] == '"building_barrack"')
-        profile = PRINCIPAL.get(tag)
-        if not profile:
-            pop = sum(world.pops[state, tag].values())
-            port = any(mapping(b)["building"] == '"building_port"' for b in rows)
-            profile = town_profile(tag, original_key, pop, port)
-        region = "sr:region_" + geo.region[state]
-        assert region in new_world | old_world, (tag, region)
-        chosen = legislation(profile, region in new_world, garrison)
-        if tag not in coastal:
-            chosen = tuple(k for k in chosen if k not in {"law_professional_navy", "law_merchant_navy"})
+        profile, chosen = choices[tag]
         roster[tag] = profile, state, chosen
-        label = profile.lower().replace("-", "_")
-        for key in ("homesteading", "professional_army", "peasant_levies"):
-            if "law_" + key in chosen:
-                label += "_" + key
-        if tag not in coastal:
-            label += "_inland"
-        effect = "ffpa_opening_" + label
+        # Identical sets share an effect. Keep the public templates unchanged.
+        effect = names.setdefault(chosen, "ffpa_opening_laws_" + tag.lower())
         assert presets.setdefault(effect, chosen) == chosen
         branches[original_key][effect].append(tag)
 
@@ -206,7 +237,7 @@ def political_files(roots, ff, world, defs, geo, active, extra):
     relations = ["DIPLOMACY = {"]
     for tag, row in pairs.items():
         relations.extend([f"\tc:{tag} ?= {{", *row, "\t}"])
-    return {ROSTER: roster_table(roots, roster),
+    return {ROSTER: roster_table(db, roster),
             LAWS: ("\n".join(lines) + "\n").encode("utf-8-sig"),
             ISLAND_HISTORY: island.encode("utf-8-sig"),
             DIPLOMACY: ("\n".join(relations + ["}", ""])).encode("utf-8-sig")}

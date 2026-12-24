@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 
+from opening_spec import LAW_TECH_EXCEPTIONS
 from opening_world import RESOURCES, layered_files, read
 from pdx_script import ROOT, entries, mapping, merged, parse, parse_text
 
@@ -173,6 +174,7 @@ def country_start(roots, firefall, active, generated):
                         assert command == "add_modifier", (tag, command)
     assert technologies.keys() == legislation.keys() == active, "missing opening country profile"
     effective = {}
+    exceptions = set()
     for tag, groups in legislation.items():
         selected = set(groups.values())
         selected.update(laws[k]["parent"] for k in groups.values() if "parent" in laws[k])
@@ -180,8 +182,14 @@ def country_start(roots, firefall, active, generated):
             fields = laws[name]
             missing = set(fields.get("unlocking_technologies", [])) - technologies[tag]
             conflicts = set(fields.get("disallowing_laws", [])) & selected
-            assert not missing and not conflicts, (tag, name, missing, conflicts)
+            required = set(fields.get("unlocking_laws", []))
+            assert not conflicts, (tag, name, conflicts)
+            assert not required or required & selected, (tag, name, required)
+            exceptions.update((tag, name, tech) for tech in missing)
         effective[tag] = selected
+    expected = {item for item in LAW_TECH_EXCEPTIONS if item[0] in active}
+    assert exceptions == expected, ("unexpected law prerequisites", exceptions - expected,
+                                    "stale technology exceptions", expected - exceptions)
     return technologies, effective
 
 

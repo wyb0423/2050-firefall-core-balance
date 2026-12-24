@@ -98,6 +98,8 @@ def check_institutions(roots, world, active, coastal, limits):
     db = merged(roots, "laws")
     rows = list(DictReader(read(ROOT / ROSTER).splitlines(), delimiter="\t"))
     assert Counter(row["tag"] for row in rows) == Counter(active)
+    capitals = {r["tag"]: r["capital"] for r in rows}
+    choices = {}
     for row in rows:
         tag = row.pop("tag")
         assert tag in world.lands[row.pop("capital")]
@@ -106,19 +108,36 @@ def check_institutions(roots, world, active, coastal, limits):
             assert profile == PRINCIPAL[tag], (tag, profile)
         else:
             assert re.fullmatch(r"W[1-8]-C", profile), (tag, profile)
-        government, power = CIVIC[profile[:2]].split()
-        if profile == "E3-L":
-            power = "wealth_voting"
-        assert row["governance_principles"] == government and row["distribution_of_power"] == power, tag
+        assert row["governance_principles"] == CIVIC[profile[:2]].split()[0], (tag, profile)
+        choices[tag] = row
         explicit = {"law_" + value for value in row.values() if value != "-"}
         assert explicit | {db[k]["parent"] for k in explicit if "parent" in db[k]} == limits.laws[tag], tag
         for group, name in row.items():
             if name != "-":
                 assert db["law_" + name]["group"] == "lawgroup_" + group, (tag, name)
+    # Fingerprint the approved 229 tag-to-law sets independently of line endings
+    # and column order. A swap between two countries can preserve every total.
+    policy = "\n".join(tag + " " + " ".join(sorted(row.values())) for tag, row in sorted(choices.items()))
+    assert sha256(policy.encode()).hexdigest() == "8ca48d3b52ebf28a1d3a763219a739dc1192695ff8a9312f564e6d7140e3fa73", (
+        "review the per-country law changes before updating the opening baseline")
+    for key, expected in (
+        ("governance_principles", dict(presidential_republic=99, monarchy=50, theocracy=25,
+                                       parliamentary_republic=21, corporate_state=18, council_republic=16)),
+        ("distribution_of_power", dict(oligarchy=103, autocracy=78, technocracy=29,
+                                       single_party_state=12, wealth_voting=4, landed_voting=3)),
+        ("economic_system", dict(interventionism=178, laissez_faire=18, traditionalism=14,
+                                 command_economy=12, agrarianism=7)),
+    ):
+        actual = Counter(row[key] for row in choices.values())
+        assert actual == expected, (key, actual)
+    franchise = {t for t, row in choices.items() if row["distribution_of_power"].endswith("_voting")}
+    assert franchise == {"WTS", "WIS", "WFI", spec.ISLAND, "ZZZQUEENSLAND", "ZZZDELVIDEK", "ZZZILLINOISWOOD"}
+    assert {t for t in franchise if choices[t]["governance_principles"] != "parliamentary_republic"} == {"ZZZILLINOISWOOD"}
     banned = {"law_" + k for k in """data_privacy_basic uranium_civil_usage national_electric_system
-        modern_national_electric_system universal_suffrage laissez_faire command_economy factory_councils
+        modern_national_electric_system universal_suffrage census_voting factory_councils
         graduated_taxation public_health_insurance state_atheism""".split()}
     counts = Counter()
+    disabled = set()
     for tag in active:
         laws = limits.laws[tag]
         counts.update(laws)
@@ -130,8 +149,27 @@ def check_institutions(roots, world, active, coastal, limits):
         navy = "law_professional_navy" if tag in spec.SURVIVORS else "law_merchant_navy"
         assert groups.get("lawgroup_navy_model") == (navy if tag in coastal else None), tag
         economy = groups["lawgroup_economic_system"]
-        allocation = mapping(db[economy]["modifier"])["country_private_construction_allocation_mult"]
-        assert float(allocation) > 0, (tag, economy)
+        modifiers = mapping(db[economy]["modifier"])
+        pool_disabled = modifiers.get("country_disable_investment_pool_bool") == "yes"
+        assert pool_disabled == (economy == "law_command_economy"), (tag, economy)
+        buildings = world.buildings[capitals[tag], tag]
+        levels = Counter()
+        for building in buildings:
+            levels[mapping(building)["building"].strip('"')] += level(building, capitals[tag], tag)
+        if pool_disabled:
+            disabled.add(tag)
+            assert levels["building_government_administration"] >= 3, tag
+            assert laws & {"law_proportional_taxation", "law_per_capita_based_taxation"}, tag
+        else:
+            share = float(modifiers["country_private_construction_allocation_mult"])
+            assert share > 0, (tag, economy)
+            if economy == "law_laissez_faire":
+                assert share == 0.75 and modifiers["country_force_privatization_bool"] == "yes", tag
+                assert levels["building_trade_center"] and levels["building_port"], tag
+            if economy == "law_agrarianism":
+                assert tag.endswith("FARM") and levels["building_barrack"] == 1, tag
+                assert levels["building_logging_camp"] and not (levels["building_coal_mine"] or levels["building_iron_mine"]), tag
+                assert {"law_land_based_taxation", "law_restricted_child_labor"} <= laws, tag
         if tag not in spec.CORE:
             assert not laws & {"law_proportional_taxation", "law_commercialized_agriculture"}, tag
         if tag not in PRINCIPAL:
@@ -141,7 +179,11 @@ def check_institutions(roots, world, active, coastal, limits):
                 population = sum(sum(c.values()) for (_, owner), c in world.pops.items() if owner == tag)
                 assert tag not in coastal and tag.endswith(("FARM", "WOOD")) and population < 400_000, tag
         if "law_council_republic" in laws:
-            assert {"law_interventionism", "law_right_to_associate"} <= laws, tag
+            assert "law_right_to_associate" in laws, tag
+            assert economy == ("law_command_economy" if tag in {"WPT", "ZZZSICHUANCITY", "ZZZZHILIWOOD"}
+                               else "law_interventionism"), tag
+        if "law_corporate_state" in laws:
+            assert "law_corporatized_unions" in laws, tag
     for (state, tag), buildings in world.buildings.items():
         if tag in active:
             military, = [k for k in limits.laws[tag] if db[k]["group"] == "lawgroup_army_model"]
@@ -149,13 +191,15 @@ def check_institutions(roots, world, active, coastal, limits):
             actual = sum(level(b, state, tag) for b in buildings if mapping(b)["building"] == '"building_barrack"')
             assert actual <= cap, (tag, state, actual, cap)
     assert counts["law_traditionalism"] * 100 <= 15 * len(active)
-    assert counts["law_interventionism"] + counts["law_agrarianism"] + counts["law_traditionalism"] == len(active)
+    assert len(disabled) == counts["law_command_economy"] == 12
+    assert len(spec.LAW_TECH_EXCEPTIONS) == 21 and len({t for t, _, _ in spec.LAW_TECH_EXCEPTIONS}) == 18
     assert {"law_council_republic", "law_oligarchy"} <= limits.laws["ZZZCONNECTICUT"]
     assert {"law_council_republic", "law_single_party_state"} <= limits.laws["WPT"]
     assert {"law_parliamentary_republic", "law_wealth_voting", "law_mercantilism"} <= limits.laws[spec.ISLAND]
     assert {"law_religious_schools", "law_local_police"} <= limits.laws["ZZZBUENOSAIRES"]
     assert "law_corporatized_unions" in limits.laws["ZZZSOUTHERNMANCHURIA"]
-    print(f"PASS 13/20/196 startup packages, {len(active)} legal profiles and positive private shares, "
+    print(f"PASS 13/20/196 startup packages, {len(active)} law sets, "
+          f"{len(active) - len(disabled)} private pools and {len(disabled)} disabled, 21 explicit tech exceptions, "
           f"{counts['law_traditionalism']} traditionalist, {counts['law_council_republic']} council republics; "
           "FFCS laws, naval visibility and barracks limits")
 
