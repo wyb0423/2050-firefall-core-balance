@@ -1,10 +1,10 @@
 ﻿l_simp_chinese:
  ffpa_postwar_population_recovery: "战后人口恢复"
- ffpa_postwar_population_recovery_desc: "#lore 二十一世纪中叶的核浩劫与漫长流离告一段落后，各地聚落重新定居、秩序渐稳。归乡潮与代际补偿性生育正缓慢填补人口断层，而在迁徙与重组之中，不同群体的语言、习俗与信仰亦加速汇流。这项时代红利将在五十年间随社会常态化逐步消退。#!"
+ ffpa_postwar_population_recovery_desc: "#lore 大战和饥荒过后，许多地方都缺少青壮年。如今，流离各地的家庭陆续安顿下来，孩子渐渐多了。来自各地的人在同一座城镇生活，彼此的语言和习俗也逐渐相通。这些影响将在五十年内逐步消退。#!"
  ffpa_postwar_birth_recovery: "战后生育潮"
- ffpa_postwar_birth_recovery_desc: "#lore 战时失散的亲族陆续回乡，重新比邻而居。空了一代人的老屋里，又响起了孩子们的声音。#!"
+ ffpa_postwar_birth_recovery_desc: "#lore 战时失散的亲人陆续回乡。几户人家合力修好了老屋，院子里又有了孩子的笑声。#!"
  ffpa_postwar_reconstruction: "战后重建"
- ffpa_postwar_reconstruction_desc: "#lore 旧世界的钢架、管网与路基尚未彻底锈蚀，紧急征收的建材库存与高涨的重建动员令各地工程得以以极低代价重起城镇骨架。随着第一轮废墟清理与抢修工程收尾，这项初期施工红利将在十年间线性递减归零。#!"
+ ffpa_postwar_reconstruction_desc: "#lore 旧路基还能铺轨，地下的管网也有不少地段只须修补就能通水。沿用这些设施，工程队能省下不少工时和建材。重建带来的建造效率和成本优势将在十年内线性减至零。#!"
  ffpa_double_innovation_cap: "战后研发动员"
  ffpa_double_innovation_cap_desc: "#lore 幸存的战前档案、残存实验室与重整后的大学系所，为当代学者留下一座亟待重新破译的知识宝库。相较常规演进时代，国家能够将双倍规模的学术与工程投入转化为切实可用的技术突破。#!"
  ffpa_double_technology_spread: "旧世界知识扩散"

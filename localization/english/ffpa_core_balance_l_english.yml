@@ -1,10 +1,10 @@
 ﻿l_english:
  ffpa_postwar_population_recovery: "Postwar Population Recovery"
- ffpa_postwar_population_recovery_desc: "#lore As the mid-century nuclear devastation and decades of displacement recede, surviving communities are putting down permanent roots once more. Returning families and compensatory birthrates are steadily mending demographic gaps, while resettled populations converge faster in tongue and creed. This recovery wave fades gradually over fifty years as society normalizes.#!"
+ ffpa_postwar_population_recovery_desc: "#lore The war and the famine that followed left many communities short of young adults. Displaced families are settling down again and more children are being born. People from different regions now share towns and are learning one another’s languages and customs. These effects gradually fade over fifty years.#!"
  ffpa_postwar_birth_recovery: "Postwar Baby Boom"
- ffpa_postwar_birth_recovery_desc: "#lore Families scattered by the war have begun to settle near one another again. Children are filling homes that stood empty for a generation.#!"
+ ffpa_postwar_birth_recovery_desc: "#lore Families scattered by the war are coming home. Neighbours have helped one another repair their houses, and children are playing in the courtyards again.#!"
  ffpa_postwar_reconstruction: "Postwar Reconstruction"
- ffpa_postwar_reconstruction_desc: "#lore Salvaged pre-war girders, intact roadbeds, and emergency material requisitions allow public works to raise new towns at a fraction of ordinary cost. Once the initial clearance and emergency rebuilding drive winds down, these construction advantages decay linearly to zero over ten years.#!"
+ ffpa_postwar_reconstruction_desc: "#lore Crews can lay track on old rail beds and restore water service by repairing sections of the existing mains. Reusing these works saves time and materials. The gains in construction efficiency and the savings on materials decline at a steady rate to zero over ten years.#!"
  ffpa_double_innovation_cap: "Postwar Research Mobilization"
  ffpa_double_innovation_cap_desc: "#lore Surviving pre-war archives, salvaged laboratories, and reconstituted technical faculties hold an immense backlog of recoverable knowledge. Drawing on that inheritance, the state can channel twice the ordinary volume of research investment into workable breakthroughs.#!"
  ffpa_double_technology_spread: "Recovered Knowledge Diffusion"
