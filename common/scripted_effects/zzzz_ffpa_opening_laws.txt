@@ -546,7 +546,7 @@ ffpa_opening_laws_zzzalgiersfarm = {
 	activate_law = law_type:law_national_supremacy
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_freedom_of_conscience
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_local_police
@@ -622,7 +622,7 @@ ffpa_opening_laws_zzzaltoparaguaywood = {
 	activate_law = law_type:law_hereditary_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
-	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_ffpa_in_kind_requisition
 	activate_law = law_type:law_subjecthood
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_state_religion
@@ -646,7 +646,7 @@ ffpa_opening_laws_zzzannamfarm = {
 	activate_law = law_type:law_council_republic
 	activate_law = law_type:law_oligarchy
 	activate_law = law_type:law_appointed_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_mercantilism
 	activate_law = law_type:law_land_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -683,7 +683,7 @@ ffpa_opening_laws_zzzantioquiacity = {
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_local_police
-	activate_law = law_type:law_peasant_levies
+	activate_law = law_type:law_ffpa_local_defense_corps
 	activate_law = law_type:law_women_own_property
 	activate_law = law_type:law_censorship
 	activate_law = law_type:law_no_workers_rights
@@ -701,7 +701,7 @@ ffpa_opening_laws_zzzarmeniacity = {
 	activate_law = law_type:law_appointed_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
-	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_ffpa_in_kind_requisition
 	activate_law = law_type:law_subjecthood
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_state_religion
@@ -775,6 +775,32 @@ ffpa_opening_laws_zzzazoresfarm = {
 	activate_law = law_type:law_frontier_colonization
 }
 
+ffpa_opening_laws_zzzbadencity = {
+	activate_law = law_type:law_theocracy
+	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_appointed_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_subjecthood
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_state_religion
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_religious_schools
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_local_police
+	activate_law = law_type:law_ffpa_local_defense_corps
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
 ffpa_opening_laws_zzzbahiaport = {
 	activate_law = law_type:law_corporate_state
 	activate_law = law_type:law_oligarchy
@@ -839,7 +865,7 @@ ffpa_opening_laws_zzzbangkokfarm = {
 	activate_law = law_type:law_subjecthood
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_state_religion
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_local_police
@@ -921,7 +947,7 @@ ffpa_opening_laws_zzzbiharcity = {
 	activate_law = law_type:law_freedom_of_conscience
 	activate_law = law_type:law_tenant_farmers
 	activate_law = law_type:law_no_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_peasant_levies
 	activate_law = law_type:law_women_own_property
@@ -945,7 +971,7 @@ ffpa_opening_laws_zzzbolivarfarm = {
 	activate_law = law_type:law_national_supremacy
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_freedom_of_conscience
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_no_police
@@ -974,7 +1000,7 @@ ffpa_opening_laws_zzzbombayport = {
 	activate_law = law_type:law_state_religion
 	activate_law = law_type:law_tenant_farmers
 	activate_law = law_type:law_religious_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_peasant_levies
 	activate_law = law_type:law_women_own_property
@@ -999,7 +1025,7 @@ ffpa_opening_laws_zzzbotswanafarm = {
 	activate_law = law_type:law_subjecthood
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_state_religion
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_no_police
@@ -1017,7 +1043,7 @@ ffpa_opening_laws_zzzbotswanafarm = {
 
 ffpa_opening_laws_zzzbrittanymine = {
 	activate_law = law_type:law_presidential_republic
-	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_ffpa_provisional_council
 	activate_law = law_type:law_hereditary_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
@@ -1098,7 +1124,7 @@ ffpa_opening_laws_zzzcelebeswood = {
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_autocracy
 	activate_law = law_type:law_military_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_protectionism
 	activate_law = law_type:law_per_capita_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -1123,7 +1149,7 @@ ffpa_opening_laws_zzzcelebeswood = {
 
 ffpa_opening_laws_zzzcentralcubafarm = {
 	activate_law = law_type:law_presidential_republic
-	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_ffpa_provisional_council
 	activate_law = law_type:law_appointed_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
@@ -1241,7 +1267,7 @@ ffpa_opening_laws_zzzchiangmaimine = {
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_local_police
-	activate_law = law_type:law_peasant_levies
+	activate_law = law_type:law_ffpa_local_defense_corps
 	activate_law = law_type:law_no_womens_rights
 	activate_law = law_type:law_censorship
 	activate_law = law_type:law_no_workers_rights
@@ -1319,7 +1345,7 @@ ffpa_opening_laws_zzzcongocity = {
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_no_police
-	activate_law = law_type:law_peasant_levies
+	activate_law = law_type:law_ffpa_local_defense_corps
 	activate_law = law_type:law_no_womens_rights
 	activate_law = law_type:law_censorship
 	activate_law = law_type:law_no_workers_rights
@@ -1452,7 +1478,7 @@ ffpa_opening_laws_zzzdeirezzorcity = {
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_no_police
-	activate_law = law_type:law_peasant_levies
+	activate_law = law_type:law_ffpa_local_defense_corps
 	activate_law = law_type:law_women_own_property
 	activate_law = law_type:law_censorship
 	activate_law = law_type:law_no_workers_rights
@@ -1495,7 +1521,7 @@ ffpa_opening_laws_zzzdelhifarm = {
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_single_party_state
 	activate_law = law_type:law_appointed_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_mercantilism
 	activate_law = law_type:law_land_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -1545,7 +1571,7 @@ ffpa_opening_laws_zzzdelvidek = {
 
 ffpa_opening_laws_zzzdiyarbakircity = {
 	activate_law = law_type:law_presidential_republic
-	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_ffpa_provisional_council
 	activate_law = law_type:law_appointed_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
@@ -1569,13 +1595,39 @@ ffpa_opening_laws_zzzdiyarbakircity = {
 	activate_law = law_type:law_frontier_colonization
 }
 
+ffpa_opening_laws_zzzeastangola = {
+	activate_law = law_type:law_monarchy
+	activate_law = law_type:law_autocracy
+	activate_law = law_type:law_appointed_bureaucrats
+	activate_law = law_type:law_traditionalism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_subjecthood
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_state_religion
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_no_police
+	activate_law = law_type:law_peasant_levies
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
 ffpa_opening_laws_zzzeasternserbia = {
 	activate_law = law_type:law_monarchy
 	activate_law = law_type:law_autocracy
 	activate_law = law_type:law_hereditary_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
-	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_ffpa_in_kind_requisition
 	activate_law = law_type:law_subjecthood
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_state_religion
@@ -1607,7 +1659,7 @@ ffpa_opening_laws_zzzeasternthracewood = {
 	activate_law = law_type:law_freedom_of_conscience
 	activate_law = law_type:law_tenant_farmers
 	activate_law = law_type:law_no_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_national_militia
 	activate_law = law_type:law_women_own_property
@@ -1618,6 +1670,32 @@ ffpa_opening_laws_zzzeasternthracewood = {
 	activate_law = law_type:law_no_home_affairs
 	activate_law = law_type:law_combination_acts
 	activate_law = law_type:law_merchant_navy
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
+ffpa_opening_laws_zzzeastgalicia = {
+	activate_law = law_type:law_presidential_republic
+	activate_law = law_type:law_ffpa_provisional_council
+	activate_law = law_type:law_appointed_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_protectionism
+	activate_law = law_type:law_per_capita_based_taxation
+	activate_law = law_type:law_national_supremacy
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_freedom_of_conscience
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_charitable_health_system
+	activate_law = law_type:law_local_police
+	activate_law = law_type:law_national_militia
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
 	activate_law = law_type:law_no_social_security
 	activate_law = law_type:law_frontier_colonization
 }
@@ -1712,7 +1790,7 @@ ffpa_opening_laws_zzzeritreafarm = {
 	activate_law = law_type:law_subjecthood
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_state_religion
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_no_police
@@ -1740,7 +1818,7 @@ ffpa_opening_laws_zzzfezport = {
 	activate_law = law_type:law_state_religion
 	activate_law = law_type:law_tenant_farmers
 	activate_law = law_type:law_no_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_national_militia
 	activate_law = law_type:law_no_womens_rights
@@ -1786,7 +1864,7 @@ ffpa_opening_laws_zzzfloridacity = {
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_autocracy
 	activate_law = law_type:law_military_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_protectionism
 	activate_law = law_type:law_per_capita_based_taxation
 	activate_law = law_type:law_cultural_exclusion
@@ -1813,7 +1891,7 @@ ffpa_opening_laws_zzzformosacity = {
 	activate_law = law_type:law_corporate_state
 	activate_law = law_type:law_technocracy
 	activate_law = law_type:law_appointed_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_protectionism
 	activate_law = law_type:law_per_capita_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -1832,6 +1910,32 @@ ffpa_opening_laws_zzzformosacity = {
 	activate_law = law_type:law_no_home_affairs
 	activate_law = law_type:law_corporatized_unions
 	activate_law = law_type:law_merchant_navy
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
+ffpa_opening_laws_zzzfranchecomtefarm = {
+	activate_law = law_type:law_presidential_republic
+	activate_law = law_type:law_autocracy
+	activate_law = law_type:law_hereditary_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_ffpa_in_kind_requisition
+	activate_law = law_type:law_national_supremacy
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_freedom_of_conscience
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_no_police
+	activate_law = law_type:law_peasant_levies
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
 	activate_law = law_type:law_no_social_security
 	activate_law = law_type:law_frontier_colonization
 }
@@ -1873,7 +1977,7 @@ ffpa_opening_laws_zzzgansufarm = {
 	activate_law = law_type:law_subjecthood
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_state_religion
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_religious_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_local_police
@@ -1920,7 +2024,7 @@ ffpa_opening_laws_zzzgoiaswood = {
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_single_party_state
 	activate_law = law_type:law_appointed_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_mercantilism
 	activate_law = law_type:law_land_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -1970,7 +2074,7 @@ ffpa_opening_laws_zzzgotalandwood = {
 
 ffpa_opening_laws_zzzguangdongfarm = {
 	activate_law = law_type:law_presidential_republic
-	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_ffpa_provisional_council
 	activate_law = law_type:law_appointed_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
@@ -2005,7 +2109,7 @@ ffpa_opening_laws_zzzguangxifarm = {
 	activate_law = law_type:law_national_supremacy
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_freedom_of_conscience
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_local_police
@@ -2058,7 +2162,7 @@ ffpa_opening_laws_zzzguineawood = {
 	activate_law = law_type:law_cultural_exclusion
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_state_religion
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_local_police
@@ -2133,7 +2237,7 @@ ffpa_opening_laws_zzzguyennefarm = {
 	activate_law = law_type:law_hereditary_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
-	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_ffpa_in_kind_requisition
 	activate_law = law_type:law_national_supremacy
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_freedom_of_conscience
@@ -2157,7 +2261,7 @@ ffpa_opening_laws_zzzhenancity = {
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_single_party_state
 	activate_law = law_type:law_appointed_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_protectionism
 	activate_law = law_type:law_per_capita_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -2183,7 +2287,7 @@ ffpa_opening_laws_zzzhillpunjabfarm = {
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_autocracy
 	activate_law = law_type:law_military_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_mercantilism
 	activate_law = law_type:law_land_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -2217,7 +2321,7 @@ ffpa_opening_laws_zzzhimalayascity = {
 	activate_law = law_type:law_state_religion
 	activate_law = law_type:law_tenant_farmers
 	activate_law = law_type:law_religious_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_peasant_levies
 	activate_law = law_type:law_women_own_property
@@ -2289,7 +2393,7 @@ ffpa_opening_laws_zzzhunancity = {
 	activate_law = law_type:law_corporate_state
 	activate_law = law_type:law_oligarchy
 	activate_law = law_type:law_appointed_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_protectionism
 	activate_law = law_type:law_per_capita_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -2339,7 +2443,7 @@ ffpa_opening_laws_zzzhyderabadcity = {
 
 ffpa_opening_laws_zzzicafarm = {
 	activate_law = law_type:law_presidential_republic
-	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_ffpa_provisional_council
 	activate_law = law_type:law_appointed_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
@@ -2365,7 +2469,7 @@ ffpa_opening_laws_zzzicafarm = {
 
 ffpa_opening_laws_zzzidahowood = {
 	activate_law = law_type:law_presidential_republic
-	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_ffpa_provisional_council
 	activate_law = law_type:law_appointed_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
@@ -2401,7 +2505,7 @@ ffpa_opening_laws_zzzillinoiscity = {
 	activate_law = law_type:law_total_separation
 	activate_law = law_type:law_homesteading
 	activate_law = law_type:law_no_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_national_militia
 	activate_law = law_type:law_women_own_property
@@ -2427,7 +2531,7 @@ ffpa_opening_laws_zzzillinoiswood = {
 	activate_law = law_type:law_freedom_of_conscience
 	activate_law = law_type:law_tenant_farmers
 	activate_law = law_type:law_no_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_national_militia
 	activate_law = law_type:law_women_own_property
@@ -2481,8 +2585,60 @@ ffpa_opening_laws_zzzirakajemicity = {
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_no_police
+	activate_law = law_type:law_ffpa_local_defense_corps
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
+ffpa_opening_laws_zzzisfahancity = {
+	activate_law = law_type:law_theocracy
+	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_appointed_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_subjecthood
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_state_religion
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_religious_schools
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_local_police
 	activate_law = law_type:law_peasant_levies
 	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
+ffpa_opening_laws_zzzivorycoastcity = {
+	activate_law = law_type:law_monarchy
+	activate_law = law_type:law_autocracy
+	activate_law = law_type:law_hereditary_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_subjecthood
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_state_religion
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_local_police
+	activate_law = law_type:law_ffpa_local_defense_corps
+	activate_law = law_type:law_no_womens_rights
 	activate_law = law_type:law_censorship
 	activate_law = law_type:law_no_workers_rights
 	activate_law = law_type:law_restricted_child_labor
@@ -2534,7 +2690,7 @@ ffpa_opening_laws_zzzkabulcity = {
 	activate_law = law_type:law_religious_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_local_police
-	activate_law = law_type:law_peasant_levies
+	activate_law = law_type:law_ffpa_local_defense_corps
 	activate_law = law_type:law_no_womens_rights
 	activate_law = law_type:law_censorship
 	activate_law = law_type:law_no_workers_rights
@@ -2550,7 +2706,7 @@ ffpa_opening_laws_zzzkenyacity = {
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_autocracy
 	activate_law = law_type:law_military_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_mercantilism
 	activate_law = law_type:law_per_capita_based_taxation
 	activate_law = law_type:law_cultural_exclusion
@@ -2562,6 +2718,32 @@ ffpa_opening_laws_zzzkenyacity = {
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_peasant_levies
 	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
+ffpa_opening_laws_zzzkhorasancity = {
+	activate_law = law_type:law_theocracy
+	activate_law = law_type:law_autocracy
+	activate_law = law_type:law_hereditary_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_subjecthood
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_state_religion
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_religious_schools
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_local_police
+	activate_law = law_type:law_peasant_levies
+	activate_law = law_type:law_no_womens_rights
 	activate_law = law_type:law_censorship
 	activate_law = law_type:law_no_workers_rights
 	activate_law = law_type:law_restricted_child_labor
@@ -2586,7 +2768,7 @@ ffpa_opening_laws_zzzkievwood = {
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_local_police
-	activate_law = law_type:law_peasant_levies
+	activate_law = law_type:law_ffpa_local_defense_corps
 	activate_law = law_type:law_women_own_property
 	activate_law = law_type:law_censorship
 	activate_law = law_type:law_no_workers_rights
@@ -2608,7 +2790,7 @@ ffpa_opening_laws_zzzkolymacity = {
 	activate_law = law_type:law_national_supremacy
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_total_separation
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_no_police
@@ -2630,7 +2812,7 @@ ffpa_opening_laws_zzzkordofanfarm = {
 	activate_law = law_type:law_hereditary_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
-	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_ffpa_in_kind_requisition
 	activate_law = law_type:law_cultural_exclusion
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_state_religion
@@ -2703,6 +2885,60 @@ ffpa_opening_laws_zzzkyotoport = {
 	activate_law = law_type:law_frontier_colonization
 }
 
+ffpa_opening_laws_zzzkyushufarm = {
+	activate_law = law_type:law_theocracy
+	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_appointed_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_subjecthood
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_state_religion
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_religious_schools
+	activate_law = law_type:law_ffpa_primary_care_clinics
+	activate_law = law_type:law_local_police
+	activate_law = law_type:law_national_militia
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_merchant_navy
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
+ffpa_opening_laws_zzzlaristanwood = {
+	activate_law = law_type:law_presidential_republic
+	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_appointed_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_national_supremacy
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_freedom_of_conscience
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_local_police
+	activate_law = law_type:law_national_militia
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_merchant_navy
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
 ffpa_opening_laws_zzzlhasawood = {
 	activate_law = law_type:law_theocracy
 	activate_law = law_type:law_autocracy
@@ -2765,7 +3001,7 @@ ffpa_opening_laws_zzzlibyafarm = {
 	activate_law = law_type:law_national_supremacy
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_freedom_of_conscience
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_no_police
@@ -2774,6 +3010,33 @@ ffpa_opening_laws_zzzlibyafarm = {
 	activate_law = law_type:law_censorship
 	activate_law = law_type:law_no_workers_rights
 	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_merchant_navy
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
+ffpa_opening_laws_zzzlourencomarquesport = {
+	activate_law = law_type:law_monarchy
+	activate_law = law_type:law_autocracy
+	activate_law = law_type:law_hereditary_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_subjecthood
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_state_religion
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_local_police
+	activate_law = law_type:law_national_militia
+	activate_law = law_type:law_no_womens_rights
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_child_labor_allowed
 	activate_law = law_type:law_slavery_banned
 	activate_law = law_type:law_no_home_affairs
 	activate_law = law_type:law_combination_acts
@@ -2840,7 +3103,7 @@ ffpa_opening_laws_zzzluzonmine = {
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_autocracy
 	activate_law = law_type:law_military_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_protectionism
 	activate_law = law_type:law_per_capita_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -2867,7 +3130,7 @@ ffpa_opening_laws_zzzmadrascity = {
 	activate_law = law_type:law_corporate_state
 	activate_law = law_type:law_technocracy
 	activate_law = law_type:law_appointed_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_protectionism
 	activate_law = law_type:law_per_capita_based_taxation
 	activate_law = law_type:law_cultural_exclusion
@@ -2902,7 +3165,7 @@ ffpa_opening_laws_zzzmalwamine = {
 	activate_law = law_type:law_freedom_of_conscience
 	activate_law = law_type:law_peasant_proprietorship
 	activate_law = law_type:law_no_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_peasant_levies
 	activate_law = law_type:law_women_own_property
@@ -2973,7 +3236,7 @@ ffpa_opening_laws_zzzmexicocity = {
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_single_party_state
 	activate_law = law_type:law_military_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_protectionism
 	activate_law = law_type:law_per_capita_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -3007,7 +3270,7 @@ ffpa_opening_laws_zzzmidlandsport = {
 	activate_law = law_type:law_freedom_of_conscience
 	activate_law = law_type:law_tenant_farmers
 	activate_law = law_type:law_no_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_national_militia
 	activate_law = law_type:law_women_own_property
@@ -3053,7 +3316,7 @@ ffpa_opening_laws_zzzmocambiquewood = {
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_autocracy
 	activate_law = law_type:law_military_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_protectionism
 	activate_law = law_type:law_per_capita_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -3138,7 +3401,7 @@ ffpa_opening_laws_zzzmysorefarm = {
 	activate_law = law_type:law_subjecthood
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_state_religion
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_religious_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_local_police
@@ -3214,7 +3477,7 @@ ffpa_opening_laws_zzznewmexicofarm = {
 	activate_law = law_type:law_appointed_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
-	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_ffpa_in_kind_requisition
 	activate_law = law_type:law_national_supremacy
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_state_religion
@@ -3238,7 +3501,7 @@ ffpa_opening_laws_zzznewsouthwalesmine = {
 	activate_law = law_type:law_corporate_state
 	activate_law = law_type:law_technocracy
 	activate_law = law_type:law_appointed_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_protectionism
 	activate_law = law_type:law_per_capita_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -3272,7 +3535,7 @@ ffpa_opening_laws_zzznewyorkfarm = {
 	activate_law = law_type:law_freedom_of_conscience
 	activate_law = law_type:law_homesteading
 	activate_law = law_type:law_no_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_peasant_levies
 	activate_law = law_type:law_women_own_property
@@ -3296,7 +3559,7 @@ ffpa_opening_laws_zzznigeriafarm = {
 	activate_law = law_type:law_cultural_exclusion
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_state_religion
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_local_police
@@ -3318,7 +3581,7 @@ ffpa_opening_laws_zzzningxiawood = {
 	activate_law = law_type:law_military_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
-	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_ffpa_in_kind_requisition
 	activate_law = law_type:law_national_supremacy
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_freedom_of_conscience
@@ -3398,7 +3661,7 @@ ffpa_opening_laws_zzzoldcastilewood = {
 	activate_law = law_type:law_hereditary_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
-	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_ffpa_in_kind_requisition
 	activate_law = law_type:law_national_supremacy
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_freedom_of_conscience
@@ -3420,7 +3683,7 @@ ffpa_opening_laws_zzzoldcastilewood = {
 
 ffpa_opening_laws_zzzoregonmine = {
 	activate_law = law_type:law_presidential_republic
-	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_ffpa_provisional_council
 	activate_law = law_type:law_appointed_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
@@ -3456,7 +3719,7 @@ ffpa_opening_laws_zzzoromiacity = {
 	activate_law = law_type:law_state_religion
 	activate_law = law_type:law_tenant_farmers
 	activate_law = law_type:law_religious_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_peasant_levies
 	activate_law = law_type:law_women_own_property
@@ -3506,7 +3769,7 @@ ffpa_opening_laws_zzzpermmine = {
 	activate_law = law_type:law_national_supremacy
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_total_separation
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_no_police
@@ -3555,7 +3818,7 @@ ffpa_opening_laws_zzzposenwood = {
 	activate_law = law_type:law_appointed_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
-	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_ffpa_in_kind_requisition
 	activate_law = law_type:law_national_supremacy
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_total_separation
@@ -3680,11 +3943,64 @@ ffpa_opening_laws_zzzrajputanawood = {
 	activate_law = law_type:law_frontier_colonization
 }
 
+ffpa_opening_laws_zzzrhone = {
+	activate_law = law_type:law_presidential_republic
+	activate_law = law_type:law_ffpa_provisional_council
+	activate_law = law_type:law_appointed_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_protectionism
+	activate_law = law_type:law_per_capita_based_taxation
+	activate_law = law_type:law_national_supremacy
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_freedom_of_conscience
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_charitable_health_system
+	activate_law = law_type:law_local_police
+	activate_law = law_type:law_professional_army
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
+ffpa_opening_laws_zzzriograndedonorteport = {
+	activate_law = law_type:law_presidential_republic
+	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_hereditary_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_national_supremacy
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_freedom_of_conscience
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_local_police
+	activate_law = law_type:law_national_militia
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_merchant_navy
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
 ffpa_opening_laws_zzzryazanfarm = {
 	activate_law = law_type:law_council_republic
 	activate_law = law_type:law_single_party_state
 	activate_law = law_type:law_appointed_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_mercantilism
 	activate_law = law_type:law_land_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -3706,11 +4022,38 @@ ffpa_opening_laws_zzzryazanfarm = {
 	activate_law = law_type:law_frontier_colonization
 }
 
+ffpa_opening_laws_zzzsakhalinmine = {
+	activate_law = law_type:law_presidential_republic
+	activate_law = law_type:law_autocracy
+	activate_law = law_type:law_military_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_national_supremacy
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_freedom_of_conscience
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_no_police
+	activate_law = law_type:law_national_militia
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_merchant_navy
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
 ffpa_opening_laws_zzzsantiagowood = {
 	activate_law = law_type:law_council_republic
 	activate_law = law_type:law_single_party_state
 	activate_law = law_type:law_appointed_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_protectionism
 	activate_law = law_type:law_per_capita_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -3801,7 +4144,7 @@ ffpa_opening_laws_zzzsaskatchewancity = {
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_no_police
-	activate_law = law_type:law_peasant_levies
+	activate_law = law_type:law_ffpa_local_defense_corps
 	activate_law = law_type:law_women_own_property
 	activate_law = law_type:law_censorship
 	activate_law = law_type:law_no_workers_rights
@@ -3851,7 +4194,7 @@ ffpa_opening_laws_zzzsaxonymine = {
 	activate_law = law_type:law_freedom_of_conscience
 	activate_law = law_type:law_peasant_proprietorship
 	activate_law = law_type:law_no_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_national_militia
 	activate_law = law_type:law_women_own_property
@@ -3931,7 +4274,7 @@ ffpa_opening_laws_zzzseoulwood = {
 	activate_law = law_type:law_freedom_of_conscience
 	activate_law = law_type:law_tenant_farmers
 	activate_law = law_type:law_no_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_peasant_levies
 	activate_law = law_type:law_women_own_property
@@ -4052,6 +4395,33 @@ ffpa_opening_laws_zzzsichuancity = {
 	activate_law = law_type:law_frontier_colonization
 }
 
+ffpa_opening_laws_zzzsinaloawood = {
+	activate_law = law_type:law_presidential_republic
+	activate_law = law_type:law_autocracy
+	activate_law = law_type:law_appointed_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_national_supremacy
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_freedom_of_conscience
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_no_police
+	activate_law = law_type:law_national_militia
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_merchant_navy
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
 ffpa_opening_laws_zzzsindhport = {
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_technocracy
@@ -4108,7 +4478,7 @@ ffpa_opening_laws_zzzsolomonislandswood = {
 
 ffpa_opening_laws_zzzsouthcarolinamine = {
 	activate_law = law_type:law_presidential_republic
-	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_ffpa_provisional_council
 	activate_law = law_type:law_appointed_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
@@ -4170,7 +4540,7 @@ ffpa_opening_laws_zzzsouthsumatracity = {
 	activate_law = law_type:law_freedom_of_conscience
 	activate_law = law_type:law_tenant_farmers
 	activate_law = law_type:law_no_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_peasant_levies
 	activate_law = law_type:law_women_own_property
@@ -4185,11 +4555,37 @@ ffpa_opening_laws_zzzsouthsumatracity = {
 	activate_law = law_type:law_frontier_colonization
 }
 
+ffpa_opening_laws_zzzsyrdarya = {
+	activate_law = law_type:law_monarchy
+	activate_law = law_type:law_autocracy
+	activate_law = law_type:law_hereditary_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_subjecthood
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_state_religion
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_religious_schools
+	activate_law = law_type:law_charitable_health_system
+	activate_law = law_type:law_local_police
+	activate_law = law_type:law_national_militia
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
 ffpa_opening_laws_zzzsyria = {
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_autocracy
 	activate_law = law_type:law_military_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_protectionism
 	activate_law = law_type:law_per_capita_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -4266,7 +4662,7 @@ ffpa_opening_laws_zzztarapacamine = {
 
 ffpa_opening_laws_zzztartucity = {
 	activate_law = law_type:law_presidential_republic
-	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_ffpa_provisional_council
 	activate_law = law_type:law_appointed_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_mercantilism
@@ -4302,7 +4698,7 @@ ffpa_opening_laws_zzztenasserimmine = {
 	activate_law = law_type:law_state_religion
 	activate_law = law_type:law_tenant_farmers
 	activate_law = law_type:law_no_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_peasant_levies
 	activate_law = law_type:law_women_own_property
@@ -4319,7 +4715,7 @@ ffpa_opening_laws_zzztenasserimmine = {
 
 ffpa_opening_laws_zzztianshancity = {
 	activate_law = law_type:law_presidential_republic
-	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_ffpa_provisional_council
 	activate_law = law_type:law_appointed_bureaucrats
 	activate_law = law_type:law_interventionism
 	activate_law = law_type:law_protectionism
@@ -4407,7 +4803,7 @@ ffpa_opening_laws_zzztverfarm = {
 	activate_law = law_type:law_national_supremacy
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_freedom_of_conscience
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_no_police
@@ -4433,7 +4829,7 @@ ffpa_opening_laws_zzzubangisharifarm = {
 	activate_law = law_type:law_national_supremacy
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_state_religion
-	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_ffpa_provisional_tenure
 	activate_law = law_type:law_no_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_no_police
@@ -4503,6 +4899,33 @@ ffpa_opening_laws_zzzupperandalusia = {
 	activate_law = law_type:law_frontier_colonization
 }
 
+ffpa_opening_laws_zzzupperegyptfarm = {
+	activate_law = law_type:law_monarchy
+	activate_law = law_type:law_autocracy
+	activate_law = law_type:law_hereditary_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_per_capita_based_taxation
+	activate_law = law_type:law_subjecthood
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_state_religion
+	activate_law = law_type:law_ffpa_provisional_tenure
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_local_police
+	activate_law = law_type:law_national_militia
+	activate_law = law_type:law_no_womens_rights
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_merchant_navy
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
 ffpa_opening_laws_zzzural = {
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_autocracy
@@ -4529,6 +4952,32 @@ ffpa_opening_laws_zzzural = {
 	activate_law = law_type:law_frontier_colonization
 }
 
+ffpa_opening_laws_zzzuralskfarm = {
+	activate_law = law_type:law_monarchy
+	activate_law = law_type:law_autocracy
+	activate_law = law_type:law_appointed_bureaucrats
+	activate_law = law_type:law_traditionalism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_national_supremacy
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_state_religion
+	activate_law = law_type:law_ffpa_provisional_tenure
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_no_police
+	activate_law = law_type:law_peasant_levies
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
 ffpa_opening_laws_zzzvisayasmine = {
 	activate_law = law_type:law_theocracy
 	activate_law = law_type:law_oligarchy
@@ -4541,7 +4990,7 @@ ffpa_opening_laws_zzzvisayasmine = {
 	activate_law = law_type:law_state_religion
 	activate_law = law_type:law_tenant_farmers
 	activate_law = law_type:law_religious_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_peasant_levies
 	activate_law = law_type:law_women_own_property
@@ -4552,6 +5001,32 @@ ffpa_opening_laws_zzzvisayasmine = {
 	activate_law = law_type:law_no_home_affairs
 	activate_law = law_type:law_combination_acts
 	activate_law = law_type:law_merchant_navy
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
+ffpa_opening_laws_zzzvrystaatwood = {
+	activate_law = law_type:law_council_republic
+	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_appointed_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_mercantilism
+	activate_law = law_type:law_land_based_taxation
+	activate_law = law_type:law_national_supremacy
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_total_separation
+	activate_law = law_type:law_peasant_proprietorship
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_no_police
+	activate_law = law_type:law_peasant_levies
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_right_to_associate
 	activate_law = law_type:law_no_social_security
 	activate_law = law_type:law_frontier_colonization
 }
@@ -4623,7 +5098,7 @@ ffpa_opening_laws_zzzwesternmalicity = {
 	activate_law = law_type:law_religious_schools
 	activate_law = law_type:law_no_health_system
 	activate_law = law_type:law_local_police
-	activate_law = law_type:law_peasant_levies
+	activate_law = law_type:law_ffpa_local_defense_corps
 	activate_law = law_type:law_women_own_property
 	activate_law = law_type:law_censorship
 	activate_law = law_type:law_no_workers_rights
@@ -4719,7 +5194,7 @@ ffpa_opening_laws_zzzwestjavacity = {
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_autocracy
 	activate_law = law_type:law_military_bureaucrats
-	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_ffpa_emergency_rationing
 	activate_law = law_type:law_protectionism
 	activate_law = law_type:law_per_capita_based_taxation
 	activate_law = law_type:law_national_supremacy
@@ -4734,6 +5209,33 @@ ffpa_opening_laws_zzzwestjavacity = {
 	activate_law = law_type:law_censorship
 	activate_law = law_type:law_no_workers_rights
 	activate_law = law_type:law_child_labor_allowed
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_no_home_affairs
+	activate_law = law_type:law_combination_acts
+	activate_law = law_type:law_merchant_navy
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_frontier_colonization
+}
+
+ffpa_opening_laws_zzzwestkarelia = {
+	activate_law = law_type:law_presidential_republic
+	activate_law = law_type:law_ffpa_provisional_council
+	activate_law = law_type:law_appointed_bureaucrats
+	activate_law = law_type:law_interventionism
+	activate_law = law_type:law_protectionism
+	activate_law = law_type:law_per_capita_based_taxation
+	activate_law = law_type:law_national_supremacy
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_freedom_of_conscience
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_charitable_health_system
+	activate_law = law_type:law_local_police
+	activate_law = law_type:law_national_militia
+	activate_law = law_type:law_women_own_property
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_restricted_child_labor
 	activate_law = law_type:law_slavery_banned
 	activate_law = law_type:law_no_home_affairs
 	activate_law = law_type:law_combination_acts
@@ -4914,7 +5416,7 @@ ffpa_opening_laws_zzzzambiacity = {
 	activate_law = law_type:law_state_religion
 	activate_law = law_type:law_tenant_farmers
 	activate_law = law_type:law_no_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_peasant_levies
 	activate_law = law_type:law_no_womens_rights
@@ -4993,7 +5495,7 @@ ffpa_opening_laws_zzzzululandmine = {
 	activate_law = law_type:law_freedom_of_conscience
 	activate_law = law_type:law_tenant_farmers
 	activate_law = law_type:law_no_schools
-	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_ffpa_primary_care_clinics
 	activate_law = law_type:law_local_police
 	activate_law = law_type:law_peasant_levies
 	activate_law = law_type:law_no_womens_rights
@@ -6022,6 +6524,14 @@ REPLACE:tff_laws_00 = {
 	else_if = {
 		limit = {
 			OR = {
+				country_definition = cd:ZZZEASTGALICIA
+			}
+		}
+		ffpa_opening_laws_zzzeastgalicia = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
 				country_definition = cd:ZZZEGYPTIANDESERTMINE
 			}
 		}
@@ -6126,14 +6636,6 @@ REPLACE:tff_laws_00 = {
 	else_if = {
 		limit = {
 			OR = {
-				country_definition = cd:ZZZEASTGALICIA
-			}
-		}
-		ffpa_opening_w1_inland = yes
-	}
-	else_if = {
-		limit = {
-			OR = {
 				country_definition = cd:ZZZINDIANOCEANTERRITORY
 			}
 		}
@@ -6211,14 +6713,6 @@ REPLACE:tff_laws_01 = {
 	else_if = {
 		limit = {
 			OR = {
-				country_definition = cd:ZZZLARISTANWOOD
-			}
-		}
-		ffpa_opening_laws_zzzcentralcubafarm = yes
-	}
-	else_if = {
-		limit = {
-			OR = {
 				country_definition = cd:ZZZCENTRALPROVINCESCITY
 			}
 		}
@@ -6255,6 +6749,14 @@ REPLACE:tff_laws_01 = {
 			}
 		}
 		ffpa_opening_laws_zzzidahowood = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				country_definition = cd:ZZZLARISTANWOOD
+			}
+		}
+		ffpa_opening_laws_zzzlaristanwood = yes
 	}
 	else_if = {
 		limit = {
@@ -6538,11 +7040,10 @@ REPLACE:tff_laws_03 = {
 			OR = {
 				country_definition = cd:ZZZBADENCITY
 				country_definition = cd:ZZZKAUNASCITY
-				country_definition = cd:ZZZRUHRCITY
 				country_definition = cd:ZZZSLOVAKIAMINE
 			}
 		}
-		ffpa_opening_laws_zzzarmeniacity = yes
+		ffpa_opening_laws_zzzbadencity = yes
 	}
 	else_if = {
 		limit = {
@@ -6556,7 +7057,6 @@ REPLACE:tff_laws_03 = {
 		limit = {
 			OR = {
 				country_definition = cd:ZZZCOSTARICAWOOD
-				country_definition = cd:ZZZKYUSHUFARM
 			}
 		}
 		ffpa_opening_laws_zzzcostaricawood = yes
@@ -6568,6 +7068,22 @@ REPLACE:tff_laws_03 = {
 			}
 		}
 		ffpa_opening_laws_zzzfloridacity = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				country_definition = cd:ZZZRUHRCITY
+			}
+		}
+		ffpa_opening_laws_zzzisfahancity = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				country_definition = cd:ZZZKYUSHUFARM
+			}
+		}
+		ffpa_opening_laws_zzzkyushufarm = yes
 	}
 	else_if = {
 		limit = {
@@ -6697,14 +7213,6 @@ REPLACE:tff_laws_04 = {
 	else_if = {
 		limit = {
 			OR = {
-				country_definition = cd:ZZZRIOGRANDEDONORTEPORT
-			}
-		}
-		ffpa_opening_laws_zzzbrittanymine = yes
-	}
-	else_if = {
-		limit = {
-			OR = {
 				country_definition = cd:ZZZCEYLONPORT
 			}
 		}
@@ -6801,6 +7309,14 @@ REPLACE:tff_laws_04 = {
 	else_if = {
 		limit = {
 			OR = {
+				country_definition = cd:ZZZRIOGRANDEDONORTEPORT
+			}
+		}
+		ffpa_opening_laws_zzzriograndedonorteport = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
 				country_definition = cd:ZZZSASKATCHEWANCITY
 			}
 		}
@@ -6854,7 +7370,6 @@ REPLACE:tff_laws_05 = {
 		limit = {
 			OR = {
 				country_definition = cd:ZZZBOLIVARFARM
-				country_definition = cd:ZZZSAKHALINMINE
 			}
 		}
 		ffpa_opening_laws_zzzbolivarfarm = yes
@@ -6874,14 +7389,6 @@ REPLACE:tff_laws_05 = {
 			}
 		}
 		ffpa_opening_laws_zzzeasternthracewood = yes
-	}
-	else_if = {
-		limit = {
-			OR = {
-				country_definition = cd:ZZZUPPEREGYPTFARM
-			}
-		}
-		ffpa_opening_laws_zzzemiliaport = yes
 	}
 	else_if = {
 		limit = {
@@ -6950,10 +7457,10 @@ REPLACE:tff_laws_05 = {
 	else_if = {
 		limit = {
 			OR = {
-				country_definition = cd:ZZZTAHITICITY
+				country_definition = cd:ZZZSAKHALINMINE
 			}
 		}
-		ffpa_opening_laws_zzzlibyafarm = yes
+		ffpa_opening_laws_zzzsakhalinmine = yes
 	}
 	else_if = {
 		limit = {
@@ -6962,6 +7469,22 @@ REPLACE:tff_laws_05 = {
 			}
 		}
 		ffpa_opening_laws_zzzseoulwood = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				country_definition = cd:ZZZTAHITICITY
+			}
+		}
+		ffpa_opening_laws_zzzsinaloawood = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				country_definition = cd:ZZZUPPEREGYPTFARM
+			}
+		}
+		ffpa_opening_laws_zzzupperegyptfarm = yes
 	}
 	else_if = {
 		limit = {
@@ -7045,7 +7568,7 @@ REPLACE:tff_laws_06 = {
 				country_definition = cd:ZZZKHORASANCITY
 			}
 		}
-		ffpa_opening_laws_zzzkabulcity = yes
+		ffpa_opening_laws_zzzkhorasancity = yes
 	}
 	else_if = {
 		limit = {
@@ -7090,14 +7613,6 @@ REPLACE:tff_laws_06 = {
 	else_if = {
 		limit = {
 			OR = {
-				country_definition = cd:ZZZVRYSTAATWOOD
-			}
-		}
-		ffpa_opening_laws_zzzposenwood = yes
-	}
-	else_if = {
-		limit = {
-			OR = {
 				country_definition = cd:ZZZRYAZANFARM
 			}
 		}
@@ -7138,10 +7653,26 @@ REPLACE:tff_laws_06 = {
 	else_if = {
 		limit = {
 			OR = {
+				country_definition = cd:ZZZURALSKFARM
+			}
+		}
+		ffpa_opening_laws_zzzuralskfarm = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
 				country_definition = cd:ZZZVISAYASMINE
 			}
 		}
 		ffpa_opening_laws_zzzvisayasmine = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				country_definition = cd:ZZZVRYSTAATWOOD
+			}
+		}
+		ffpa_opening_laws_zzzvrystaatwood = yes
 	}
 	else_if = {
 		limit = {
@@ -7158,14 +7689,6 @@ REPLACE:tff_laws_06 = {
 			}
 		}
 		ffpa_opening_w5_homesteading_professional_army = yes
-	}
-	else_if = {
-		limit = {
-			OR = {
-				country_definition = cd:ZZZURALSKFARM
-			}
-		}
-		ffpa_opening_w8_peasant_levies_inland = yes
 	}
 	else = {
 		activate_law = law_type:law_council_republic
@@ -7197,14 +7720,6 @@ REPLACE:tff_laws_06 = {
 
 REPLACE:tff_laws_07 = {
 	if = {
-		limit = {
-			OR = {
-				country_definition = cd:ZZZIVORYCOASTCITY
-			}
-		}
-		ffpa_opening_laws_zzzaltoparaguaywood = yes
-	}
-	else_if = {
 		limit = {
 			OR = {
 				country_definition = cd:ZZZBAHIAPORT
@@ -7239,14 +7754,6 @@ REPLACE:tff_laws_07 = {
 	else_if = {
 		limit = {
 			OR = {
-				country_definition = cd:ZZZLOURENCOMARQUESPORT
-			}
-		}
-		ffpa_opening_laws_zzzfezport = yes
-	}
-	else_if = {
-		limit = {
-			OR = {
 				country_definition = cd:ZZZFORMOSACITY
 			}
 		}
@@ -7263,10 +7770,26 @@ REPLACE:tff_laws_07 = {
 	else_if = {
 		limit = {
 			OR = {
+				country_definition = cd:ZZZIVORYCOASTCITY
+			}
+		}
+		ffpa_opening_laws_zzzivorycoastcity = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
 				country_definition = cd:ZZZLIBERIAMINE
 			}
 		}
 		ffpa_opening_laws_zzzliberiamine = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				country_definition = cd:ZZZLOURENCOMARQUESPORT
+			}
+		}
+		ffpa_opening_laws_zzzlourencomarquesport = yes
 	}
 	else_if = {
 		limit = {
@@ -7388,14 +7911,6 @@ REPLACE:tff_laws_08 = {
 	else_if = {
 		limit = {
 			OR = {
-				country_definition = cd:ZZZSYRDARYA
-			}
-		}
-		ffpa_opening_laws_zzzeasternserbia = yes
-	}
-	else_if = {
-		limit = {
-			OR = {
 				country_definition = cd:ZZZEMILIAPORT
 			}
 		}
@@ -7476,6 +7991,14 @@ REPLACE:tff_laws_08 = {
 	else_if = {
 		limit = {
 			OR = {
+				country_definition = cd:ZZZSYRDARYA
+			}
+		}
+		ffpa_opening_laws_zzzsyrdarya = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
 				country_definition = cd:ZZZTARTUCITY
 			}
 		}
@@ -7508,6 +8031,14 @@ REPLACE:tff_laws_08 = {
 	else_if = {
 		limit = {
 			OR = {
+				country_definition = cd:ZZZWESTKARELIA
+			}
+		}
+		ffpa_opening_laws_zzzwestkarelia = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
 				country_definition = cd:ZZZXIANWOOD
 			}
 		}
@@ -7528,14 +8059,6 @@ REPLACE:tff_laws_08 = {
 			}
 		}
 		ffpa_opening_laws_zzzzhejiangport = yes
-	}
-	else_if = {
-		limit = {
-			OR = {
-				country_definition = cd:ZZZWESTKARELIA
-			}
-		}
-		ffpa_opening_w1 = yes
 	}
 	else = {
 		activate_law = law_type:law_social_monarchy
@@ -7568,14 +8091,6 @@ REPLACE:tff_laws_09 = {
 	if = {
 		limit = {
 			OR = {
-				country_definition = cd:ZZZISFAHANCITY
-			}
-		}
-		ffpa_opening_laws_zzzarmeniacity = yes
-	}
-	else_if = {
-		limit = {
-			OR = {
 				country_definition = cd:ZZZBUKOVINACITY
 			}
 		}
@@ -7588,14 +8103,6 @@ REPLACE:tff_laws_09 = {
 			}
 		}
 		ffpa_opening_laws_zzzcostaricawood = yes
-	}
-	else_if = {
-		limit = {
-			OR = {
-				country_definition = cd:ZZZFRANCHECOMTEFARM
-			}
-		}
-		ffpa_opening_laws_zzzdeirezzorcity = yes
 	}
 	else_if = {
 		limit = {
@@ -7613,6 +8120,14 @@ REPLACE:tff_laws_09 = {
 			}
 		}
 		ffpa_opening_laws_zzzflandersport = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				country_definition = cd:ZZZFRANCHECOMTEFARM
+			}
+		}
+		ffpa_opening_laws_zzzfranchecomtefarm = yes
 	}
 	else_if = {
 		limit = {
@@ -7637,6 +8152,14 @@ REPLACE:tff_laws_09 = {
 			}
 		}
 		ffpa_opening_laws_zzzhollandport = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				country_definition = cd:ZZZISFAHANCITY
+			}
+		}
+		ffpa_opening_laws_zzzisfahancity = yes
 	}
 	else_if = {
 		limit = {
@@ -7669,6 +8192,14 @@ REPLACE:tff_laws_09 = {
 			}
 		}
 		ffpa_opening_laws_zzzpermmine = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				country_definition = cd:ZZZRHONE
+			}
+		}
+		ffpa_opening_laws_zzzrhone = yes
 	}
 	else_if = {
 		limit = {
@@ -7718,14 +8249,6 @@ REPLACE:tff_laws_09 = {
 		}
 		ffpa_opening_laws_zzzwestbengalport = yes
 	}
-	else_if = {
-		limit = {
-			OR = {
-				country_definition = cd:ZZZRHONE
-			}
-		}
-		ffpa_opening_w1_professional_army_inland = yes
-	}
 	else = {
 		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_single_party_state
@@ -7758,22 +8281,6 @@ REPLACE:tff_laws_10 = {
 	if = {
 		limit = {
 			OR = {
-				country_definition = cd:ZZZSOUTHCAMEROONWOOD
-			}
-		}
-		ffpa_opening_laws_zzzaltoparaguaywood = yes
-	}
-	else_if = {
-		limit = {
-			OR = {
-				country_definition = cd:ZZZEASTANGOLA
-			}
-		}
-		ffpa_opening_laws_zzzbotswanafarm = yes
-	}
-	else_if = {
-		limit = {
-			OR = {
 				country_definition = cd:ZZZBRITTANYMINE
 			}
 		}
@@ -7795,6 +8302,14 @@ REPLACE:tff_laws_10 = {
 			}
 		}
 		ffpa_opening_laws_zzzcorsicacity = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				country_definition = cd:ZZZEASTANGOLA
+			}
+		}
+		ffpa_opening_laws_zzzeastangola = yes
 	}
 	else_if = {
 		limit = {
@@ -7839,18 +8354,18 @@ REPLACE:tff_laws_10 = {
 	else_if = {
 		limit = {
 			OR = {
-				country_definition = cd:ZZZJIANGSUCITY
+				country_definition = cd:ZZZSOUTHCAMEROONWOOD
 			}
 		}
-		ffpa_opening_laws_zzzjiangsucity = yes
+		ffpa_opening_laws_zzzivorycoastcity = yes
 	}
 	else_if = {
 		limit = {
 			OR = {
-				country_definition = cd:ZZZSINALOAWOOD
+				country_definition = cd:ZZZJIANGSUCITY
 			}
 		}
-		ffpa_opening_laws_zzzlibyafarm = yes
+		ffpa_opening_laws_zzzjiangsucity = yes
 	}
 	else_if = {
 		limit = {
@@ -7867,6 +8382,14 @@ REPLACE:tff_laws_10 = {
 			}
 		}
 		ffpa_opening_laws_zzzokhotskport = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				country_definition = cd:ZZZSINALOAWOOD
+			}
+		}
+		ffpa_opening_laws_zzzsinaloawood = yes
 	}
 	else_if = {
 		limit = {

@@ -41,7 +41,13 @@ def condition(block, state):
             result.append(state['industrialists'])
         elif key in ('has_game_rule', 'has_strategy', 'has_law_or_variant', 'has_modifier', 'has_variable', 'has_law'):
             result.append(value in state[key])
-        elif key == 'is_ai':
+        elif key == 'institution_investment_level':
+            institution, check = entries(value)
+            assert institution[:2] == ('institution', '=') and check[:2] == ('value', '>=')
+            result.append(state[institution[2]] >= int(check[2]))
+        elif key == 'bureaucracy' and op == '<=':
+            result.append(state[key] <= float(value))
+        elif key in ('is_ai', 'approaching_bureaucracy_shortage'):
             result.append(state[key] == value)
         else:
             assert op == '>=', (key, op)

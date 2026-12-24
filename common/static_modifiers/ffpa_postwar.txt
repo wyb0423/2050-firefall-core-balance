@@ -1,0 +1,3 @@
+﻿ffpa_clinic_ceiling = {
+	country_institution_health_system_max_investment_add = -1
+}

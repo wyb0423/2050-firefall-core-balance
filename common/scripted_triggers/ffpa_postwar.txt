@@ -1,0 +1,98 @@
+﻿# Country scope. Fiscal tests compare recurring amounts on the same time basis.
+ffpa_can_fund_recovery = {
+	in_default = no
+	fixed_income > 0
+	fixed_expenses <= { value = fixed_income multiply = 1.10 }
+}
+
+ffpa_critical_shortage = {
+	market ?= {
+		calc_true_if = {
+			amount >= 2
+			mg:grain ?= { market_goods_has_goods_shortage = yes }
+			mg:wood ?= { market_goods_has_goods_shortage = yes }
+			mg:tools ?= { market_goods_has_goods_shortage = yes }
+		}
+	}
+}
+
+ffpa_movement_seeks = {
+	any_political_movement = {
+		law_enactment_stance = { law = law_type:$LAW$ value > neutral }
+		political_movement_support >= 0.10
+	}
+}
+
+ffpa_reform_backed = {
+	OR = {
+		ffpa_movement_seeks = { LAW = $LAW$ }
+		any_interest_group = {
+			is_in_government = yes
+			law_enactment_stance = { law = law_type:$LAW$ value > neutral }
+		}
+	}
+}
+
+ffpa_barracks_fit = {
+	NOT = {
+		any_scope_state = {
+			exists = b:building_barrack
+			b:building_barrack = { level_after_queued_constructions > $MAX$ }
+		}
+	}
+}
+
+ffpa_defence_pressure = {
+	OR = {
+		is_at_war = yes
+		is_diplomatic_play_target = yes
+	}
+}
+
+ffpa_local_defence_priority = {
+	has_strategy = ai_strategy_armed_isolationism
+	NOT = { has_strategy = ai_strategy_territorial_expansion }
+	NOT = {
+		any_scope_state = {
+			exists = b:building_barrack
+			b:building_barrack = { level_after_queued_constructions > level }
+		}
+	}
+}
+
+ffpa_corps_to_militia = {
+	has_law = law_type:law_ffpa_local_defense_corps
+	num_states <= 2
+	ffpa_barracks_fit = { MAX = 5 }
+	OR = {
+		ig:ig_rural_folk ?= { law_enactment_stance = { law = law_type:law_national_militia value > neutral } }
+		ig:ig_trade_unions ?= { law_enactment_stance = { law = law_type:law_national_militia value > neutral } }
+		ffpa_movement_seeks = { LAW = law_national_militia }
+	}
+}
+
+ffpa_can_support_regulars = {
+	in_default = no
+	OR = {
+		ffpa_can_fund_recovery = yes
+		AND = {
+			fixed_income > 0
+			military_expenses_share < 0.25
+			fixed_expenses <= { value = fixed_income multiply = 1.20 }
+		}
+	}
+}
+
+ffpa_clinic_budget = {
+	in_default = no
+	approaching_bureaucracy_shortage = no
+	bureaucracy >= { value = ffpa_health_level_cost multiply = 0.65 min = 10 }
+}
+ffpa_can_convert_charity = {
+	in_default = no
+	bureaucracy >= ffpa_charity_difference
+}
+ffpa_can_convert_public = {
+	in_default = no
+	bureaucracy >= { value = ffpa_health_current_base multiply = 0.35 }
+}

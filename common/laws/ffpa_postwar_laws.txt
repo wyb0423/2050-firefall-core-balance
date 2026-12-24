@@ -1,0 +1,178 @@
+﻿# Independent laws, never variants. Entry scores here, destination scores in the generated overlays.
+law_ffpa_emergency_rationing = {
+	group = lawgroup_economic_system
+	icon = "gfx/interface/icons/law_icons/interventionism.dds"
+	progressiveness = 0
+	disallowing_laws = { law_serfdom law_anarchy law_factory_councils law_women_in_the_fields }
+	modifier = {
+		country_disable_nationalization_without_compensation_bool = yes
+		country_private_construction_allocation_mult = 0.35
+		building_nationalization_investment_return_add = 0.50
+		country_government_dividends_reinvestment_add = 0.50
+		country_government_dividends_efficiency_add = 0.25
+		building_group_bg_infrastructure_construction_efficiency_add = 0.05
+		state_tax_capacity_mult = -0.05
+		state_capitalists_investment_pool_efficiency_mult = -0.10
+		state_shopkeepers_investment_pool_efficiency_mult = -0.10
+		state_aristocrats_investment_pool_efficiency_mult = -0.10
+		state_farmers_investment_pool_efficiency_mult = -0.10
+		state_clergymen_investment_pool_efficiency_mult = -0.10
+		state_bureaucrats_investment_pool_efficiency_mult = -0.10
+	}
+	ai_will_do = {
+		NOT = { has_variable = ffpa_recent_rationing }
+		has_law_or_variant = law_type:law_interventionism
+		is_at_war = yes
+		ffpa_critical_shortage = yes
+		ffpa_can_fund_recovery = yes
+	}
+	# Both crisis conditions are mandatory above.
+	ai_enact_weight_modifier = { value = 30 }
+	on_deactivate = { set_variable = { name = ffpa_recent_rationing years = 5 } }
+}
+
+law_ffpa_provisional_council = {
+	group = lawgroup_distribution_of_power
+	icon = "gfx/interface/icons/law_icons/oligarchy.dds"
+	progressiveness = -40
+	unlocking_laws = { law_presidential_republic }
+	disallowing_laws = { law_command_economy }
+	on_activate = {
+		scripted_effect_parties_disappearence = yes
+		handle_possible_absent_caciquismo_variables = yes
+		cleanup_voting_strength_modifiers = yes
+	}
+	modifier = {
+		country_legitimacy_headofstate_add = 5
+		country_legitimacy_govt_total_clout_add = 120
+		country_legitimacy_govt_size_add = 2
+		country_legitimacy_ideological_incoherence_mult = -0.15
+		country_bureaucrats_pol_str_mult = 0.25
+		country_officers_pol_str_mult = 0.15
+		country_academics_pol_str_mult = 0.10
+		country_capitalists_pol_str_mult = 0.10
+		country_authority_add = 75
+	}
+	ai_will_do = {
+		NOT = { has_variable = ffpa_recent_council }
+		has_law_or_variant = law_type:law_presidential_republic
+		OR = {
+			has_law_or_variant = law_type:law_oligarchy
+			has_law_or_variant = law_type:law_autocracy
+		}
+		government_legitimacy < 25
+		any_interest_group = { count >= 2 ig_clout >= 0.10 }
+		ffpa_reform_backed = { LAW = law_ffpa_provisional_council }
+	}
+	ai_enact_weight_modifier = { value = 20 }
+	on_deactivate = { set_variable = { name = ffpa_recent_council years = 5 } }
+}
+
+law_ffpa_in_kind_requisition = {
+	group = lawgroup_taxation
+	icon = "gfx/interface/icons/law_icons/land_based_taxation.dds"
+	progressiveness = -65
+	tax_modifier_very_low = { tax_consumption_add = 0.10 tax_land_add = 0.35 }
+	tax_modifier_low = { tax_consumption_add = 0.15 tax_land_add = 0.50 }
+	tax_modifier_medium = { tax_consumption_add = 0.20 tax_land_add = 0.60 }
+	tax_modifier_high = { tax_consumption_add = 0.25 tax_land_add = 0.75 }
+	tax_modifier_very_high = { tax_consumption_add = 0.30 tax_land_add = 0.90 }
+	modifier = {
+		state_bureaucracy_population_base_cost_factor_mult = -0.15
+		state_tax_capacity_mult = 0.05
+	}
+	ai_will_do = {
+		NOT = { has_variable = ffpa_recent_requisition }
+		has_law_or_variant = law_type:law_consumption_based_taxation
+		pop_type_percent_country = { target = pop_type:peasants value >= 0.75 }
+		bureaucracy < 0
+		OR = {
+			has_law_or_variant = law_type:law_traditionalism
+			NOT = { has_technology_researched = currency_standards }
+			NOT = { ffpa_reform_backed = { LAW = law_per_capita_based_taxation } }
+		}
+	}
+	ai_enact_weight_modifier = { value = 25 }
+	on_deactivate = { set_variable = { name = ffpa_recent_requisition years = 5 } }
+}
+
+law_ffpa_provisional_tenure = {
+	group = lawgroup_land_reform
+	icon = "gfx/interface/icons/law_icons/tenant_farmers.dds"
+	progressiveness = 15
+	modifier = {
+		interest_group_ig_rural_folk_pol_str_mult = 0.10
+		state_minimum_incorporated_subsistence_arable_land_add = 0.30
+		state_food_security_add = 0.01
+		building_group_bg_plantations_throughput_add = -0.05
+	}
+	ai_will_do = {
+		NOT = { has_variable = ffpa_recent_tenure }
+		OR = {
+			has_law_or_variant = law_type:law_serfdom
+			has_law_or_variant = law_type:law_tenant_farmers
+		}
+		pop_type_percent_country = { target = pop_type:peasants value >= 0.60 }
+		any_scope_state = { state_unemployment_rate >= 0.05 }
+		ig:ig_rural_folk ?= { law_enactment_stance = { law = law_type:law_ffpa_provisional_tenure value > neutral } }
+	}
+	ai_enact_weight_modifier = {
+		value = -10
+		if = { limit = { ig:ig_rural_folk ?= { ig_clout >= 0.10 } } add = 35 }
+	}
+	on_deactivate = { set_variable = { name = ffpa_recent_tenure years = 5 } }
+}
+
+law_ffpa_local_defense_corps = {
+	group = lawgroup_army_model
+	icon = "gfx/interface/icons/law_icons/national_militia.dds"
+	progressiveness = -25
+	disallowing_laws = { law_strict_edo_system law_intermediate_edo_system }
+	can_enact = { custom_tooltip = { text = ffpa_defence_capacity_tt ffpa_barracks_fit = { MAX = 8 } } }
+	modifier = {
+		country_officers_pol_str_add = 6
+		country_soldiers_pol_str_add = 1
+		unit_experience_gain_mult = -0.15
+		state_conscription_rate_add = 0.03
+		state_building_barrack_max_level_add = 8
+		state_building_conscription_center_max_level_add = 30
+	}
+	ai_will_do = {
+		NOT = { has_variable = ffpa_recent_corps }
+		has_law_or_variant = law_type:law_peasant_levies
+		num_states <= 2
+		ffpa_barracks_fit = { MAX = 5 }
+		ffpa_defence_pressure = no
+		NOT = { is_diplomatic_play_initiator = yes }
+	}
+	ai_enact_weight_modifier = {
+		value = -15
+		if = { limit = { ffpa_local_defence_priority = yes } add = 30 }
+	}
+	on_deactivate = { set_variable = { name = ffpa_recent_corps years = 5 } }
+}
+
+law_ffpa_primary_care_clinics = {
+	group = lawgroup_health_system
+	icon = "gfx/interface/icons/law_icons/charitable_health_system.dds"
+	progressiveness = -10
+	disallowing_laws = { law_euthanasia law_abortion }
+	institution = institution_health_system
+	modifier = { country_institution_cost_institution_health_system_mult = -0.35 }
+	institution_modifier = { state_mortality_mult = -0.015 }
+	on_activate = { ffpa_set_clinic_ceiling = yes }
+	on_deactivate = {
+		ffpa_clear_clinic_ceiling = yes
+		set_variable = { name = ffpa_recent_clinics years = 5 }
+	}
+	ai_will_do = {
+		NOT = { has_variable = ffpa_recent_clinics }
+		has_law_or_variant = law_type:law_no_health_system
+		ffpa_clinic_budget = yes
+		ffpa_reform_backed = { LAW = law_ffpa_primary_care_clinics }
+	}
+	ai_enact_weight_modifier = {
+		value = 30
+		if = { limit = { bureaucracy < ffpa_new_charity_cost } add = 20 }
+	}
+}

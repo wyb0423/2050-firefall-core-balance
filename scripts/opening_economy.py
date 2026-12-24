@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 
+from opening_politics import CLINICS
 from opening_spec import LAW_TECH_EXCEPTIONS
 from opening_world import RESOURCES, layered_files, read
 from pdx_script import ROOT, entries, mapping, merged, parse, parse_text
@@ -150,11 +151,23 @@ def country_start(roots, firefall, active, generated):
                 profiles[name] = body
     laws = merged(roots, "laws")
     technologies, legislation = defaultdict(set), defaultdict(dict)
+    clinic_investment = set()
     for path, source in inputs("common/history/countries", roots[roots.index(firefall):]):
         data = parse_text(source, path)
-        for key, _, body in entries(mapping(data)["COUNTRIES"]):
+        for key, op, body in entries(mapping(data)["COUNTRIES"]):
             tag = key.removeprefix("c:")
             if tag not in active:
+                continue
+            if path == ROOT / CLINICS:
+                assert key == "c:" + tag and op == "?=" and tag not in clinic_investment, (path, key)
+                assert legislation[tag].get("lawgroup_health_system") == "law_ffpa_primary_care_clinics", tag
+                assert {"medical_degrees", "pharmaceuticals", "quinine"} <= technologies[tag], (tag, "clinic tech")
+                refresh, invest = entries(body)
+                assert refresh == ("ffpa_set_clinic_ceiling", "=", "yes"), (tag, refresh)
+                assert invest[:2] == ("set_institution_investment_level", "="), (tag, invest)
+                assert list(entries(invest[2])) == [("institution", "=", "institution_health_system"),
+                                                    ("level", "=", "1")], (tag, invest)
+                clinic_investment.add(tag)
                 continue
             for effect, _, value in entries(body):
                 if effect in profiles:
@@ -173,6 +186,8 @@ def country_start(roots, firefall, active, generated):
                     else:
                         assert command == "add_modifier", (tag, command)
     assert technologies.keys() == legislation.keys() == active, "missing opening country profile"
+    clinics = {t for t, row in legislation.items() if "law_ffpa_primary_care_clinics" in row.values()}
+    assert clinic_investment == clinics, ("clinic investment", clinic_investment ^ clinics)
     effective = {}
     exceptions = set()
     for tag, groups in legislation.items():

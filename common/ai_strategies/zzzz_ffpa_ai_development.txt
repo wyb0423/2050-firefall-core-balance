@@ -697,6 +697,18 @@ INJECT:ai_strategy_default = {
 		}
 		institution_health_system = {
 			value = 70
+			# Prioritize schools over clinic expansion. Keep ordinary health scores intact.
+			if = {
+				limit = {
+					has_law = law_type:law_ffpa_primary_care_clinics
+					institution_investment_level = { institution = institution_health_system value >= 1 }
+				}
+				subtract = 25
+				if = {
+					limit = { OR = { approaching_bureaucracy_shortage = yes bureaucracy <= 0 } }
+					subtract = 25
+				}
+			}
 		}
 		institution_home_affairs = {
 			value = 10

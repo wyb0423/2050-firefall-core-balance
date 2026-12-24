@@ -95,8 +95,12 @@ def main():
     assert referenced <= mapping(parse(trigger_file)).keys()
     political = mapping(default['institution_scores'])
     assert set(political) == set(mapping(before['ai_strategy_default']['institution_scores']))
-    for key in ('institution_health_system', 'institution_schools'):
-        assert calc(political[key], {}) == 70
+    for clinic, tier, shortage, balance in itertools.product((False, True), (0, 1, 2), ('yes', 'no'), (-1, 0, 1)):
+        state = dict(has_law={'law_type:law_ffpa_primary_care_clinics'} if clinic else set(),
+                     institution_health_system=tier, approaching_bureaucracy_shortage=shortage, bureaucracy=balance)
+        assert calc(political['institution_schools'], state) == 70
+        expected = 70 if not clinic or not tier else 20 if shortage == 'yes' or balance <= 0 else 45
+        assert calc(political['institution_health_system'], state) == expected
     assert calc(political['institution_environmental_policy'], {}) == 10
     for law, project, frontier in itertools.product((False, True), repeat=3):
         state = dict(has_law_or_variant={'law_type:law_frontier_colonization'} if law else set(),
@@ -215,7 +219,7 @@ def main():
         assert float(base[key]) < float(value) <= 1, key
     # No new timers, state interfaces, forced switching or production changes.
     assert not any(word in str(own) for word in ('set_variable', 'set_strategy', 'activate_production_method', 'every_country'))
-    print(f'PASS {len(roots)-1} mods; full economic replacements; 14 literacy, 360 demand, 20 startup and 8 institution scenarios; 9 defines')
+    print(f'PASS {len(roots)-1} mods; full economic replacements; 14 literacy, 360 demand, 20 startup, 8 colonial and 36 health/education scenarios; 9 defines')
 
 
 if __name__ == '__main__':

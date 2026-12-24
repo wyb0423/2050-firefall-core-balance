@@ -1,0 +1,17 @@
+﻿ffpa_clear_clinic_ceiling = {
+	if = {
+		limit = { has_modifier = ffpa_clinic_ceiling }
+		remove_modifier = ffpa_clinic_ceiling
+	}
+}
+
+ffpa_set_clinic_ceiling = {
+	ffpa_clear_clinic_ceiling = yes
+	if = {
+		limit = { ffpa_excess_health_levels > 0 }
+		add_modifier = {
+			name = ffpa_clinic_ceiling
+			multiplier = ffpa_excess_health_levels
+		}
+	}
+}

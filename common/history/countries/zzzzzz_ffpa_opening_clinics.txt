@@ -1,0 +1,135 @@
+﻿COUNTRIES = {
+	c:ZZZBIHARCITY ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZBOMBAYPORT ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZEASTERNTHRACEWOOD ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZFEZPORT ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZHIMALAYASCITY ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZILLINOISCITY ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZILLINOISWOOD ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZKYUSHUFARM ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZMALWAMINE ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZMIDLANDSPORT ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZNEWYORKFARM ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZOROMIACITY ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZSAXONYMINE ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZSEOULWOOD ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZSOUTHSUMATRACITY ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZTENASSERIMMINE ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZVISAYASMINE ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZZAMBIACITY ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+	c:ZZZZULULANDMINE ?= {
+		ffpa_set_clinic_ceiling = yes
+		set_institution_investment_level = {
+			institution = institution_health_system
+			level = 1
+		}
+	}
+}

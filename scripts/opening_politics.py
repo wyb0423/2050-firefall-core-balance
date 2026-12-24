@@ -9,6 +9,7 @@ from pdx_script import ROOT, entries, mapping, merged, parse, parse_text
 
 ISLAND_HISTORY = Path("common/history/countries/zzzindianoceanterritory.txt")
 LAWS = Path("common/scripted_effects/zzzz_ffpa_opening_laws.txt")
+CLINICS = Path("common/history/countries/zzzzzz_ffpa_opening_clinics.txt")
 DIPLOMACY = Path("common/history/diplomacy/zzzz_ffpa_opening_relations.txt")
 ROSTER = Path("docs/opening_roster.tsv")
 REGIMES = {
@@ -237,7 +238,21 @@ def political_files(roots, ff, world, defs, geo, active, extra):
     relations = ["DIPLOMACY = {"]
     for tag, row in pairs.items():
         relations.extend([f"\tc:{tag} ?= {{", *row, "\t}"])
+    # Firefall grants technology after activating laws. Refresh the cap with
+    # those grants in place before investing in the health institution.
+    clinics = ["COUNTRIES = {"]
+    for tag, (_, _, laws) in roster.items():
+        if "law_ffpa_primary_care_clinics" in laws:
+            clinics.extend([
+                f"\tc:{tag} ?= {{",
+                "\t\tffpa_set_clinic_ceiling = yes",
+                "\t\tset_institution_investment_level = {",
+                "\t\t\tinstitution = institution_health_system",
+                "\t\t\tlevel = 1",
+                "\t\t}", "\t}",
+            ])
     return {ROSTER: roster_table(db, roster),
+            CLINICS: ("\n".join(clinics + ["}", ""])).encode("utf-8-sig"),
             LAWS: ("\n".join(lines) + "\n").encode("utf-8-sig"),
             ISLAND_HISTORY: island.encode("utf-8-sig"),
             DIPLOMACY: ("\n".join(relations + ["}", ""])).encode("utf-8-sig")}

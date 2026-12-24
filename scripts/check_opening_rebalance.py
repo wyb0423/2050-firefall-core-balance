@@ -8,7 +8,7 @@ import struct
 
 import opening_spec as spec
 from check_opening_politics import check_institutions, check_profiles, check_relations, check_resettlement
-from opening_politics import DIPLOMACY, ISLAND_HISTORY, LAWS, PRINCIPAL
+from opening_politics import CLINICS, DIPLOMACY, ISLAND_HISTORY, LAWS, PRINCIPAL
 from generate_opening_rebalance import COUNTRY_DEFS, FORMATIONS, OBJECTIVES, arguments, connected
 from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, FISH, LOG, TRADE, TRADE_PM,
                              ResourceLimits, economy_roots, level, naval_inputs, population_target)
@@ -133,7 +133,7 @@ def check_playset(args, roots, new, active):
               for r in after_firefall]
     assert not any("common/scripted_effects" in paths for paths in resets[1:])
     assert ROOT / LAWS in layered_files(roots, "common/scripted_effects")
-    required = [COUNTRY_DEFS, COUNTRY_HISTORY, ISLAND_HISTORY, DIPLOMACY, Path(SPARSE_FILE), OBJECTIVES, FORMATIONS,
+    required = [COUNTRY_DEFS, COUNTRY_HISTORY, CLINICS, ISLAND_HISTORY, DIPLOMACY, Path(SPARSE_FILE), OBJECTIVES, FORMATIONS,
                 Path("common/history/buildings") / COMPENSATION, Path("common/history/pops") / COMPENSATION]
     required.extend(history_path(kind) for kind in ("states", "pops", "buildings"))
     for directory in sorted({path.parent.as_posix() for path in required}):

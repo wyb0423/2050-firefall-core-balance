@@ -1,0 +1,33 @@
+﻿# AI budget proxy using incorporated population, not total or hypothetical future levels.
+ffpa_health_level_cost = {
+	value = cached_ai_incorporated_population
+	divide = 100000
+	min = 10
+}
+ffpa_new_charity_cost = {
+	value = ffpa_health_level_cost
+	multiply = 0.80
+	min = 10
+}
+ffpa_health_current_base = {
+	value = ffpa_health_level_cost
+	if = {
+		limit = { institution_investment_level = { institution = institution_health_system value >= 2 } }
+		multiply = 2
+	}
+}
+ffpa_charity_difference = {
+	value = ffpa_health_current_base
+	multiply = 0.15
+}
+
+# Count grants directly so the result never reads its own negative modifier.
+ffpa_excess_health_levels = {
+	value = -2
+	if = { limit = { has_technology_researched = medical_degrees } add = 1 }
+	if = { limit = { has_technology_researched = pharmaceuticals } add = 1 }
+	if = { limit = { has_technology_researched = quinine } add = 1 }
+	if = { limit = { has_technology_researched = penicillin } add = 1 }
+	if = { limit = { has_technology_researched = advanced_medical_imaging } add = 1 }
+	min = 0
+}

@@ -1,0 +1,7 @@
+﻿on_acquired_technology = {
+	on_actions = { ffpa_clinic_technology }
+}
+ffpa_clinic_technology = {
+	trigger = { has_law = law_type:law_ffpa_primary_care_clinics }
+	effect = { ffpa_set_clinic_ceiling = yes }
+}

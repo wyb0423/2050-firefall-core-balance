@@ -1,0 +1,207 @@
+﻿# Relative adjustments on destination laws. The six gates are in the law generator.
+ffpa_exit_interventionism = {
+	value = -20
+	if = { limit = { is_at_war = no ffpa_critical_shortage = no } add = 35 }
+	if = { limit = { pop_type_percent_country = { target = pop_type:peasants value <= 0.75 } } add = 40 }
+	if = { limit = { pop_type_percent_country = { target = pop_type:peasants value < 0.55 } } add = 15 }
+	if = { limit = { ffpa_can_fund_recovery = yes } add = 20 }
+	if = { limit = { is_at_war = yes ffpa_critical_shortage = yes } subtract = 55 }
+}
+
+ffpa_exit_laissez_faire = {
+	value = 0
+	if = {
+		limit = {
+			ig:ig_industrialists ?= { ig_clout >= 0.12 }
+			pop_type_percent_country = { target = pop_type:peasants value <= 0.50 }
+			any_scope_state = { has_building = building_port has_building = building_trade_center }
+		}
+		add = 45
+	}
+}
+
+ffpa_exit_technocracy = {
+	value = -25
+	if = { limit = { literacy_rate >= 0.30 } add = 35 }
+	if = { limit = { bureaucracy >= 0 } add = 30 }
+	if = {
+		limit = {
+			OR = {
+				ig:ig_intelligentsia ?= { ig_clout >= 0.08 }
+				ffpa_movement_seeks = { LAW = law_technocracy }
+			}
+		}
+		add = 35
+	}
+}
+
+ffpa_exit_oligarchy = {
+	value = 0
+	if = {
+		limit = {
+			ig:ig_landowners.ig_clout >= { value = 0.30 subtract = ig:ig_industrialists.ig_clout }
+		}
+		add = 35
+	}
+}
+ffpa_exit_autocracy = {
+	value = 0
+	if = { limit = { is_at_war = yes ig:ig_armed_forces ?= { ig_clout >= 0.20 } } add = 35 }
+}
+ffpa_exit_wealth_voting = {
+	value = 0
+	if = { limit = { literacy_rate >= 0.35 ffpa_movement_seeks = { LAW = law_wealth_voting } } add = 30 }
+}
+ffpa_exit_landed_voting = {
+	value = 0
+	if = { limit = { literacy_rate >= 0.35 ffpa_movement_seeks = { LAW = law_landed_voting } } add = 30 }
+}
+ffpa_exit_census_voting = {
+	value = 0
+	if = { limit = { literacy_rate >= 0.35 ffpa_movement_seeks = { LAW = law_census_voting } } add = 30 }
+}
+
+ffpa_exit_land_based_taxation = {
+	value = 30
+	if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_traditionalism
+				ffpa_can_fund_recovery = no
+			}
+		}
+		add = 35
+	}
+}
+ffpa_exit_per_capita_based_taxation = {
+	value = -25
+	if = { limit = { pop_type_percent_country = { target = pop_type:peasants value <= 0.75 } } add = 55 }
+	if = { limit = { bureaucracy >= 0 } add = 25 }
+	if = { limit = { fixed_expenses > fixed_income } add = 25 }
+}
+ffpa_exit_proportional_taxation = {
+	value = 0
+	if = { limit = { pop_type_percent_country = { target = pop_type:peasants value > 0.50 } } subtract = 40 }
+}
+ffpa_exit_graduated_taxation = {
+	value = 0
+	if = { limit = { pop_type_percent_country = { target = pop_type:peasants value > 0.50 } } subtract = 80 }
+}
+
+ffpa_exit_peasant_proprietorship = {
+	value = -20
+	if = {
+		limit = {
+			OR = {
+				pop_type_percent_country = { target = pop_type:peasants value <= 0.75 }
+				pop_type_percent_country = { target = pop_type:farmers value >= 0.08 }
+			}
+		}
+		add = 35
+	}
+	if = { limit = { ig:ig_rural_folk ?= { ig_clout >= 0.10 } } add = 40 }
+	if = {
+		limit = {
+			OR = {
+				is_at_war = no
+				market ?= { mg:grain ?= { market_goods_has_goods_shortage = no } }
+			}
+		}
+		add = 25
+	}
+}
+ffpa_exit_homesteading = { value = ffpa_exit_peasant_proprietorship }
+ffpa_exit_tenant_farmers = {
+	value = -75
+	if = {
+		limit = {
+			ig:ig_landowners ?= { is_powerful = yes }
+			ig:ig_rural_folk ?= { is_marginal = yes }
+		}
+		add = 55
+	}
+}
+ffpa_exit_commercialized_agriculture = {
+	value = -40
+	if = {
+		limit = {
+			NOT = { has_law_or_variant = law_type:law_traditionalism }
+			ig:ig_industrialists ?= { ig_clout >= 0.15 }
+			pop_type_percent_country = { target = pop_type:peasants value < 0.40 }
+		}
+		add = 85
+	}
+}
+
+ffpa_exit_professional_army = {
+	value = -15
+	if = { limit = { any_scope_state = { b:building_barrack ?= { level >= 4 } } } add = 35 }
+	if = { limit = { ffpa_defence_pressure = yes } add = 35 }
+	if = {
+		limit = {
+			OR = {
+				ig:ig_armed_forces ?= { ig_clout >= 0.08 }
+				ffpa_movement_seeks = { LAW = law_professional_army }
+			}
+		}
+		add = 35
+	}
+}
+ffpa_exit_national_militia = {
+	value = 0
+	if = {
+		limit = { ffpa_corps_to_militia = yes }
+		add = 35
+		if = {
+			limit = { OR = { ffpa_barracks_fit = { MAX = 3 } ffpa_can_support_regulars = no } }
+			add = 20
+		}
+	}
+}
+ffpa_exit_mass_conscription = {
+	value = 0
+	if = { limit = { is_at_war = yes ffpa_can_fund_recovery = yes } add = 25 }
+}
+
+ffpa_exit_charitable_health_system = {
+	value = -20
+	if = { limit = { institution_investment_level = { institution = institution_health_system value >= 1 } } add = 25 }
+	if = {
+		limit = {
+			produced_bureaucracy > 0
+			bureaucracy >= { value = produced_bureaucracy multiply = 0.05 add = ffpa_charity_difference }
+		}
+		add = 40
+	}
+	if = {
+		limit = {
+			OR = {
+				ig:ig_devout ?= { ig_clout >= 0.08 }
+				ffpa_movement_seeks = { LAW = law_charitable_health_system }
+			}
+		}
+		add = 35
+	}
+}
+ffpa_exit_private_health_insurance = {
+	value = 0
+	if = {
+		limit = {
+			bureaucracy >= 0
+			ig:ig_industrialists ?= { ig_clout >= 0.10 }
+			pop_type_percent_country = { target = pop_type:peasants value < 0.50 }
+		}
+		add = 30
+	}
+}
+ffpa_exit_public_health_insurance = {
+	value = 0
+	if = {
+		limit = {
+			ffpa_can_convert_public = yes
+			ig:ig_trade_unions ?= { ig_clout >= 0.10 }
+			ffpa_movement_seeks = { LAW = law_public_health_insurance }
+		}
+		add = 45
+	}
+}
