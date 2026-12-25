@@ -216,7 +216,8 @@ def political_files(roots, ff, world, defs, geo, active, extra):
         # Identical sets share an effect. Emit only referenced sets and keep
         # a single activate_law per lawgroup via non-overlapping helpers.
         effect = names.setdefault(chosen, "ffpa_opening_laws_" + tag.lower())
-        assert used_presets.setdefault(effect, chosen) == chosen
+        previous = used_presets.setdefault(effect, chosen)
+        assert previous == chosen, effect
         branches[original_key][effect].append(tag)
 
     def slot_map(laws):
@@ -226,16 +227,21 @@ def political_files(roots, ff, world, defs, geo, active, extra):
 
     fixed_laws = ("law_slavery_banned", "law_no_social_security")
     fixed_groups = {db[law]["group"] for law in fixed_laws}
-    sample_coastal = next(slot_map(v) for v in used_presets.values() if "lawgroup_navy_model" in slot_map(v))
-    inland_groups = sorted(g for g in sample_coastal if g not in fixed_groups and g != "lawgroup_navy_model")
-    param_names = {g: f"L{i:02d}" for i, g in enumerate(inland_groups, 1)}
+    # Parameter numbering is independent of activation order. Keep the
+    # template's original slots even for the fixed laws and the optional navy.
+    template = slot_map(legislation("E1"))
     navy_group = "lawgroup_navy_model"
+    inland_groups = sorted(g for g in template if g not in fixed_groups and g != navy_group)
+    param_names = {g: f"L{i:02d}" for i, g in enumerate(inland_groups, 1)}
+    param_names[navy_group] = "NAVY"
 
     def emit_helper(name, include_navy):
-        body = [f"\tactivate_law = law_type:{law}" for law in fixed_laws]
-        body += [f"\tactivate_law = law_type:${param_names[g]}$" for g in inland_groups]
-        if include_navy:
-            body.append("\tactivate_law = law_type:$NAVY$")
+        body = []
+        for group, law in template.items():
+            if group == navy_group and not include_navy:
+                continue
+            value = law if group in fixed_groups else f"${param_names[group]}$"
+            body.append(f"\tactivate_law = law_type:{value}")
         return [name + " = {", *body, "}"]
 
     # Firefall calls each old effect exactly once in country history. Dispatch by
@@ -247,6 +253,7 @@ def political_files(roots, ff, world, defs, geo, active, extra):
     lines.append("")
     for name, laws in sorted(used_presets.items()):
         slots = slot_map(laws)
+        assert list(slots) == [g for g in template if g != navy_group or g in slots], name
         for fixed in fixed_laws:
             assert slots[db[fixed]["group"]] == fixed
         args = [f"{param_names[g]} = {slots[g]}" for g in inland_groups]

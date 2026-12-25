@@ -12,6 +12,7 @@
 
 	building_types = { #24
 		building_automotive_industry
+		building_aircraft_industry
 	}
 
 	extension_building_types = {

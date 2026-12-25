@@ -265,12 +265,13 @@ def country_start(roots, firefall, active, generated):
     expected = {item for item in LAW_TECH_EXCEPTIONS if item[0] in active}
     assert exceptions == expected, ("unexpected law prerequisites", exceptions - expected,
                                     "stale technology exceptions", expected - exceptions)
-    return technologies, effective
+    # Keep explicit activations in history order, separate from inherited laws.
+    return technologies, effective, legislation
 
 
 class ResourceLimits:
     def __init__(self, roots, firefall, active, generated_history=None):
-        self.technologies, self.laws = country_start(roots, firefall, active, generated_history)
+        self.technologies, self.laws, self.activations = country_start(roots, firefall, active, generated_history)
         targets = EXTRACTION | FARMS | INDUSTRY | {TRADE, SUPPLY}
         buildings = merged(roots, "buildings", targets, append_lists=("production_method_groups",))
         self.groups = {name: buildings[name]["production_method_groups"] for name in targets}

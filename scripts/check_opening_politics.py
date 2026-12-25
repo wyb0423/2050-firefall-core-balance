@@ -11,6 +11,16 @@ from opening_world import layered_files, read
 from pdx_script import ROOT, entries, mapping, merged, parse
 
 
+# Order of activate_law in the uncompressed profiles at e1ff5aa.
+# Pin it independently of the generator because on_activate can read other laws.
+ACTIVATION_ORDER = """
+    governance_principles distribution_of_power bureaucracy economic_system trade_policy taxation
+    citizenship migration church_and_state land_reform education_system health_system policing
+    army_model rights_of_women free_speech labor_rights childrens_rights slavery internal_security
+    labour_associations navy_model welfare colonization
+""".split()
+
+
 def check_resettlement(world, defs, active, population, geo):
     # P0 (719e27e), including Alaska. Preserve the other 227 tags and every
     # culture/religion/occupation total, even if the headcount happens to match.
@@ -166,6 +176,9 @@ def check_institutions(roots, world, active, coastal, limits, geo, frontiers):
             assert re.fullmatch(r"W[1-8]-C", profile), (tag, profile)
         assert row["governance_principles"] == CIVIC[profile[:2]].split()[0], (tag, profile)
         choices[tag] = row
+        expected_order = ["law_" + row[g] for g in ACTIVATION_ORDER if g != "navy_model" or tag in coastal]
+        actual_order = list(limits.activations[tag].values())
+        assert actual_order == expected_order, (tag, "opening activation order", actual_order, expected_order)
         explicit = {"law_" + value for value in row.values() if value != "-"}
         assert explicit | {db[k]["parent"] for k in explicit if "parent" in db[k]} == limits.laws[tag], tag
         for group, name in row.items():
@@ -180,7 +193,7 @@ def check_institutions(roots, world, active, coastal, limits, geo, frontiers):
         if land in {"homesteading", "peasant_proprietorship"}:
             region = "geographic_region_new_world" if land == "homesteading" else "geographic_region_old_world"
             assert "sr:region_" + geo.region[capitals[tag]] in regions[region]["strategic_regions"], (tag, land)
-    print("PASS 5378 laws, four island resettlement starts, capital regions and opening colonial institutions")
+    print("PASS 5378 laws in activation order, four island resettlement starts, capital regions and opening colonial institutions")
     for key, expected in (
         ("governance_principles", dict(presidential_republic=99, monarchy=50, theocracy=25,
                                        parliamentary_republic=21, corporate_state=18, council_republic=16)),

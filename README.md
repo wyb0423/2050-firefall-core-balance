@@ -33,13 +33,13 @@
 
 ### 飞机名品
 
-播放集同时启用 More Unique Companies 时，本包位于公司包及其 Tech & Res 兼容补丁之后。1.15 基础兼容包的 tools/build_optional.py 可在此生成两份同路径脚本和两份本地化文件，把喷火与容克合并为“欧洲名制飞机”。原版西科斯基飞机和日本飞机保持独立，飞机工业的建筑类型仍由公司兼容补丁提供。
+播放集同时启用 More Unique Companies 时，本包位于公司包及其 Tech & Res 兼容补丁之后。1.15 基础兼容包的 `tools/build_optional.py` 在此生成名品同路径覆盖、Supermarine 单公司替换和两份本地化文件，把喷火与容克合并为“欧洲名制飞机”。原版西科斯基飞机和日本飞机保持独立。启用公司兼容补丁时，Supermarine 的主营建筑包括汽车厂和飞机厂，停用补丁并重新生成后只保留汽车厂。两种组合的扩展建筑均为弹药厂。
 
 飞机和立陶宛公司的生成文件及两份校验清单均随仓库发布。切换播放集后，请将重新生成的文件和清单一并提交。切换播放集或停用公司包后，按基础兼容包 README 重新执行 --apply 和 --check。撤回整组可选兼容前执行 --clear，勿手工改动生成文件。
 
 ### 更新后如何核对公司覆盖
 
-1. 核对实际加载顺序。1.15 基础兼容包生成文件，后置的 Core Balance 提供同路径覆盖。改了前置包的脚本而最终文件仍由公司包提供时，游戏会继续读旧条件。
+1. 核对实际加载顺序。基础兼容包负责生成，后置的 Core Balance 提供立陶宛公司与名品的同路径覆盖，并通过 `zzzz_firefall_optional_aircraft.txt` 单独替换 Supermarine。
 2. 在立陶宛公司的总部、解锁、成立、AI 意愿和建造目标五处核对考纳斯州。进入公司界面检查两家公司，再推进一次月度结算。只看首选总部会漏掉其他入口。
 3. 飞机名品应为西科斯基、欧洲名制飞机和日本飞机。核对 Supermarine、Junkers 与 SCADTA 的引用和双语名称。其他商品另行统计，食品超限不能靠飞机方案推断已经解决。
 
@@ -155,6 +155,7 @@ python3 scripts/check_postwar.py --game-root GAME --techres-root TECHRES --firef
 ```sh
 python3 scripts/generate_opening_rebalance.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
 python3 scripts/generate_opening_rebalance.py --check --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
+python3 -O scripts/generate_opening_rebalance.py --check --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
 python3 scripts/check_opening_rebalance.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
 python3 scripts/check_opening_rebalance.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT --load-order LOAD_ORDER
 python3 scripts/check_opening_investment.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
@@ -163,6 +164,8 @@ python3 scripts/check_ai_development.py --game-root GAME --techres-root TECHRES 
 python3 scripts/check_ai_development.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --load-order LOAD_ORDER
 python3 scripts/validate_state_wargoal_infamy.py --game-root GAME
 ```
+
+第二次生成检查用 `-O` 关闭断言，核对 17 份产物是否仍然一致，防止生成步骤误写进断言。日常生成与其他检查使用普通模式，保留全部断言。
 
 开局推荐沿用基础兼容包的排列。幸存飞地、州级政权和枢纽城邦各有独立的开局竖图与日志插图。运行 `python3 scripts/build_opening_art.py --check` 比较六张贴图，去掉 `--check` 可从 `../ffpa-art-src/2050-firefall-core-balance/objectives/` 重建。生成器从兼容包读取 `common/objectives/tff_objectives.txt`，移除已撤销的 `ZZZSHAOZHOUMINE`，保留香港港邦 `ZZZSHAOZHOUPORT`，在幸存者末尾追加 WWA，将法兰西岛推荐位换为罗讷与乌拉尔。加载顺序检查会核对每张推荐卡片对应的政权在开局拥有领土且为认可政权。
 
@@ -272,7 +275,7 @@ Core Balance 分配开局殖民法。13 个飞地和 4 个海岛城邦使用殖�
 
 故土拓殖统一控制殖民剥削的显示、立法、AI 选择、外交强加和四处授法。停用故土拓殖后沿用 Firefall 的法律及基础兼容包 1.1.x 的默认授法，开局分配保持不变。手动覆盖安装时清除本包旧文件 `common/laws/zzzz_ffpa_colonial_exploitation.txt`，以免关闭故土拓殖后仍然隐藏该法。
 
-`check_opening_rebalance.py` 核对 5,378 项显式法律、四国与松散政权的邻接、首府旧世界和新世界分区，以及两部开局殖民法的机构、解锁科技和迁徙修正。检查还会对比加载本包前后的殖民剥削定义，防止旧覆盖残留。新局和同版读档仍需观察法律列表、AI 选择、属国强加与新设殖民政府。对 229 国的法律保留警告，预期仍有 21 项科技例外和 16 项委员会共和制条件提示。
+`check_opening_rebalance.py` 逐国核对 5,378 项显式法律及其激活顺序、四国与松散政权的邻接、首府旧世界和新世界分区，以及两部开局殖民法的机构、解锁科技和迁徙修正。检查还会对比加载本包前后的殖民剥削定义，防止旧覆盖残留。新局和同版读档仍需观察法律列表、AI 选择、属国强加与新设殖民政府。对 229 国的法律保留警告，预期仍有 21 项科技例外和 16 项委员会共和制条件提示。
 
 - AI 优先首都区域、正在发展的殖民地和已有本国或附属国存在的区域。
 - 相邻区域不获得额外倍率，但不会受到无落脚点远洋区域的 3% 惩罚。

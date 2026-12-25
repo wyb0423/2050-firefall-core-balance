@@ -466,7 +466,8 @@ def resettle(world, defs, active):
         lands = world.lands[state]
         for old in lands:
             world.pops[state, tag].update(world.pops.pop((state, old)))
-            assert not world.buildings.pop((state, old), [])
+            old_buildings = world.buildings.pop((state, old), [])
+            assert not old_buildings, (state, old)
         world.lands[state] = {tag: set.union(*lands.values())}
         if french:
             donors = {(paris, spec.PARIS)}
@@ -593,7 +594,8 @@ def compile_opening(args):
     assert owners in ({"STATE_SOUTH_CAMEROON"}, {"STATE_SOUTH_CAMEROON", "STATE_NORTH_ANGOLA"}), owners
     assert clash in world.lands["STATE_SOUTH_CAMEROON"]["N53"]
     assert not geo.edges[clash] & (geo.provinces["STATE_NORTH_ANGOLA"] | geo.provinces["STATE_SOUTH_CAMEROON"])
-    assert world.lands["STATE_NORTH_ANGOLA"].pop("M63") == {clash}
+    duplicate = world.lands["STATE_NORTH_ANGOLA"].pop("M63")
+    assert duplicate == {clash}, duplicate
     world.pops["STATE_NORTH_ANGOLA", "M62"].update(world.pops.pop(("STATE_NORTH_ANGOLA", "M63")))
     sparse = setup_sparse(world)
     world.homelands["STATE_PALESTINE"].append("arab")
@@ -694,7 +696,8 @@ def main():
         dest = ROOT / path
         matches = dest.is_file() and dest.read_bytes().replace(b"\r\n", b"\n") == data.replace(b"\r\n", b"\n")
         if args.check:
-            assert matches, f"regenerate {path}"
+            if not matches:
+                raise AssertionError(f"regenerate {path}")
         elif not matches:
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(data)
