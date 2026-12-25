@@ -1,6 +1,9 @@
-# Restore the Victoria 3 1.15.3 values changed by Real-World Resources
-# and its Tech & Res compatibility patch.
 NPops = {
+	# Keep secondary destinations with at least half the best candidate's pull.
+	MARKET_MIGRATION_STATE_ATTRACTION_FRACTION = 0.5
+
+	# Restore the Victoria 3 1.15.3 values changed by Real-World Resources
+	# and its Tech & Res compatibility patch.
 	MIGRATION_MAX_PER_STATE_BASE = 500
 	MIGRATION_MAX_PER_STATE_INFRASTRUCTURE = 5
 	CULTURAL_COMMUNITY_MAX_PER_MONTH_CHANCE = 0.04

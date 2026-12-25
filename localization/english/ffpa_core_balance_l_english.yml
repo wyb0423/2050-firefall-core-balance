@@ -5,6 +5,8 @@
  ffpa_postwar_birth_recovery_desc: "#lore Families scattered by the war are coming home. Neighbours have helped one another repair their houses, and children are playing in the courtyards again.#!"
  ffpa_postwar_reconstruction: "Postwar Reconstruction"
  ffpa_postwar_reconstruction_desc: "#lore Crews can lay track on old rail beds and restore water service by repairing sections of the existing mains. Reusing these works saves time and materials. The gains in construction efficiency and the savings on materials decline at a steady rate to zero over ten years.#!"
+ ffpa_enclave_migration_quota: "Enclave Migration Quotas"
+ ffpa_enclave_migration_quota_desc: "#lore The registry checks the housing rolls and water supply before issuing settlement permits. Families leaving the enclave must also register their departure.#!"
  ffpa_double_innovation_cap: "Postwar Research Mobilization"
  ffpa_double_innovation_cap_desc: "#lore Surviving pre-war archives, salvaged laboratories, and reconstituted technical faculties hold an immense backlog of recoverable knowledge. Drawing on that inheritance, the state can channel twice the ordinary volume of research investment into workable breakthroughs.#!"
  ffpa_double_technology_spread: "Recovered Knowledge Diffusion"

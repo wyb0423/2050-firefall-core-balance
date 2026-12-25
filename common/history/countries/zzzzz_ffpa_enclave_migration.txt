@@ -1,0 +1,15 @@
+﻿COUNTRIES = {
+	c:WAK ?= { add_modifier = { name = ffpa_enclave_migration_quota } }
+	c:WFI ?= { add_modifier = { name = ffpa_enclave_migration_quota } }
+	c:WGL ?= { add_modifier = { name = ffpa_enclave_migration_quota } }
+	c:WHY ?= { add_modifier = { name = ffpa_enclave_migration_quota } }
+	c:WIS ?= { add_modifier = { name = ffpa_enclave_migration_quota } }
+	c:WMG ?= { add_modifier = { name = ffpa_enclave_migration_quota } }
+	c:WMN ?= { add_modifier = { name = ffpa_enclave_migration_quota } }
+	c:WNZ ?= { add_modifier = { name = ffpa_enclave_migration_quota } }
+	c:WPT ?= { add_modifier = { name = ffpa_enclave_migration_quota } }
+	c:WPX ?= { add_modifier = { name = ffpa_enclave_migration_quota } }
+	c:WTS ?= { add_modifier = { name = ffpa_enclave_migration_quota } }
+	c:WUY ?= { add_modifier = { name = ffpa_enclave_migration_quota } }
+	c:WWA ?= { add_modifier = { name = ffpa_enclave_migration_quota } }
+}

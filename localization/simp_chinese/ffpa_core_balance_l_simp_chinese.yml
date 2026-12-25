@@ -5,6 +5,8 @@
  ffpa_postwar_birth_recovery_desc: "#lore 战时失散的亲人陆续回乡。几户人家合力修好了老屋，院子里又有了孩子的笑声。#!"
  ffpa_postwar_reconstruction: "战后重建"
  ffpa_postwar_reconstruction_desc: "#lore 旧路基还能铺轨，地下的管网也有不少地段只须修补就能通水。沿用这些设施，工程队能省下不少工时和建材。重建带来的建造效率和成本优势将在十年内线性减至零。#!"
+ ffpa_enclave_migration_quota: "飞地迁徙配额"
+ ffpa_enclave_migration_quota_desc: "#lore 登记处核过空屋名册和供水余量，才会签发定居许可。举家迁出的居民也要提前登记。#!"
  ffpa_double_innovation_cap: "战后研发动员"
  ffpa_double_innovation_cap_desc: "#lore 幸存的战前档案、残存实验室与重整后的大学系所，为当代学者留下一座亟待重新破译的知识宝库。相较常规演进时代，国家能够将双倍规模的学术与工程投入转化为切实可用的技术突破。#!"
  ffpa_double_technology_spread: "旧世界知识扩散"

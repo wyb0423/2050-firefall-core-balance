@@ -146,6 +146,8 @@ python3 scripts/check_postwar.py --game-root GAME --techres-root TECHRES --firef
 
 两档舰队补贴均含海军物资花费 −25%，与税收补贴一起在 100 年内衰减。海军机构每级满员提供 1,000 水兵上限，各国至少覆盖满编需求的 1.45 倍。现有 `ffpa-building-pruning` 私营与政府清理清单均未列入海军机构。实际招聘、补给、舰队生成及后续 AI 调整仍需新局观察。
 
+新局中，包括内陆蒙古在内的 13 个飞地各获得一次「飞地迁徙配额」（`ffpa_enclave_migration_quota`）。所属州的迁入和迁出配额均修正 −50%，全国大规模移民吸引力修正 −50%。实际流量还取决于来源人口、岗位、法律等条件。[授予名单](common/history/countries/zzzzz_ffpa_enclave_migration.txt)由 `scripts/opening_spec.py` 的 `SURVIVORS` 生成。[国家修正](common/static_modifiers/ffpa_modifiers.txt)独立于补贴和霍巴特协约，无期限、无衰减，已有战役不会补发。
+
 ### 生成与验证
 
 从 Mod 根目录执行以下命令。GAME、TECHRES、FIREFALL、COMPAT 替换为安装目录，LOAD_ORDER 为启动器的 content_load.json。地图生成与检查优先使用 NumPy 与 Pillow，缺少依赖时自动用 Python 标准库读取非交错 8 位 RGB PNG。开局检查按 Mod ID 将当前检出目录放入播放集中本包的位置，保留后续覆盖顺序。
@@ -281,6 +283,7 @@ Core Balance 分配开局殖民法。13 个飞地和 4 个海岛城邦使用殖�
 
 ## 通用平衡
 
+- 市场迁移的候选州吸引力门槛从最高候选州的 75% 降至 50%。同一市场内其他国家的州也受影响。文化社区、最低吸引力差和迁移配额仍参与筛选与分配。这项门槛不参与大规模移民选国。
 - 移民沿用原版 1.15.3 的五项全局参数，覆盖真实资源及其 Tech & Res 兼容包的改动。每州每周基础迁移上限为 500 人，每点基础设施增加 5 人。市场迁移每点吸引力差对应 5 人，每 10 万人口再加 1 人。文化社区每月生成概率上限为 4%。矿产飞地移民倾斜仍由兼容包的游戏规则控制。
 - 2050 年新开局时，有领土的松散政权获得「战后生育潮」，出生率 +50%。其他有领土的国家获得「战后人口恢复」，出生率、文化同化速度和宗教皈依速度各 +50%。两项修正均在 50 年内线性衰减，至 2100 年归零。已有存档不会补发「战后生育潮」。
 - 非松散政权在开局时还获得「战后重建」，建造效率 +50%，建造商品花费 −50%，两项效果在 10 年内线性衰减至零。
@@ -319,7 +322,7 @@ Core Balance 分配开局殖民法。13 个飞地和 4 个海岛城邦使用殖�
 - 资源/工业战略的 `weight`、`building_group_weights` 与默认战略的 `wanted_construction_output`
 - `kai_has_high_supply` 与九项 `NAI` 经济、机构与 PM define
 - `NDiplomacy`
-- [五项 `NPops` 移民参数](common/defines/zzzz_ffpa_migration_defines.txt)，与原版 `common/defines/00_defines.txt` 逐项比较
+- [六项 `NPops` 移民参数](common/defines/zzzz_ffpa_migration_defines.txt)。开局检查对照原版 `common/defines/00_defines.txt`，仅允许 `MARKET_MIGRATION_STATE_ATTRACTION_FRACTION` 改为 0.5，并核对 13 国的常驻修正
 - 七个 `institution_*` 顶层定义
 - 七个贸易中心 PM 注入
 

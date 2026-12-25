@@ -16,6 +16,13 @@ ffpa_postwar_reconstruction = {
 	country_construction_goods_cost_mult = -0.5
 }
 
+# The quota affects both directions. Target selection is specific to mass migration.
+ffpa_enclave_migration_quota = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_migration_quota_mult = -0.5
+	country_mass_migration_attraction_mult = -0.5
+}
+
 # Applied with a stored dynamic multiplier equal to the country's complete
 # unmodified maximum Innovation Investment. Adding that amount makes the final
 # cap exactly twice the original cap.

@@ -9,7 +9,8 @@ import struct
 import opening_spec as spec
 from check_opening_politics import check_institutions, check_profiles, check_relations, check_resettlement
 from opening_politics import CLINICS, DIPLOMACY, ISLAND_HISTORY, LAWS, PRINCIPAL
-from generate_opening_rebalance import COUNTRY_DEFS, FORMATIONS, OBJECTIVES, arguments, connected
+from generate_opening_rebalance import (COUNTRY_DEFS, ENCLAVE_MIGRATION, FORMATIONS, OBJECTIVES,
+                                        arguments, connected)
 from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, EXTRACTION, FARMS, FISH,
                              INDUSTRY, LOG, SCALE, SHIPYARD, SUPPLY, SUPPLY_PM, TRADE, TRADE_PM,
                              WATER, ResourceLimits, economy_roots, land_shares, level, naval_inputs,
@@ -20,6 +21,7 @@ from pdx_script import ROOT, entries, mapping, merged, parse
 
 SUBSIDY = "ffpa_enclave_fleet_subsidy_"
 FLEET_NAME = "ffpa_enclave_fleet_"
+ENCLAVE_QUOTA = "ffpa_enclave_migration_quota"
 
 
 def check_localization(tags, firefall, active):
@@ -60,6 +62,7 @@ def check_localization(tags, firefall, active):
     assert collections[0] == collections[1]
     assert tags | {t + "_ADJ" for t in tags} <= collections[0]
     assert {SUBSIDY + "major", SUBSIDY + "mid"} | {FLEET_NAME + t for t in spec.FLEET_REGIONS} <= collections[0]
+    assert {ENCLAVE_QUOTA, ENCLAVE_QUOTA + "_desc"} <= collections[0]
     return len(collections[0])
 
 
@@ -135,7 +138,8 @@ def check_playset(args, roots, new, active):
               for r in after_firefall]
     assert not any("common/scripted_effects" in paths for paths in resets[1:])
     assert ROOT / LAWS in layered_files(roots, "common/scripted_effects")
-    required = [COUNTRY_DEFS, COUNTRY_HISTORY, CLINICS, ISLAND_HISTORY, DIPLOMACY, Path(SPARSE_FILE), OBJECTIVES, FORMATIONS,
+    required = [COUNTRY_DEFS, COUNTRY_HISTORY, ENCLAVE_MIGRATION, CLINICS, ISLAND_HISTORY, DIPLOMACY,
+                Path(SPARSE_FILE), OBJECTIVES, FORMATIONS,
                 Path("common/history/buildings") / COMPENSATION, Path("common/history/pops") / COMPENSATION]
     required.extend(history_path(kind) for kind in ("states", "pops", "buildings"))
     for directory in sorted({path.parent.as_posix() for path in required}):
@@ -496,6 +500,36 @@ def check_enclave_assets(roots):
         assert fields == dict(country_tax_income_add=income, country_navy_goods_cost_mult="-0.25")
 
 
+def check_migration(roots, history_layers):
+    # The destination threshold is the only deliberate departure from vanilla.
+    def migration_values(layers):
+        return {key: value for path in layered_files(layers, "common/defines")
+                for group, _, body in entries(parse(path)) if group == "NPops"
+                for key, _, value in entries(body) if "MIGRA" in key or "CULTURAL_COMMUNITY" in key}
+
+    expected = migration_values(roots[:1])
+    assert expected["MARKET_MIGRATION_STATE_ATTRACTION_FRACTION"] == "0.75"
+    expected["MARKET_MIGRATION_STATE_ATTRACTION_FRACTION"] = "0.5"
+    actual = migration_values(roots)
+    assert actual == expected, actual.items() ^ expected.items()
+
+    modifier = merged(roots, "static_modifiers", {ENCLAVE_QUOTA})[ENCLAVE_QUOTA]
+    assert (roots[0] / modifier["icon"]).is_file()
+    assert modifier["state_migration_quota_mult"] == "-0.5"
+    assert modifier["country_mass_migration_attraction_mult"] == "-0.5"
+    grants = Counter()
+    for path in layered_files(history_layers, "common/history/countries"):
+        for country, op, body in entries(mapping(parse(path))["COUNTRIES"]):
+            for key, _, value in entries(body):
+                if key == "add_modifier" and ENCLAVE_QUOTA in value:
+                    assert path == ROOT / ENCLAVE_MIGRATION and op == "?=", (path, country)
+                    assert value == ["name", "=", ENCLAVE_QUOTA], (country, value)
+                    grants[country] += 1
+    assert grants == Counter("c:" + tag for tag in spec.SURVIVORS), grants
+    print(f"PASS {len(actual)} migration and community defines, 50% destination threshold; "
+          f"{len(grants)} permanent enclave quotas, no other recipients")
+
+
 def check_naval_buildings(world, defs, roots, limits):
     facilities = defaultdict(dict)
     for (s, tag), rows in world.buildings.items():
@@ -723,6 +757,7 @@ def main():
     check_relations(history_layers, active)
     check_enclave_land(world, base, defs, geo, population, roots[roots.index(firefall):])
     check_enclave_assets(roots)
+    check_migration(roots, history_layers)
     check_fleets(world, defs, geo, roots, limits, histories)
     check_economy(world, base, defs, active, geo, limits, roots)
     if args.load_order:

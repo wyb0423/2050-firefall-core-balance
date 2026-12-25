@@ -20,6 +20,7 @@ from pdx_script import ROOT, entries, mapping, parse
 COUNTRY_DEFS = Path("common/country_definitions/zzzz_ffpa_opening_countries.txt")
 OBJECTIVES = Path("common/objectives/tff_objectives.txt")
 FORMATIONS = Path("common/history/military_formations/zzzz_ffpa_enclave_fleets.txt")
+ENCLAVE_MIGRATION = Path("common/history/countries/zzzzz_ffpa_enclave_migration.txt")
 
 
 def bind_opening_art(source):
@@ -626,6 +627,10 @@ def compile_opening(args):
     country_history = "COUNTRIES = {\n" + "".join(history) + enclave_history + "}\n"
     files = political_files(roots, ff, world, defs, geo, active, country_history)
     files[COUNTRY_HISTORY] = country_history.encode()
+    # All enclaves, including landlocked WMN. Keep this grant independent of fleet subsidies.
+    quotas = [f"\tc:{tag} ?= {{ add_modifier = {{ name = ffpa_enclave_migration_quota }} }}"
+              for tag in sorted(spec.SURVIVORS)]
+    files[ENCLAVE_MIGRATION] = "\n".join(["COUNTRIES = {", *quotas, "}", ""]).encode("utf-8-sig")
     limits = ResourceLimits(roots, ff.resolve(), active, files)
     seed_economy(world, defs, geo, sparse, limits)
     add_production(world, limits)
