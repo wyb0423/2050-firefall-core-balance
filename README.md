@@ -256,11 +256,11 @@ python3 -m unittest discover -s scripts -p 'test_core_icons.py'
 
 ## 殖民塑形
 
-[殖民剥削覆盖](common/laws/zzzz_ffpa_colonial_exploitation.txt)以 Firefall 的 `ztr_un_updated_colonial_affairs.txt` 为基准。沿用原 ID、机构、科技、冲突法和修正，关闭法律显示、正常立法、AI 选择与外交强加。保留其他脚本对法律的查询，不向存档定期写入法律。
+Core Balance 分配开局殖民法。13 个飞地和 4 个海岛城邦使用殖民安置，其余 212 个认可政权使用边疆殖民。AI 地区评分保留对上游殖民剥削的查询。
 
-完整播放集中，Flavor Pack 生成的 `colonial_administration_events.1` 的 a、b、e 选项与世界观适配的 `on_country_released_as_company_subject` 均直接授予殖民安置。故土拓殖仍接管殖民安置和边疆殖民。启停相关 Mod 或更新上游后，应检查这四处授法和最终法律定义。独立启用 Core Balance 时，外部事件的直接授法不受本包控制。
+故土拓殖统一控制殖民剥削的显示、立法、AI 选择、外交强加和四处授法。停用故土拓殖后沿用 Firefall 的法律及基础兼容包 1.1.x 的默认授法，开局分配保持不变。手动覆盖安装时清除本包旧文件 `common/laws/zzzz_ffpa_colonial_exploitation.txt`，以免关闭故土拓殖后仍然隐藏该法。
 
-`check_opening_rebalance.py` 核对 5,378 项显式法律、四国与松散政权的邻接、首府旧世界和新世界分区以及殖民剥削覆盖。新局和同版读档仍需观察法律列表、AI 选择、属国强加与新设殖民政府。对 229 国的法律保留警告，预期仍有 21 项科技例外和 16 项委员会共和制条件提示。
+`check_opening_rebalance.py` 核对 5,378 项显式法律、四国与松散政权的邻接、首府旧世界和新世界分区，以及两部开局殖民法的机构、解锁科技和迁徙修正。检查还会对比加载本包前后的殖民剥削定义，防止旧覆盖残留。新局和同版读档仍需观察法律列表、AI 选择、属国强加与新设殖民政府。对 229 国的法律保留警告，预期仍有 21 项科技例外和 16 项委员会共和制条件提示。
 
 - AI 优先首都区域、正在发展的殖民地和已有本国或附属国存在的区域。
 - 相邻区域不获得额外倍率，但不会受到无落脚点远洋区域的 3% 惩罚。

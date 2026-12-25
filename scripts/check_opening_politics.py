@@ -137,15 +137,12 @@ def check_transitions(choices, world):
     print("PASS P1 baseline restored from P2: 95 single-law changes, 5 regimes + 90 cities, 104818025 people")
 
 
-def check_colonial_policy(roots, db):
+def check_opening_colonial_laws(roots, db):
+    # Later settlement policies are optional. Core itself must preserve Firefall's law.
     key = "law_colonial_exploitation"
-    upstream = merged(roots[:roots.index(ROOT)], "laws", {key})[key]
-    expected = upstream.copy()
-    for field in ("is_visible", "can_enact", "can_impose", "ai_will_do"):
-        expected[field] = ["always", "=", "no"]
-    for field in ("ai_enact_weight_modifier", "ai_impose_chance"):
-        expected[field] = ["value", "=", "0"]
-    assert db[key] == expected, "Check Colonial Exploitation gates and preserved upstream fields"
+    index = roots.index(ROOT)
+    before = merged(roots[:index], "laws", {key})[key]
+    assert merged(roots[:index + 1], "laws", {key})[key] == before, "Core changed Colonial Exploitation"
     for law in ("law_frontier_colonization", "law_colonial_resettlement"):
         assert db[law]["institution"] == "institution_colonial_affairs"
         assert db[law]["unlocking_technologies"] == ["colonization"]
@@ -154,7 +151,7 @@ def check_colonial_policy(roots, db):
 
 def check_institutions(roots, world, active, coastal, limits, geo, frontiers):
     db = merged(roots, "laws")
-    check_colonial_policy(roots, db)
+    check_opening_colonial_laws(roots, db)
     rows = list(DictReader(read(ROOT / ROSTER).splitlines(), delimiter="\t"))
     assert Counter(row["tag"] for row in rows) == Counter(active)
     capitals = {r["tag"]: r["capital"] for r in rows}
@@ -183,7 +180,7 @@ def check_institutions(roots, world, active, coastal, limits, geo, frontiers):
         if land in {"homesteading", "peasant_proprietorship"}:
             region = "geographic_region_new_world" if land == "homesteading" else "geographic_region_old_world"
             assert "sr:region_" + geo.region[capitals[tag]] in regions[region]["strategic_regions"], (tag, land)
-    print("PASS 5378 laws, four island resettlement starts, capital regions and Colonial Exploitation gates")
+    print("PASS 5378 laws, four island resettlement starts, capital regions and opening colonial institutions")
     for key, expected in (
         ("governance_principles", dict(presidential_republic=99, monarchy=50, theocracy=25,
                                        parliamentary_republic=21, corporate_state=18, council_republic=16)),
