@@ -23,7 +23,7 @@
     resource = {
         type = "building_advancedores_mine"
         discovered_amount = 0
-        undiscovered_amount = 44
+        undiscovered_amount = 49
     }
     resource = {
         type = "building_coal_mine"
@@ -32,8 +32,8 @@
     }
     resource = {
         type = "building_commonores_mine"
-        discovered_amount = 10
-        undiscovered_amount = 194
+        discovered_amount = 30
+        undiscovered_amount = 170
     }
     resource = {
         type = "building_copper_mine"
@@ -59,7 +59,7 @@
     resource = {
         type = "building_natural_gas_rig"
         discovered_amount = 0
-        undiscovered_amount = 279
+        undiscovered_amount = 270
     }
     resource = {
         type = "building_oil_rig"
@@ -69,6 +69,6 @@
     resource = {
         type = "building_rare_earths_mine"
         discovered_amount = 0
-        undiscovered_amount = 25
+        undiscovered_amount = 31
     }
 }

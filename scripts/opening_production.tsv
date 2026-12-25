@@ -223,7 +223,8 @@ ZZZPASTAZACITY	STATE_PASTAZA	building_logging_camp	0	1	pm_simple_forestry	openin
 ZZZPERMMINE	STATE_PERM	building_logging_camp	0	1	pm_simple_forestry	opening
 ZZZPERNAMBUCOPORT	STATE_PERNAMBUCO	building_logging_camp	0	1	pm_simple_forestry	opening
 ZZZPOSENWOOD	STATE_POSEN	building_logging_camp	1	1	pm_simple_forestry	opening
-ZZZQUEBECWOOD	STATE_QUEBEC	building_wheat_farm	0	2	pm_simple_farming	opening
+ZZZQUEBECWOOD	STATE_QUEBEC	building_commonores_mine	0	1	pm_picks_and_shovels_building_commonores_mine	opening
+ZZZQUEBECWOOD	STATE_QUEBEC	building_wheat_farm	0	1	pm_simple_farming	opening
 ZZZQUEENSLAND	STATE_QUEENSLAND	building_shipyard	0	1	pm_basic_shipbuilding	opening
 ZZZQUEENSLAND	STATE_QUEENSLAND	building_logging_camp	0	1	pm_simple_forestry	opening
 ZZZQUETTACITY	STATE_QUETTA	building_wheat_farm	0	1	pm_simple_farming	opening

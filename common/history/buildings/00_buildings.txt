@@ -12872,11 +12872,22 @@ BUILDINGS = {
 				reserves = 1
 			}
 			create_building = {
+				building = "building_commonores_mine"
+				add_ownership = {
+					country = {
+						country = "c:ZZZQUEBECWOOD"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_commonores_mine" }
+			}
+			create_building = {
 				building = "building_wheat_farm"
 				add_ownership = {
 					country = {
 						country = "c:ZZZQUEBECWOOD"
-						levels = 2
+						levels = 1
 					}
 				}
 				reserves = 1

@@ -282,7 +282,7 @@ def check_production(world, defs, active, geo, limits, roots):
     assert retuned == {("STATE_URGA", "WMN"), ("STATE_ULIASTAI", "WMN")}
     assert future == {"building_steel_mill": 4, "building_alloys_plant": 2, "building_chemical_plant": 6,
                       "building_explosives_factory": 6, "building_glassworks": 6}, future
-    assert sum(additions[b] for b in EXTRACTION) == 233 and sum(additions[b] for b in FARMS) == 25
+    assert sum(additions[b] for b in EXTRACTION) == 234 and sum(additions[b] for b in FARMS) == 24
     assert sum(additions[b] for b in RESOURCES) == 226
     assert sum(industry.values()) == 97 and sum(industry[t] for t in spec.SURVIVORS) == 42
     assert spec.SURVIVORS <= industry.keys()
@@ -290,7 +290,7 @@ def check_production(world, defs, active, geo, limits, roots):
     for tag in active:
         assert industry[tag] <= (7 if tag in spec.SURVIVORS else 3), tag
     check_production_capacity(world, geo, limits, plan, sites, primary)
-    print(f"PASS {len(capitals)} capital supplies and annual fallback; +233 extraction, +25 agriculture, "
+    print(f"PASS {len(capitals)} capital supplies and annual fallback; +234 extraction, +24 agriculture, "
           "+97 industry (42 enclave, 55 other, including 24 for later upgrades)")
     return plan
 
@@ -322,10 +322,15 @@ def check_production_capacity(world, geo, limits, plan, sites, primary):
                 agriculture.add(tag)
             if WATER in changes:
                 water.add(tag)
+            if tag == "ZZZQUEBECWOOD":
+                # Val-d'Or can now mine one level before falling back to wheat.
+                assert levels["building_commonores_mine"] == levels["building_wheat_farm"] == 1, plot
+                assert all(levels[b] == cap for b, cap in caps.items() if b != WATER), plot
             if tag in {"ZZZEGYPTIANDESERTMINE", "ZZZKOLYMACITY"}:
                 assert arable == 0 and caps[WATER] == int(tag == "ZZZEGYPTIANDESERTMINE"), plot
     assert len(agriculture) == 18 and water == {"ZZZEGYPTIANDESERTMINE"}
-    assert population.keys() - alternatives == agriculture | water | {"ZZZKOLYMACITY"}
+    assert agriculture & alternatives == {"ZZZQUEBECWOOD"}
+    assert population.keys() - alternatives == (agriculture - {"ZZZQUEBECWOOD"}) | water | {"ZZZKOLYMACITY"}
     for tag, pop in population.items():
         assert primary[tag] <= population_target(pop), (tag, pop, primary[tag])
 
