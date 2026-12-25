@@ -12,16 +12,14 @@
 
 推荐完整加载顺序：
 
-1. `[1.15] Tech & Res`
-2. `Auto-Apply PMs`
-3. `Auto-Apply Automation PMs`
-4. `2050: The Fire Falls`
-5. `2050 Firefall — Victoria 3 1.15 Compatibility`
-6. `2050 Firefall — Core Balance Adapter`
-7. `FFPA — Low-Workforce Building Pruning`
-8. `FFPA — Building Pruning: Tech & Res Compatibility`
-9. `FFPA — Tech & Res Auto PM Adapter`
-10. `FFPA — Firefall Flavor Pack`
+1. `[1.15] Tech & Res` → `Explorable Real-World Resources` → `Tech&Res-真实资源兼容包`
+2. `Community Mod Framework`
+3. `Auto-Apply PMs` → `Auto-Apply Automation PMs`（使用自动 PM 适配器时）
+4. `2050: The Fire Falls` → `2050 Firefall — Victoria 3 1.15 Compatibility`
+5. `2050 Firefall — Core Balance Adapter`
+6. `FFPA — Low-Workforce Building Pruning` → `FFPA — Building Pruning: Tech & Res Compatibility`
+7. `FFPA — Tech & Res Auto PM Adapter` → `FFPA — Cultural Settlement System`
+8. `FFPA — Firefall Flavor Pack` → `FFPA — Tech & Res Firefall Setting Adapter`
 
 本 Mod 本身不依赖两个 Auto-Apply Mod 或 FFPA Firefall Flavor Pack。将本 Mod 放在 Firefall 与 Tech & Res 之后，是为了让覆盖和注入针对完整上游数据库生效。
 

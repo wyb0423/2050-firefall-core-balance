@@ -161,6 +161,28 @@ def routed_laws(body, tag, profiles):
     return selected[0]
 
 
+def expand_opening_effect(body, profiles, params=None):
+    """Expand nested ffpa_opening_* helpers and $PARAM$ substitutions flat."""
+    params = params or {}
+    out = []
+    for cmd, op, arg in entries(body):
+        if isinstance(arg, str):
+            for k, v in params.items():
+                arg = arg.replace(f"${k}$", v)
+        if cmd in profiles and cmd.startswith("ffpa_opening_"):
+            sub_params = {}
+            if isinstance(arg, list):
+                for pk, pop, pv in entries(arg):
+                    assert pop == "=" and isinstance(pv, str), (cmd, pk, pv)
+                    sub_params[pk] = pv
+            else:
+                assert arg == "yes", (cmd, arg)
+            out.extend(expand_opening_effect(profiles[cmd], profiles, sub_params))
+        else:
+            out.append((cmd, op, arg))
+    return out
+
+
 def country_start(roots, firefall, active, generated):
     """Replay the Firefall profiles and explicit grants in visible country histories."""
     profiles = {}
@@ -210,7 +232,7 @@ def country_start(roots, firefall, active, generated):
             for effect, _, value in entries(body):
                 if effect in profiles:
                     assert value == "yes", (tag, effect, value)
-                    commands = entries(routed_laws(profiles[effect], tag, profiles))
+                    commands = expand_opening_effect(routed_laws(profiles[effect], tag, profiles), profiles)
                 else:
                     commands = [(effect, "=", value)]
                 for command, _, arg in commands:
