@@ -501,7 +501,7 @@ def check_enclave_assets(roots):
 
 
 def check_migration(roots, history_layers):
-    # The destination threshold is the only deliberate departure from vanilla.
+    # Only the destination threshold and the unemployment deduction differ from vanilla.
     def migration_values(layers):
         return {key: value for path in layered_files(layers, "common/defines")
                 for group, _, body in entries(parse(path)) if group == "NPops"
@@ -509,7 +509,9 @@ def check_migration(roots, history_layers):
 
     expected = migration_values(roots[:1])
     assert expected["MARKET_MIGRATION_STATE_ATTRACTION_FRACTION"] == "0.75"
+    assert expected["MIGRATION_MAX_PER_STATE_UNEMPLOYMENT_TARGET_FRACTION"] == "0.05"
     expected["MARKET_MIGRATION_STATE_ATTRACTION_FRACTION"] = "0.5"
+    expected["MIGRATION_MAX_PER_STATE_UNEMPLOYMENT_TARGET_FRACTION"] = "0.1"
     actual = migration_values(roots)
     assert actual == expected, actual.items() ^ expected.items()
 
@@ -526,7 +528,8 @@ def check_migration(roots, history_layers):
                     assert value == ["name", "=", ENCLAVE_QUOTA], (country, value)
                     grants[country] += 1
     assert grants == Counter("c:" + tag for tag in spec.SURVIVORS), grants
-    print(f"PASS {len(actual)} migration and community defines, 50% destination threshold; "
+    print(f"PASS {len(actual)} migration and community defines, 50% destination threshold, "
+          "1 fewer weekly arrival per 10 unemployed workers, "
           f"{len(grants)} permanent enclave quotas, no other recipients")
 
 

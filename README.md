@@ -284,6 +284,7 @@ Core Balance 分配开局殖民法。13 个飞地和 4 个海岛城邦使用殖�
 ## 通用平衡
 
 - 市场迁移的候选州吸引力门槛从最高候选州的 75% 降至 50%。同一市场内其他国家的州也受影响。文化社区、最低吸引力差和迁移配额仍参与筛选与分配。这项门槛不参与大规模移民选国。
+- 目的州每有 10 名失业劳动力，每周迁入上限就扣减 1 人，原版为每 20 名扣减 1 人。上限最低为零，扣减后再应用大规模移民倍率和州迁徙配额修正。迁出系数保持原版 0.05。
 - 移民沿用原版 1.15.3 的五项全局参数，覆盖真实资源及其 Tech & Res 兼容包的改动。每州每周基础迁移上限为 500 人，每点基础设施增加 5 人。市场迁移每点吸引力差对应 5 人，每 10 万人口再加 1 人。文化社区每月生成概率上限为 4%。矿产飞地移民倾斜仍由兼容包的游戏规则控制。
 - 2050 年新开局时，有领土的松散政权获得「战后生育潮」，出生率 +50%。其他有领土的国家获得「战后人口恢复」，出生率、文化同化速度和宗教皈依速度各 +50%。两项修正均在 50 年内线性衰减，至 2100 年归零。已有存档不会补发「战后生育潮」。
 - 非松散政权在开局时还获得「战后重建」，建造效率 +50%，建造商品花费 −50%，两项效果在 10 年内线性衰减至零。
@@ -322,7 +323,7 @@ Core Balance 分配开局殖民法。13 个飞地和 4 个海岛城邦使用殖�
 - 资源/工业战略的 `weight`、`building_group_weights` 与默认战略的 `wanted_construction_output`
 - `kai_has_high_supply` 与九项 `NAI` 经济、机构与 PM define
 - `NDiplomacy`
-- [六项 `NPops` 移民参数](common/defines/zzzz_ffpa_migration_defines.txt)。开局检查对照原版 `common/defines/00_defines.txt`，仅允许 `MARKET_MIGRATION_STATE_ATTRACTION_FRACTION` 改为 0.5，并核对 13 国的常驻修正
+- [七项 `NPops` 移民参数](common/defines/zzzz_ffpa_migration_defines.txt)。开局检查对照原版 `common/defines/00_defines.txt`，仅允许 `MARKET_MIGRATION_STATE_ATTRACTION_FRACTION` 改为 0.5、`MIGRATION_MAX_PER_STATE_UNEMPLOYMENT_TARGET_FRACTION` 改为 0.1，并核对 13 国的常驻修正
 - 七个 `institution_*` 顶层定义
 - 七个贸易中心 PM 注入
 
