@@ -47,6 +47,22 @@ BUILDINGS = {
 				reserves = 1
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
+			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
+				building = "building_rye_farm"
+				add_ownership = {
+					country = {
+						country = "c:ZZZAKMOLINSKWOOD"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" }
+			}
 		}
 	}
 
@@ -110,7 +126,23 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
+				add_ownership = {
+					country = {
+						country = "c:WAK"
+						levels = 4
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_motor_industry"
 				add_ownership = {
 					country = {
 						country = "c:WAK"
@@ -118,6 +150,18 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_steam_engines" }
+			}
+			create_building = {
+				building = "building_steel_mill"
+				add_ownership = {
+					country = {
+						country = "c:WAK"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_blister_steel_process" }
 			}
 		}
 	}
@@ -170,14 +214,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZALBERTAMINE"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -241,6 +291,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -255,10 +310,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZALEPPO"
+						levels = 4
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:ZZZALEPPO"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_bakery" }
 			}
 		}
 	}
@@ -322,6 +389,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -346,10 +418,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZALGIERSFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -402,14 +475,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZALTAIFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -462,14 +541,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZALTOPARAGUAYWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -533,6 +618,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -541,6 +631,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZALRIFCITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -593,14 +694,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZAMURWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -664,14 +771,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZANNAMFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -734,14 +847,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZANTIOQUIACITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -785,10 +904,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:WPT"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -851,14 +971,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZARMENIACITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -922,6 +1048,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -940,6 +1071,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZATTICAPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -1003,14 +1145,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZAZORESFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -1073,6 +1221,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -1087,10 +1240,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZBADENCITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -1154,14 +1308,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZBAHIAPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -1235,14 +1395,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZBALEARICISLANDSPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -1316,6 +1482,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -1330,10 +1501,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZBANGKOKFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -1344,6 +1516,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZBANGKOKFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -1396,6 +1579,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -1410,10 +1598,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZBAVARIACITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -1477,6 +1666,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
@@ -1485,6 +1679,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_whaling_station"
+				add_ownership = {
+					country = {
+						country = "c:ZZZBERMUDACITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_whaling" }
 			}
 		}
 	}
@@ -1537,6 +1742,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -1561,10 +1771,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZBIHARCITY"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZBIHARCITY"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -1628,6 +1850,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -1636,6 +1863,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_fishing_wharf"
+				add_ownership = {
+					country = {
+						country = "c:ZZZBOLIVARFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -1699,6 +1937,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -1713,10 +1956,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZBOMBAYPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -1727,6 +1971,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZBOMBAYPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -1779,6 +2034,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -1787,6 +2047,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZBOTSWANAFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -1850,14 +2121,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZBRITTANYMINE"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -1931,14 +2208,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZBUENOSAIRES"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -1949,6 +2232,28 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_glassworks"
+				add_ownership = {
+					country = {
+						country = "c:ZZZBUENOSAIRES"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_leaded_glass" }
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZBUENOSAIRES"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -2001,6 +2306,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -2019,6 +2329,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZBUKOVINACITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -2071,6 +2392,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -2095,10 +2421,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZBUNDELKHAND"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZBUNDELKHAND"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -2162,6 +2500,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -2186,10 +2529,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZCELEBESWOOD"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:ZZZCELEBESWOOD"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_bakery" }
 			}
 		}
 	}
@@ -2253,6 +2608,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
@@ -2261,6 +2621,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZCENTRALCUBAFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -2313,6 +2684,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -2331,6 +2707,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZCENTRALPROVINCESCITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -2394,14 +2781,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZCEYLONPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -2452,6 +2845,22 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
+			}
+			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
+				building = "building_livestock_ranch"
+				add_ownership = {
+					country = {
+						country = "c:ZZZCHAD"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_open_air_stockyards" }
 			}
 		}
 	}
@@ -2504,14 +2913,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZCHIANGMAIMINE"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -2564,6 +2979,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -2588,10 +3008,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZCHONGQINGMINE"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -2644,14 +3065,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZCHUVASHIACITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -2704,6 +3131,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -2718,10 +3150,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZCONGOCITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -2785,6 +3218,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -2799,10 +3237,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZCONNECTICUT"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -2866,14 +3305,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZCORSICACITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -2947,6 +3392,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
@@ -2955,6 +3405,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZCOSTARICAWOOD"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -3018,6 +3479,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -3036,6 +3502,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZCROATIAWOOD"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -3088,6 +3565,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -3096,6 +3578,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZCUNDINAMARCACITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -3146,6 +3639,22 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
+			}
+			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
+				building = "building_livestock_ranch"
+				add_ownership = {
+					country = {
+						country = "c:ZZZDEIREZZORCITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_open_air_stockyards" }
 			}
 		}
 	}
@@ -3209,14 +3718,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZDELAWARECITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -3279,14 +3794,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZDELHIFARM"
-						levels = 3
+						levels = 4
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -3339,6 +3860,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -3353,10 +3879,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZDELVIDEK"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -3422,6 +3949,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -3430,6 +3962,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_sulfur_mine"
+				add_ownership = {
+					country = {
+						country = "c:ZZZDIYARBAKIRCITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_sulfur_mine" }
 			}
 		}
 	}
@@ -3515,6 +4058,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -3529,10 +4077,55 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:WPX"
+						levels = 3
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					country = {
+						country = "c:WPX"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_artificial_fertilizers" }
+			}
+			create_building = {
+				building = "building_explosives_factory"
+				add_ownership = {
+					country = {
+						country = "c:WPX"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_leblanc_process" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:WPX"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_bakery" "pm_cannery_fish" }
+			}
+			create_building = {
+				building = "building_steel_mill"
+				add_ownership = {
+					country = {
+						country = "c:WPX"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_blister_steel_process" }
 			}
 		}
 	}
@@ -3585,6 +4178,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -3599,10 +4197,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZEASTERNSERBIA"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -3666,6 +4265,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -3680,10 +4284,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZEASTERNTHRACEWOOD"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZEASTERNTHRACEWOOD"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -3736,14 +4352,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZEASTANGOLA"
-						levels = 3
+						levels = 4
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -3796,6 +4418,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -3810,10 +4437,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZEASTGALICIA"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -3877,14 +4505,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZEASTJAVAPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -3945,6 +4579,22 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
+			}
+			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
+				building = "building_water_plant"
+				add_ownership = {
+					country = {
+						country = "c:ZZZEGYPTIANDESERTMINE"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_hand_pumped_water" }
 			}
 		}
 	}
@@ -4008,14 +4658,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZEMILIAPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -4089,6 +4745,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -4107,6 +4768,28 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZENTREDOUROEMINHOPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZENTREDOUROEMINHOPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -4159,14 +4842,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
 						country = "c:ZZZERITREAFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_iron_mine" }
 			}
 		}
 	}
@@ -4228,6 +4917,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -4236,6 +4930,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZFERGANAFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -4299,14 +5004,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZFEZPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -4402,6 +5113,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -4416,10 +5132,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:WFI"
+						levels = 3
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_steel_mill"
+				add_ownership = {
+					country = {
+						country = "c:WFI"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_blister_steel_process" }
 			}
 		}
 	}
@@ -4483,6 +5211,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -4497,10 +5230,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZFLANDERSPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -4564,6 +5298,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -4578,10 +5317,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZFLORIDACITY"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZFLORIDACITY"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -4645,6 +5396,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -4659,10 +5415,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZFORMOSACITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -4725,6 +5482,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -4739,10 +5501,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZFRANCHECOMTEFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -4806,6 +5569,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
@@ -4814,6 +5582,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZGABONMINE"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -4866,6 +5645,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -4884,6 +5668,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_commonores_mine"
+				add_ownership = {
+					country = {
+						country = "c:ZZZGANSUFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_commonores_mine" }
 			}
 		}
 	}
@@ -4947,6 +5742,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -4961,10 +5761,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZGEORGIA"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -4975,6 +5776,28 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_glassworks"
+				add_ownership = {
+					country = {
+						country = "c:ZZZGEORGIA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_leaded_glass" }
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZGEORGIA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -5027,14 +5850,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZGOIASWOOD"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -5087,6 +5916,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -5101,10 +5935,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZGOLDCOASTWOOD"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -5157,14 +5992,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZGOTALANDWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -5250,6 +6091,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -5264,10 +6110,33 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:WGL"
-						levels = 2
+						levels = 5
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_alloys_plant"
+				add_ownership = {
+					country = {
+						country = "c:WGL"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_smelting_process" }
+			}
+			create_building = {
+				building = "building_steel_mill"
+				add_ownership = {
+					country = {
+						country = "c:WGL"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_blister_steel_process" }
 			}
 		}
 	}
@@ -5331,6 +6200,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -5345,10 +6219,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZGUANGDONGFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -5359,6 +6234,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZGUANGDONGFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -5411,6 +6297,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -5425,10 +6316,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZGUANGXIFARM"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:ZZZGUANGXIFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_bakery" }
 			}
 		}
 	}
@@ -5492,6 +6395,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -5506,10 +6414,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZGUATEMALAPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -5562,6 +6471,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -5576,10 +6490,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZGUINEAWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -5632,6 +6547,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -5656,10 +6576,33 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZGUIZHOUFARM"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:ZZZGUIZHOUFARM"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_bakery" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZGUIZHOUFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -5723,6 +6666,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -5737,10 +6685,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZGUJARATPORT"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -5793,6 +6742,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -5807,10 +6761,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZGUYENNEFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -5874,14 +6829,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZHAITICITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -5892,6 +6853,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZHAITICITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -5977,6 +6949,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -5991,10 +6968,33 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:WHY"
+						levels = 4
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_motor_industry"
+				add_ownership = {
+					country = {
+						country = "c:WHY"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_steam_engines" }
+			}
+			create_building = {
+				building = "building_steel_mill"
+				add_ownership = {
+					country = {
+						country = "c:WHY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_blister_steel_process" }
 			}
 		}
 	}
@@ -6047,6 +7047,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -6061,10 +7066,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZHENANCITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -6117,6 +7123,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -6131,10 +7142,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZHILLPUNJABFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -6187,6 +7199,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -6201,10 +7218,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZHIMALAYASCITY"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -6268,14 +7286,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZHOLLANDPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -6286,6 +7310,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZHOLLANDPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -6349,14 +7384,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZHONDURASPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -6419,6 +7460,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -6437,6 +7483,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZHUNANCITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -6489,6 +7546,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -6503,10 +7565,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZHYDERABADCITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -6559,14 +7622,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZICAFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -6652,6 +7721,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -6666,10 +7740,33 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:WIS"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_motor_industry"
+				add_ownership = {
+					country = {
+						country = "c:WIS"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_steam_engines" }
+			}
+			create_building = {
+				building = "building_steel_mill"
+				add_ownership = {
+					country = {
+						country = "c:WIS"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_blister_steel_process" }
 			}
 		}
 	}
@@ -6722,14 +7819,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZIDAHOWOOD"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -6782,6 +7885,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -6796,10 +7904,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZILLINOISCITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 		region_state:ZZZILLINOISWOOD = {
@@ -6849,6 +7958,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -6863,10 +7977,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZILLINOISWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -6930,6 +8045,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
@@ -6938,6 +8058,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZINDIANOCEANTERRITORY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -6990,14 +8121,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZIOWAFARM"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -7050,14 +8187,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZIRAKAJEMICITY"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -7114,6 +8257,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -7128,10 +8276,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZISFAHANCITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -7184,14 +8333,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZIVORYCOASTCITY"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -7255,6 +8410,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -7269,10 +8429,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZJIANGSUCITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -7325,14 +8486,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZKABULCITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -7385,6 +8552,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -7393,6 +8565,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_wheat_farm"
+				add_ownership = {
+					country = {
+						country = "c:ZZZKALMYKIAFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" }
 			}
 		}
 	}
@@ -7445,14 +8628,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZKAUNASCITY"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -7505,6 +8694,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -7513,6 +8707,28 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_cotton_plantation"
+				add_ownership = {
+					country = {
+						country = "c:ZZZKENYACITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "default_building_cotton_plantation" "default_labour" }
+			}
+			create_building = {
+				building = "building_millet_farm"
+				add_ownership = {
+					country = {
+						country = "c:ZZZKENYACITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" }
 			}
 		}
 	}
@@ -7565,6 +8781,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -7573,6 +8794,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_wheat_farm"
+				add_ownership = {
+					country = {
+						country = "c:ZZZKHORASANCITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" }
 			}
 		}
 	}
@@ -7625,6 +8857,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -7639,10 +8876,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZKIEVWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -7693,6 +8931,11 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
+			}
+			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
 			}
 		}
 	}
@@ -7745,6 +8988,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -7753,6 +9001,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_livestock_ranch"
+				add_ownership = {
+					country = {
+						country = "c:ZZZKORDOFANFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_open_air_stockyards" }
 			}
 		}
 	}
@@ -7805,14 +9064,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZKUBANMINE"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -7876,14 +9141,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZKYOTOPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -7957,14 +9228,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZKYUSHUFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -8042,6 +9319,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -8050,6 +9332,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_fishing_wharf"
+				add_ownership = {
+					country = {
+						country = "c:ZZZLARISTANWOOD"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -8111,6 +9404,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -8119,6 +9417,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZLHASAWOOD"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -8171,6 +9480,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -8179,6 +9493,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZLIBERIAMINE"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -8242,6 +9567,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -8250,6 +9580,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_fishing_wharf"
+				add_ownership = {
+					country = {
+						country = "c:ZZZLIBYAFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -8313,14 +9654,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZLOURENCOMARQUESPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -8394,6 +9741,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -8408,10 +9760,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZLOWEREGYPTFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -8475,14 +9828,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZLOWLANDSPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -8560,14 +9919,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZLUZONMINE"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -8578,6 +9943,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZLUZONMINE"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -8641,6 +10017,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -8665,10 +10046,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZMADRASCITY"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZMADRASCITY"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -8721,6 +10114,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -8735,10 +10133,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZMALWAMINE"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -8795,6 +10194,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -8803,6 +10207,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_livestock_ranch"
+				add_ownership = {
+					country = {
+						country = "c:ZZZMAURITANIACITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_open_air_stockyards" }
 			}
 		}
 	}
@@ -8866,14 +10281,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZMECKLENBURGFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -8936,6 +10357,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -8950,10 +10376,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZMEXICOCITY"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -9017,6 +10444,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -9031,10 +10463,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZMIDLANDSPORT"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZMIDLANDSPORT"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -9098,14 +10542,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZMINDANAOCITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -9158,6 +10608,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -9172,10 +10627,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZMOCAMBIQUEWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -9228,14 +10684,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZMOGILEVCITY"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -9299,14 +10761,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZMUNSTERFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -9369,6 +10837,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -9383,10 +10856,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZMYSOREFARM"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -9448,6 +10922,22 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
+			}
+			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
+				building = "building_livestock_ranch"
+				add_ownership = {
+					country = {
+						country = "c:ZZZNEJDFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_open_air_stockyards" }
 			}
 		}
 	}
@@ -9511,14 +11001,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZNEWHAMPSHIREWOOD"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -9571,6 +11067,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -9589,6 +11090,28 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZNEWMEXICOFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
+			}
+			create_building = {
+				building = "building_copper_mine"
+				add_ownership = {
+					country = {
+						country = "c:ZZZNEWMEXICOFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_copper_mine" }
 			}
 		}
 	}
@@ -9641,6 +11164,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -9655,10 +11183,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZNEWSOUTHWALESMINE"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -9715,6 +11244,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -9729,10 +11263,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZNEWYORKFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -9785,14 +11320,31 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZNIGERIAFARM"
-						levels = 3
+						levels = 4
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:ZZZNIGERIAFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_bakery" }
 			}
 		}
 	}
@@ -9845,6 +11397,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -9859,10 +11416,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZNINGXIAWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -9926,6 +11484,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -9940,10 +11503,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZNORTHANGOLACITY"
-						levels = 1
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -10029,6 +11593,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -10053,10 +11622,88 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:WNZ"
+						levels = 4
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_alloys_plant"
+				add_ownership = {
+					country = {
+						country = "c:WNZ"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_basic_smelting_process" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:WNZ"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_bakery" "pm_cannery_fish" }
+			}
+			create_building = {
+				building = "building_glassworks"
+				add_ownership = {
+					country = {
+						country = "c:WNZ"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_leaded_glass" }
+			}
+			create_building = {
+				building = "building_motor_industry"
+				add_ownership = {
+					country = {
+						country = "c:WNZ"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_steam_engines" }
+			}
+			create_building = {
+				building = "building_steel_mill"
+				add_ownership = {
+					country = {
+						country = "c:WNZ"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_blister_steel_process" }
+			}
+			create_building = {
+				building = "building_textile_mill"
+				add_ownership = {
+					country = {
+						country = "c:WNZ"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_handsewn_clothes" "pm_mechanized_looms" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:WNZ"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -10142,6 +11789,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -10156,10 +11808,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:WMG"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -10170,6 +11823,83 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_alloys_plant"
+				add_ownership = {
+					country = {
+						country = "c:WMG"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_smelting_process" }
+			}
+			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					country = {
+						country = "c:WMG"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_artificial_fertilizers" }
+			}
+			create_building = {
+				building = "building_explosives_factory"
+				add_ownership = {
+					country = {
+						country = "c:WMG"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_leblanc_process" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:WMG"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_bakery" }
+			}
+			create_building = {
+				building = "building_glassworks"
+				add_ownership = {
+					country = {
+						country = "c:WMG"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_leaded_glass" }
+			}
+			create_building = {
+				building = "building_steel_mill"
+				add_ownership = {
+					country = {
+						country = "c:WMG"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_blister_steel_process" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:WMG"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -10233,6 +11963,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -10241,6 +11976,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_fishing_wharf"
+				add_ownership = {
+					country = {
+						country = "c:ZZZOKHOTSKPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -10293,6 +12039,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -10307,10 +12058,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZOLDCASTILEWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -10363,14 +12115,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZOREGONMINE"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -10423,14 +12181,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZOROMIACITY"
-						levels = 3
+						levels = 4
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -10483,6 +12247,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -10491,6 +12260,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZORYOLCITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -10554,14 +12334,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZOULUPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -10614,6 +12400,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -10622,6 +12413,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZPASTAZACITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -10707,6 +12509,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -10721,10 +12528,44 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:WPT"
-						levels = 2
+						levels = 4
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:WPT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_bakery" "pm_cannery_fish" }
+			}
+			create_building = {
+				building = "building_steel_mill"
+				add_ownership = {
+					country = {
+						country = "c:WPT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_blister_steel_process" }
+			}
+			create_building = {
+				building = "building_textile_mill"
+				add_ownership = {
+					country = {
+						country = "c:WPT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_handsewn_clothes" }
 			}
 		}
 	}
@@ -10777,6 +12618,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -10785,6 +12631,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZPERMMINE"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -10848,6 +12705,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
@@ -10856,6 +12718,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZPERNAMBUCOPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -10908,6 +12781,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -10922,10 +12800,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZPOSENWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -10978,6 +12857,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -10986,6 +12870,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_wheat_farm"
+				add_ownership = {
+					country = {
+						country = "c:ZZZQUEBECWOOD"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" }
 			}
 		}
 	}
@@ -11049,6 +12944,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -11077,6 +12977,28 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZQUEENSLAND"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZQUEENSLAND"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -11129,6 +13051,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -11137,6 +13064,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_wheat_farm"
+				add_ownership = {
+					country = {
+						country = "c:ZZZQUETTACITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" }
 			}
 		}
 	}
@@ -11189,6 +13127,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -11197,6 +13140,28 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:ZZZRAJPUTANAWOOD"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_bakery" }
+			}
+			create_building = {
+				building = "building_commonores_mine"
+				add_ownership = {
+					country = {
+						country = "c:ZZZRAJPUTANAWOOD"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_commonores_mine" }
 			}
 		}
 	}
@@ -11249,6 +13214,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -11263,10 +13233,33 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZRHONE"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_glassworks"
+				add_ownership = {
+					country = {
+						country = "c:ZZZRHONE"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_leaded_glass" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZRHONE"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -11330,6 +13323,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
@@ -11338,6 +13336,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZRIOGRANDEDONORTEPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -11390,6 +13399,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -11404,10 +13418,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZRUHRCITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -11460,14 +13475,31 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZRYAZANFARM"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:ZZZRYAZANFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_bakery" }
 			}
 		}
 	}
@@ -11531,6 +13563,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
@@ -11539,6 +13576,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSAKHALINMINE"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -11602,6 +13650,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -11616,10 +13669,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZSANTIAGOWOOD"
+						levels = 3
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSANTIAGOWOOD"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -11683,14 +13748,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZSAOPAULOCITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -11764,6 +13835,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -11782,6 +13858,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_fishing_wharf"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSARDINIAFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -11834,14 +13921,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZSASKATCHEWANCITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -11894,14 +13987,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZSAVOYFARM"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -11954,6 +14053,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -11968,10 +14072,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZSAXONYMINE"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -12035,14 +14140,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZSCHLESWIGHOLSTEINFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -12116,6 +14227,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -12130,10 +14246,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZSENEGALPORT"
-						levels = 2
+						levels = 4
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -12197,6 +14314,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -12221,10 +14343,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZSEOULWOOD"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSEOULWOOD"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -12288,6 +14422,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -12312,10 +14451,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZSHANDONGWOOD"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSHANDONGWOOD"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -12368,6 +14519,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -12392,10 +14548,33 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZSHANXIMINE"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSHANXIMINE"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_bakery" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSHANXIMINE"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -12459,6 +14638,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -12473,10 +14657,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZSHAOZHOUPORT"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -12539,6 +14724,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -12553,10 +14743,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZSICHUANCITY"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSICHUANCITY"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_bakery" }
 			}
 		}
 	}
@@ -12620,14 +14822,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZSIERRALEONECITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -12701,14 +14909,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZSINALOAWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -12772,6 +14986,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -12780,6 +14999,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_cotton_plantation"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSINDHPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "default_building_cotton_plantation" "default_labour" }
 			}
 		}
 	}
@@ -12832,6 +15062,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -12846,10 +15081,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZSLOVAKIAMINE"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -12913,6 +15149,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
@@ -12921,6 +15162,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSOLOMONISLANDSWOOD"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -12973,6 +15225,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -12997,10 +15254,44 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZSOUTHERNMANCHURIA"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSOUTHERNMANCHURIA"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_artificial_fertilizers" }
+			}
+			create_building = {
+				building = "building_explosives_factory"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSOUTHERNMANCHURIA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_leblanc_process" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSOUTHERNMANCHURIA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -13069,6 +15360,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -13083,10 +15379,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZSOUTHCAMEROONWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -13139,14 +15436,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZSOUTHCAROLINAMINE"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -13324,14 +15627,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZSOUTHSUMATRACITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -13394,6 +15703,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -13412,6 +15726,28 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSYRDARYA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSYRDARYA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -13464,6 +15800,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -13478,10 +15819,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZSYRIA"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZSYRIA"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -13549,6 +15902,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
@@ -13557,6 +15915,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZTAHITICITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -13609,14 +15978,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZTANGANYIKAMINE"
-						levels = 3
+						levels = 4
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -13680,6 +16055,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
@@ -13688,6 +16068,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZTARAPACAMINE"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -13740,14 +16131,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZTARTUCITY"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -13833,6 +16230,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -13857,10 +16259,33 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:WTS"
+						levels = 4
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:WTS"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_bakery" "pm_cannery_fish" }
+			}
+			create_building = {
+				building = "building_steel_mill"
+				add_ownership = {
+					country = {
+						country = "c:WTS"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_blister_steel_process" }
 			}
 		}
 	}
@@ -13924,14 +16349,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZTENASSERIMMINE"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -14005,14 +16436,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZTHESSALIAWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -14073,6 +16510,33 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
+			}
+			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
+				building = "building_cotton_plantation"
+				add_ownership = {
+					country = {
+						country = "c:ZZZTIANSHANCITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "default_building_cotton_plantation" "default_labour" }
+			}
+			create_building = {
+				building = "building_wheat_farm"
+				add_ownership = {
+					country = {
+						country = "c:ZZZTIANSHANCITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" }
 			}
 		}
 	}
@@ -14136,14 +16600,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZTRAVANCOREWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -14207,6 +16677,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -14215,6 +16690,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_fishing_wharf"
+				add_ownership = {
+					country = {
+						country = "c:ZZZTRIPOLIPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -14278,6 +16764,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -14292,10 +16783,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZTUNISIAFARM"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZTUNISIAFARM"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -14348,14 +16851,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZTVERFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -14408,14 +16917,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZUBANGISHARIFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -14452,6 +16967,7 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_saw_mills" }
 			}
 		}
 	}
@@ -14515,6 +17031,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -14529,10 +17050,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZUMBRIACITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -14596,6 +17118,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -14614,6 +17141,28 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZUPPERANDALUSIA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZUPPERANDALUSIA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -14677,6 +17226,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -14695,6 +17249,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_lead_mine"
+				add_ownership = {
+					country = {
+						country = "c:ZZZUPPEREGYPTFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_lead_mine" }
 			}
 		}
 	}
@@ -14747,6 +17312,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -14771,10 +17341,44 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZURAL"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					country = {
+						country = "c:ZZZURAL"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_artificial_fertilizers" }
+			}
+			create_building = {
+				building = "building_explosives_factory"
+				add_ownership = {
+					country = {
+						country = "c:ZZZURAL"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_leblanc_process" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZURAL"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -14827,6 +17431,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -14835,6 +17444,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_livestock_ranch"
+				add_ownership = {
+					country = {
+						country = "c:ZZZURALSKFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_open_air_stockyards" }
 			}
 		}
 	}
@@ -14887,6 +17507,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -14895,6 +17520,62 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_saw_mills" }
+			}
+			create_building = {
+				building = "building_livestock_ranch"
+				add_ownership = {
+					country = {
+						country = "c:WMN"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_mechanized_slaughtering" }
+			}
+			create_building = {
+				building = "building_wheat_farm"
+				add_ownership = {
+					country = {
+						country = "c:WMN"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" "pm_steam_threshers" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:WMN"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_bakery" }
+			}
+			create_building = {
+				building = "building_textile_mill"
+				add_ownership = {
+					country = {
+						country = "c:WMN"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_handsewn_clothes" "pm_mechanized_looms" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:WMN"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -14980,6 +17661,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -14994,10 +17680,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:WUY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -15008,6 +17695,39 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_alloys_plant"
+				add_ownership = {
+					country = {
+						country = "c:WUY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_smelting_process" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:WUY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_bakery" }
+			}
+			create_building = {
+				building = "building_steel_mill"
+				add_ownership = {
+					country = {
+						country = "c:WUY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_blister_steel_process" }
 			}
 		}
 	}
@@ -15097,14 +17817,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZVISAYASMINE"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -15115,6 +17841,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZVISAYASMINE"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -15167,14 +17904,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZVRYSTAATWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -15238,6 +17981,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -15256,6 +18004,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZWALESPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -15401,6 +18160,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -15415,13 +18179,25 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:WWA"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
+				add_ownership = {
+					country = {
+						country = "c:WWA"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_alloys_plant"
 				add_ownership = {
 					country = {
 						country = "c:WWA"
@@ -15429,6 +18205,40 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_basic_smelting_process" }
+			}
+			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					country = {
+						country = "c:WWA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_artificial_fertilizers" }
+			}
+			create_building = {
+				building = "building_explosives_factory"
+				add_ownership = {
+					country = {
+						country = "c:WWA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_leblanc_process" }
+			}
+			create_building = {
+				building = "building_glassworks"
+				add_ownership = {
+					country = {
+						country = "c:WWA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_leaded_glass" }
 			}
 		}
 	}
@@ -15481,6 +18291,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -15505,10 +18320,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZWESTERNHUBEIFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -15561,6 +18377,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -15569,6 +18390,39 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_cotton_plantation"
+				add_ownership = {
+					country = {
+						country = "c:ZZZWESTERNMALICITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "default_building_cotton_plantation" "default_labour" }
+			}
+			create_building = {
+				building = "building_rice_farm"
+				add_ownership = {
+					country = {
+						country = "c:ZZZWESTERNMALICITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming_building_rice_farm" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZWESTERNMALICITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -15689,6 +18543,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -15697,6 +18556,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_fishing_wharf"
+				add_ownership = {
+					country = {
+						country = "c:ZZZWESTERNNORWAYFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -15760,6 +18630,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -15778,6 +18653,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZWESTERNTHRACECITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -15841,6 +18727,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -15865,10 +18756,44 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZWESTBENGALPORT"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					country = {
+						country = "c:ZZZWESTBENGALPORT"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_artificial_fertilizers" }
+			}
+			create_building = {
+				building = "building_explosives_factory"
+				add_ownership = {
+					country = {
+						country = "c:ZZZWESTBENGALPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_leblanc_process" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZWESTBENGALPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -15921,6 +18846,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -15939,6 +18869,28 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZWESTGALICIA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZWESTGALICIA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -16002,14 +18954,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
 						country = "c:ZZZWESTINDIESCITY"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -16073,6 +19031,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -16091,6 +19054,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZWESTJAVACITY"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -16154,6 +19128,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
@@ -16162,6 +19141,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZWESTKARELIA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -16225,14 +19215,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZWESTPRUSSIAFARM"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -16295,6 +19291,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -16309,10 +19310,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZWISCONSINMINE"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -16365,6 +19367,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -16379,10 +19386,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZWYOMINGMINE"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -16435,6 +19443,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -16459,10 +19472,33 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZXIANWOOD"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:ZZZXIANWOOD"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_bakery" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					country = {
+						country = "c:ZZZXIANWOOD"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" }
 			}
 		}
 	}
@@ -16515,6 +19551,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -16523,6 +19564,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_rye_farm"
+				add_ownership = {
+					country = {
+						country = "c:ZZZYAKUTSKFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" }
 			}
 		}
 	}
@@ -16586,6 +19638,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					country = {
@@ -16600,10 +19657,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZYANGHO"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -16677,14 +19735,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
 						country = "c:ZZZYEMENWOOD"
-						levels = 3
+						levels = 6
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
 			}
 		}
 	}
@@ -16748,6 +19812,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
@@ -16762,10 +19831,22 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZYORUBASTATESPORT"
+						levels = 3
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" }
+			}
+			create_building = {
+				building = "building_food_industry"
+				add_ownership = {
+					country = {
+						country = "c:ZZZYORUBASTATESPORT"
 						levels = 1
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_bakery" }
 			}
 		}
 	}
@@ -16829,6 +19910,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
@@ -16837,6 +19923,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZYUCATANFARM"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -16900,6 +19997,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					country = {
@@ -16908,6 +20010,39 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_cotton_plantation"
+				add_ownership = {
+					country = {
+						country = "c:ZZZZAMBEZIAPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "default_building_cotton_plantation" "default_labour" }
+			}
+			create_building = {
+				building = "building_millet_farm"
+				add_ownership = {
+					country = {
+						country = "c:ZZZZAMBEZIAPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" }
+			}
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:ZZZZAMBEZIAPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
 		}
 	}
@@ -16960,6 +20095,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -16974,10 +20114,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZZAMBIACITY"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -17041,6 +20182,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -17059,6 +20205,17 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					country = {
+						country = "c:ZZZZHEJIANGPORT"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -17111,6 +20268,11 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
 					country = {
@@ -17135,10 +20297,11 @@ BUILDINGS = {
 				add_ownership = {
 					country = {
 						country = "c:ZZZZHILIWOOD"
-						levels = 1
+						levels = 2
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}
@@ -17191,14 +20354,20 @@ BUILDINGS = {
 				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
 			}
 			create_building = {
+				building = "building_modern_state_baseline"
+				level = 1
+				activate_production_methods = { "pm_prewar_base" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					country = {
 						country = "c:ZZZZULULANDMINE"
-						levels = 2
+						levels = 3
 					}
 				}
 				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" }
 			}
 		}
 	}

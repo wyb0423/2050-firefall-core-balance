@@ -10,8 +10,9 @@ from zlib import crc32
 
 import opening_spec as spec
 from opening_politics import political_files
-from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, LOG, TRADE, TRADE_PM,
-                             ResourceLimits, economy_roots, level, population_target)
+from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, LOG, SUPPLY, SUPPLY_PM,
+                             TRADE, TRADE_PM, ResourceLimits, economy_roots, level,
+                             population_target, production_plan)
 from opening_world import (RESOURCES, SPARSE_FILE, Geography, History, distribute,
                            format_fields, history_path, read, read_defs, render_history)
 from pdx_script import ROOT, entries, mapping, parse
@@ -512,6 +513,7 @@ def seed_economy(world, defs, geo, sparse, limits):
             keep = []
             for row in rows:
                 name = mapping(row)["building"].strip('"')
+                assert name != SUPPLY, (plot, "upstream already seeds capital supply")
                 if name in RESOURCES:
                     assert name not in existing, (plot, name)
                     existing[name] = row
@@ -522,6 +524,9 @@ def seed_economy(world, defs, geo, sparse, limits):
                          "levels", "=", "1", "region", "=", f'"{state}"']
                 keep.append(["building", "=", f'"{TRADE}"', "add_ownership", "=", ["building", "=", owner],
                              "reserves", "=", "1", "activate_production_methods", "=", [TRADE_PM]])
+                # Seed only the capital facility. Firefall still owns yearly repairs and cleanup.
+                keep.append(["building", "=", f'"{SUPPLY}"', "level", "=", "1",
+                             "activate_production_methods", "=", [f'"{SUPPLY_PM}"']])
             fixed = locked if plot == ALASKA else Counter()
             # Preserve legal upstream levels. The Alaska overlay owns its entire logging entry.
             levels = Counter({b: min(level(row, state, tag), caps[b])
@@ -546,7 +551,28 @@ def seed_economy(world, defs, geo, sparse, limits):
                     keep.append(row)
             world.buildings[plot] = keep
             distribution[sum(levels.values()) + sum(fixed.values())] += 1
-    print("Opening resource levels (holdings):", {n: distribution[n] for n in range(4)})
+    print("Base resource levels (holdings):", {n: distribution[n] for n in range(4)})
+
+
+def add_production(world, limits):
+    for plot, changes in production_plan().items():
+        state, tag = plot
+        assert tag in limits.technologies and tag in world.lands[state], plot
+        rows = world.buildings[plot]
+        for name, item in changes.items():
+            assert limits.allowed(tag, name), (plot, name)
+            existing = [b for b in rows if mapping(b)["building"] == f'"{name}"']
+            assert len(existing) == int(item.before > 0), (plot, name, item)
+            if existing:
+                # A second create_building of the same type can overwrite the first.
+                row, = existing
+                assert level(row, state, tag) == item.before and "activate_production_methods" not in row, (plot, name)
+                owner = mapping(mapping(row)["add_ownership"])["country"]
+                owner[owner.index("levels") + 2] = str(item.before + item.add)
+            else:
+                row = building(tag, name.removeprefix("building_"), item.add)
+                rows.append(row)
+            row.extend(["activate_production_methods", "=", [f'"{pm}"' for pm in item.methods]])
 
 
 def compile_opening(args):
@@ -600,7 +626,9 @@ def compile_opening(args):
     country_history = "COUNTRIES = {\n" + "".join(history) + enclave_history + "}\n"
     files = political_files(roots, ff, world, defs, geo, active, country_history)
     files[COUNTRY_HISTORY] = country_history.encode()
-    seed_economy(world, defs, geo, sparse, ResourceLimits(roots, ff.resolve(), active, files))
+    limits = ResourceLimits(roots, ff.resolve(), active, files)
+    seed_economy(world, defs, geo, sparse, limits)
+    add_production(world, limits)
     files.update({history_path(k): render_history(world, k).encode() for k in ("states", "pops", "buildings")})
     for tag, (start, end) in reversed(tag_spans):
         if tag == spec.PARIS:

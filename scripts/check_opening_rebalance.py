@@ -10,8 +10,10 @@ import opening_spec as spec
 from check_opening_politics import check_institutions, check_profiles, check_relations, check_resettlement
 from opening_politics import CLINICS, DIPLOMACY, ISLAND_HISTORY, LAWS, PRINCIPAL
 from generate_opening_rebalance import COUNTRY_DEFS, FORMATIONS, OBJECTIVES, arguments, connected
-from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, FISH, LOG, TRADE, TRADE_PM,
-                             ResourceLimits, economy_roots, level, naval_inputs, population_target)
+from opening_economy import (ALASKA, COMPENSATION, COUNTRY_HISTORY, EXTRACTION, FARMS, FISH,
+                             INDUSTRY, LOG, SCALE, SHIPYARD, SUPPLY, SUPPLY_PM, TRADE, TRADE_PM,
+                             WATER, ResourceLimits, economy_roots, land_shares, level, naval_inputs,
+                             population_target, production_plan)
 from opening_world import (RESOURCES, SPARSE_FILE, Geography, History, history_path,
                            layered_files, read, read_defs)
 from pdx_script import ROOT, entries, mapping, merged, parse
@@ -187,7 +189,149 @@ def check_playset(args, roots, new, active):
     print(f"PASS effective opening history and new tag uniqueness across {len(roots)-1} enabled mods")
 
 
-def check_economy(world, base, defs, active, geo, limits):
+def check_supply(roots, method):
+    modifiers = mapping(method["building_modifiers"])
+    goods = "wood water iron coal sulfur bauxite lead copper commonores oil".split()
+    assert mapping(modifiers["workforce_scaled"]) == {f"goods_output_{g}_add": "200" for g in goods}
+    assert mapping(modifiers["level_scaled"]) == {"building_employment_machinists_add": "10000"}
+    # Verify the upstream yearly fallback is still visible and checks the whole country.
+    action = "ztr_main_script_on_yearly_pulse"
+    path, = [p for p in layered_files(roots, "common/on_actions") if action in read(p)]
+    hooks = mapping(parse(path))
+    assert action in mapping(hooks["on_yearly_pulse"])["on_actions"]
+    effect = mapping(hooks[action])["effect"]
+    creation, = [mapping(row) for k, _, row in entries(effect) if k == "every_country" and "capital" in row]
+    assert mapping(mapping(creation["limit"])["NOT"]) == {"has_building": SUPPLY}
+    assert ("year", ">", "1950") in entries(mapping(creation["limit"])["OR"])
+    assert mapping(mapping(creation["capital"])["create_building"]) == {"building": f'"{SUPPLY}"', "level": "1"}
+
+
+def check_production(world, defs, active, geo, limits, roots):
+    plan = production_plan()
+    groups = merged(roots, "production_method_groups", {g for gs in limits.groups.values() for g in gs},
+                    append_lists=("production_methods",))
+    selected = {pm for changes in plan.values() for item in changes.values() for pm in item.methods}
+    methods = merged(roots, "production_methods", selected | {SUPPLY_PM})
+    check_supply(roots, methods[SUPPLY_PM])
+
+    def check_methods(tag, name, choices):
+        assert limits.allowed(tag, name), (tag, name)
+        used = set()
+        for pm in choices:
+            group, = [g for g in limits.groups[name] if pm in groups[g]["production_methods"]]
+            assert group not in used, (tag, name, group)
+            used.add(group)
+            fields = methods[pm]
+            assert set(fields.get("unlocking_technologies", [])) <= limits.technologies[tag], (tag, pm)
+            assert not set(fields.get("disallowing_laws", [])) & limits.laws[tag], (tag, pm)
+            required = set(fields.get("unlocking_laws", []))
+            assert not required or required & limits.laws[tag], (tag, pm)
+
+    sites = defaultdict(dict)
+    # The existing Perth industries and metal shipyards are checked independently by check_naval_buildings.
+    legacy = {(defs[t]["capital"], t, SHIPYARD) for t in spec.FLEET_REGIONS}
+    legacy.update((spec.PERTH, "WWA", "building_" + b)
+                  for b in ("tooling_workshop", "motor_industry", "steel_mill", "wheat_farm"))
+    capitals = Counter()
+    for plot, rows in world.buildings.items():
+        state, tag = plot
+        for row in rows:
+            fields = mapping(row)
+            name = fields["building"].strip('"')
+            if name == SUPPLY:
+                assert tag in active and state == defs[tag]["capital"], plot
+                assert fields["level"] == "1" and "add_ownership" not in fields, plot
+                assert fields["activate_production_methods"] == [f'"{SUPPLY_PM}"'], plot
+                check_methods(tag, name, [SUPPLY_PM])
+                capitals[tag] += 1
+            elif name in EXTRACTION | FARMS | INDUSTRY:
+                assert tag in active and name not in sites[plot], (plot, name)
+                if name not in RESOURCES and (state, tag, name) not in legacy:
+                    assert name in plan.get(plot, {}), ("unplanned production", plot, name)
+                sites[plot][name] = row
+    assert capitals == dict.fromkeys(active, 1), capitals
+
+    primary, industry, additions, future = Counter(), Counter(), Counter(), Counter()
+    retuned = set()
+    for plot, changes in plan.items():
+        state, tag = plot
+        for name, item in changes.items():
+            row = sites[plot][name]
+            fields = mapping(row)
+            assert level(row, state, tag) == item.before + item.add, (plot, name)
+            assert "country" in mapping(fields["add_ownership"]) and fields["reserves"] == "1", (plot, name)
+            assert fields["activate_production_methods"] == [f'"{pm}"' for pm in item.methods], (plot, name)
+            check_methods(tag, name, item.methods)
+            if not item.add:
+                assert name == LOG and item.methods == ("pm_saw_mills",)
+                retuned.add(plot)
+                continue
+            additions[name] += item.add
+            if name in INDUSTRY:
+                assert item.before == 0 and item.add == 1, (plot, name)
+                industry[tag] += item.add
+                if name == SHIPYARD:
+                    assert tag not in spec.SURVIVORS and geo.has_sea_coast(state, world.lands[state][tag]), plot
+                    assert any(mapping(b)["building"] == '"building_port"' for b in world.buildings[plot]), plot
+                    assert item.methods == ("pm_basic_shipbuilding",)
+            else:
+                primary[tag] += item.add
+            if item.purpose == "upgrade":
+                future[name] += item.add
+        assert ("building_chemical_plant" in changes) == ("building_explosives_factory" in changes), plot
+    assert retuned == {("STATE_URGA", "WMN"), ("STATE_ULIASTAI", "WMN")}
+    assert future == {"building_steel_mill": 4, "building_alloys_plant": 2, "building_chemical_plant": 6,
+                      "building_explosives_factory": 6, "building_glassworks": 6}, future
+    assert sum(additions[b] for b in EXTRACTION) == 233 and sum(additions[b] for b in FARMS) == 25
+    assert sum(additions[b] for b in RESOURCES) == 226
+    assert sum(industry.values()) == 97 and sum(industry[t] for t in spec.SURVIVORS) == 42
+    assert spec.SURVIVORS <= industry.keys()
+    assert Counter(primary.values()) == {1: 207, 2: 12, 3: 9} and active - primary.keys() == {"ZZZKOLYMACITY"}
+    for tag in active:
+        assert industry[tag] <= (7 if tag in spec.SURVIVORS else 3), tag
+    check_production_capacity(world, geo, limits, plan, sites, primary)
+    print(f"PASS {len(capitals)} capital supplies and annual fallback; +233 extraction, +25 agriculture, "
+          "+97 industry (42 enclave, 55 other, including 24 for later upgrades)")
+    return plan
+
+
+def check_production_capacity(world, geo, limits, plan, sites, primary):
+    # Check all holdings before deciding whether a country needs the agricultural fallback.
+    alternatives, agriculture, water = set(), set(), set()
+    population = Counter()
+    for state, owners in world.lands.items():
+        shares = land_shares(owners, geo.prime[state], geo.impassable[state], limits.prime_weight)
+        for tag, caps in limits.capacities(geo, state, owners, EXTRACTION):
+            plot = state, tag
+            population[tag] += sum(world.pops[plot].values())
+            changes = plan.get(plot, {})
+            levels = Counter({b: level(row, state, tag) for b, row in sites[plot].items()})
+            for b, cap in caps.items():
+                if plot == ALASKA and b == LOG:
+                    assert levels[b] == 2 and b not in changes
+                    continue
+                assert levels[b] <= cap, (plot, b, levels[b], cap)
+                before = changes[b].before if b in changes else levels[b]
+                if b != WATER and cap > before:
+                    alternatives.add(tag)
+            arable = (geo.arable_land[state] * shares[tag] + SCALE // 2) // SCALE
+            farms = FARMS & changes.keys()
+            if farms:
+                assert farms <= geo.arable_resources[state], plot
+                assert sum(levels[b] for b in geo.arable_resources[state]) <= arable, plot
+                agriculture.add(tag)
+            if WATER in changes:
+                water.add(tag)
+            if tag in {"ZZZEGYPTIANDESERTMINE", "ZZZKOLYMACITY"}:
+                assert arable == 0 and caps[WATER] == int(tag == "ZZZEGYPTIANDESERTMINE"), plot
+    assert len(agriculture) == 18 and water == {"ZZZEGYPTIANDESERTMINE"}
+    assert population.keys() - alternatives == agriculture | water | {"ZZZKOLYMACITY"}
+    for tag, pop in population.items():
+        assert primary[tag] <= population_target(pop), (tag, pop, primary[tag])
+
+
+def check_economy(world, base, defs, active, geo, limits, roots):
+    plan = check_production(world, defs, active, geo, limits, roots)
     overlay = History()
     overlay.load(ROOT / "common/history/buildings" / COMPENSATION, "buildings")
     locked = [(plot, mapping(row)["building"], level(row, *plot))
@@ -207,7 +351,11 @@ def check_economy(world, base, defs, active, geo, limits):
                 capitals[tag] += 1
             elif name in RESOURCES:
                 assert tag in active and name not in placed[state, tag], (state, tag, name)
-                placed[state, tag][name] = level(row, state, tag)
+                # Audit the original population allocation separately from the national additions.
+                change = plan.get((state, tag), {}).get(name)
+                n = level(row, state, tag) - (change.add if change else 0)
+                if n:
+                    placed[state, tag][name] = n
     assert capitals == dict.fromkeys(active, 1), capitals
     totals, by_type = Counter(), defaultdict(Counter)
     for state, owners in world.lands.items():
@@ -245,8 +393,9 @@ def check_economy(world, base, defs, active, geo, limits):
             totals[total] += 1
     sites = sum(len(owners.keys() & active) for owners in world.lands.values())
     assert sum(totals.values()) == sites
+    assert totals == {0: 8, 1: 65, 2: 104, 3: 59}, totals
     print(f"PASS {len(capitals)} capital trade centers; {sites} recognized holdings; "
-          f"resource levels 0/1/2/3: {[totals[n] for n in range(4)]}")
+          f"base resource levels 0/1/2/3: {[totals[n] for n in range(4)]}")
     for b in RESOURCES:
         print(f"  {b}: holdings at 0/1/2/3: {[by_type[b][n] for n in range(4)]}; "
               f"levels: {sum(n * count for n, count in by_type[b].items())}")
@@ -570,7 +719,7 @@ def main():
     check_enclave_land(world, base, defs, geo, population, roots[roots.index(firefall):])
     check_enclave_assets(roots)
     check_fleets(world, defs, geo, roots, limits, histories)
-    check_economy(world, base, defs, active, geo, limits)
+    check_economy(world, base, defs, active, geo, limits, roots)
     if args.load_order:
         check_playset(args, roots, new, active)
     else:

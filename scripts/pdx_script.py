@@ -47,7 +47,7 @@ def mapping(block):
     return {key: value for key, op, value in entries(block) if op == '='}
 
 
-def merged(roots, directory='ai_strategies', targets=None):
+def merged(roots, directory='ai_strategies', targets=None, *, append_lists=()):
     # Resolve same-relative-path shadowing before applying targeted top-level
     # replacements and whole-child-table INJECT operations used by this stack.
     files = {}
@@ -70,7 +70,14 @@ def merged(roots, directory='ai_strategies', targets=None):
             db[key] = mapping(value)
         elif mode == 'INJECT':
             assert target in db, (p, target)
-            db[target].update(mapping(value))
+            fields = mapping(value)
+            # Tech & Res extends the bare PM/PMG lists. Keep named subtables
+            # (including modifiers and AI weights) on the replacement path.
+            for field in append_lists:
+                if field in fields:
+                    assert '=' not in fields[field], (p, target, field)
+                    fields[field] = db[target].get(field, []) + fields[field]
+            db[target].update(fields)
         elif mode in ('REPLACE', 'REPLACE_OR_CREATE'):
             assert mode == 'REPLACE_OR_CREATE' or target in db, (p, target)
             db[target] = mapping(value)

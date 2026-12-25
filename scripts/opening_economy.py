@@ -1,9 +1,11 @@
 """Inputs shared by the opening history writer and the on-disk economic audit."""
 from collections import defaultdict
+import csv
 from fractions import Fraction
 import json
 from pathlib import Path
 import re
+from typing import NamedTuple
 
 from opening_politics import CLINICS
 from opening_spec import LAW_TECH_EXCEPTIONS
@@ -12,12 +14,48 @@ from pdx_script import ROOT, entries, mapping, merged, parse, parse_text
 
 TRADE = "building_trade_center"
 TRADE_PM = '"pm_trade_center_trade_quantity_normal"'
-ALASKA = ("STATE_ALASKA", "WAK")
+SUPPLY = "building_modern_state_baseline"
+SUPPLY_PM = "pm_prewar_base"
 LOG = "building_logging_camp"
 FISH = "building_fishing_wharf"
+WATER = "building_water_plant"
+SHIPYARD = "building_shipyard"
+MARINE = {FISH, "building_whaling_station"}
+EXTRACTION = {*RESOURCES, *MARINE, WATER, "building_copper_mine",
+              "building_commonores_mine", "building_sulfur_mine", "building_lead_mine",
+              "building_bauxite_mine", "building_oil_rig"}
+FARMS = {"building_wheat_farm", "building_rye_farm", "building_millet_farm",
+         "building_rice_farm", "building_cotton_plantation", "building_livestock_ranch"}
+INDUSTRY = {SHIPYARD, "building_tooling_workshop", "building_textile_mill", "building_food_industry",
+            "building_steel_mill", "building_motor_industry", "building_alloys_plant",
+            "building_chemical_plant", "building_explosives_factory", "building_glassworks"}
+ALASKA = ("STATE_ALASKA", "WAK")
 COUNTRY_HISTORY = Path("common/history/countries/zzzz_ffpa_new_countries.txt")
 COMPENSATION = "zzzz_ffpa_alaska_compensation.txt"
 SCALE = 100_000  # Victoria 3 CFixedPoint
+
+
+class Production(NamedTuple):
+    before: int
+    add: int
+    methods: tuple
+    purpose: str
+
+
+def production_plan():
+    """One change per holding and building, applied after the four-resource allocation."""
+    plan = defaultdict(dict)
+    with (ROOT / "scripts/opening_production.tsv").open(encoding="utf-8-sig") as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            plot = row["state"], row["tag"]
+            name = row["building"]
+            item = Production(int(row["before"]), int(row["add"]), tuple(row["methods"].split()), row["purpose"])
+            assert name in EXTRACTION | FARMS | INDUSTRY and name not in plan[plot], (plot, name)
+            assert item.methods and item.before >= 0 and item.add >= 0 and item.before + item.add > 0, row
+            assert item.purpose in {"opening", "upgrade", "retune"}, row
+            assert (item.add == 0) == (item.purpose == "retune"), row
+            plan[plot][name] = item
+    return plan
 
 
 def economy_roots(args):
@@ -211,15 +249,19 @@ def country_start(roots, firefall, active, generated):
 class ResourceLimits:
     def __init__(self, roots, firefall, active, generated_history=None):
         self.technologies, self.laws = country_start(roots, firefall, active, generated_history)
-        buildings = merged(roots, "buildings", {*RESOURCES, TRADE})
+        targets = EXTRACTION | FARMS | INDUSTRY | {TRADE, SUPPLY}
+        buildings = merged(roots, "buildings", targets, append_lists=("production_method_groups",))
+        self.groups = {name: buildings[name]["production_method_groups"] for name in targets}
         self.prerequisites, self.forbidden = {}, {}
-        for name in (*RESOURCES, TRADE):
+        for name in targets:
             fields = buildings[name]
             self.prerequisites[name] = set(fields.get("unlocking_technologies", []))
-            if name in RESOURCES:
+            if name not in {TRADE, SUPPLY}:
                 assert not {"can_build_government", "can_build_private"} & fields.keys(), name
-            # The fishing wharf has a sea-adjacency trigger. Mines have owner-law exclusions.
-            assert fields.get("potential", []) == (["is_sea_adjacent", "=", "yes"] if name == FISH else []), name
+            potential = ["is_sea_adjacent", "=", "yes"] if name in MARINE else []
+            if name == SHIPYARD:
+                potential = ["is_coastal", "=", "yes"]
+            assert fields.get("potential", []) == potential, name
             banned = set()
             if "possible" in fields:
                 owner, = entries(fields["possible"])
@@ -231,10 +273,12 @@ class ResourceLimits:
                     assert len(tests) == 3
                     tests = tests[2]
                 for key, op, value in entries(tests):
-                    assert (key, op) == ("has_law_or_variant", "="), (name, key)
+                    test = "has_law" if name == "building_copper_mine" else "has_law_or_variant"
+                    assert (key, op) == (test, "="), (name, key)
                     banned.add(value.removeprefix("law_type:"))
             self.forbidden[name] = banned
         assert buildings[TRADE]["ownership_type"] == "self"
+        assert buildings[SUPPLY]["ownership_type"] == "self"
         normal_pm = TRADE_PM.strip('"')
         method = merged(roots, "production_methods", {normal_pm})[normal_pm]
         assert method["is_default"] == "yes" and not method.get("unlocking_technologies")
@@ -250,15 +294,15 @@ class ResourceLimits:
         return (self.prerequisites[name] <= self.technologies[tag]
                 and not self.forbidden[name] & self.laws[tag])
 
-    def capacities(self, geo, state, lands):
+    def capacities(self, geo, state, lands, resources=RESOURCES):
         shares = land_shares(lands, geo.prime[state], geo.impassable[state], self.prime_weight)
         for tag, land in lands.items():
             if tag not in self.technologies:
                 continue
             coastal = any(geo.edges[p] & geo.seas for p in land)
-            yield tag, {b: (amount * shares[tag] + SCALE // 2) // SCALE
-                        if self.allowed(tag, b) and (b != FISH or coastal) else 0
-                        for b, amount in geo.resources[state].items()}
+            yield tag, {b: (geo.resources[state][b] * shares[tag] + SCALE // 2) // SCALE
+                        if self.allowed(tag, b) and (b not in MARINE or coastal) else 0
+                        for b in resources}
 
 
 def level(body, state, tag):

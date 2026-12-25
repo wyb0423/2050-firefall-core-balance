@@ -67,9 +67,20 @@
 
 重复省 `xC02050` 仅归南喀麦隆 N53。1.15 对照存档中南喀麦隆有 38 省、北安哥拉有 22 省；地图源分别列 38 和 23 省。北安哥拉 M63 原有的 34,421 人按原文化并入本州 M62。稀疏幸存者与阿拉斯加补偿仍由三个既有后加载文件各应用一次。
 
-229 个认可政权各在首都拥有一级贸易中心，沿用原版建筑自持和普通交易量生产方式。资源建筑按各国实占的 `region_state` 分配。地块人口不足 50 万、50 万至不足 150 万、至少 150 万时，铁矿、煤矿、伐木场与渔场的合计目标分别为 1、2、3 级。已有合法等级计入总数，新增等级优先分给地块上等级较少的可建种类。当前 236 个地块中，合计 0、1、2、3 级的分别有 8、65、104、59 个。
+### 首都补给与生产建筑
 
-生成器读取各国历史中的开局科技和法律，以及兼容包地图按建筑键记录的固定资源和已探明矿藏。铁、煤需要 `shaft_mining`，渔场要求实占至少一个临海省。1.15.3 的分裂州容量按各持有方可通行省份的加权份额计算，普通省权重为 1，优质土地取 `SPLIT_STATE_PRIME_LAND_WEIGHT`（当前为 5），资源等级就近取整。没有合法容量时保留空地。阿拉斯加是唯一历史例外：WAK 的 2 级伐木补偿由原补偿文件提供，超过其开局伐木上限 0，仍占用两个名额；主建筑历史仅为该地块补 1 级渔场。历史写入量与引擎在新战役中最终保留的等级需分别核对。
+新战役中，229 个认可政权的首都各有 1 级贸易中心和 1 级「现代国家建设基准」。贸易中心沿用原版建筑自持和普通交易量生产方式。首都补给使用 Firefall 的 `pm_prewar_base`，满员需 1 万名机械师，十种原料各产 200。Firefall 仍按年检查全国是否已有该建筑，缺失时在首都补建。旧存档沿用原有年度机制。
+
+**地块基础分配。** 按实占的 `region_state` 分配铁矿、煤矿、伐木场与渔场。地块人口不足 50 万、50 万至不足 150 万、至少 150 万时，四类合计目标分别为 1、2、3 级。已有合法等级计入总数，优先补等级较少的可建种类。增建前共 450 级，236 个地块中，合计 0、1、2、3 级的分别有 8、65、104、59 个。
+
+**全国增建。** [逐州清单](scripts/opening_production.tsv)记录各地的原等级、增加量和明确指定的生产方式。同一地块同类建筑合并为一条历史记录。`opening` 和 `upgrade` 都在开局创建，后者为后续升级预留产能。`retune` 只将蒙古的库伦和乌里雅苏台两座既有伐木场改用锯木工艺。
+
+- 初级生产增加 258 级。按全国人口沿用上述三档上限，207 国加 1 级、12 国加 2 级、9 国加 3 级。原四类增加 226 级，其他开采和水厂增加 7 级。没有其他可采资源时优先安排农业，18 国合计增加 25 级。哈里杰矿镇没有耕地，只加 1 级水厂。中科雷姆斯克城邦没有可用余量，保留空缺。
+- 工业增加 97 级，普通政权共 55 级、每国最多 3 级，13 个飞地共 42 级、每国最多 7 级。其中 24 级为后续升级准备，包括钢厂 4 级、合金厂 2 级、玻璃厂 6 级，以及同州配对的肥料厂和炸药厂各 6 级。新增的 18 座木帆船厂均位于有港口的沿海普通政权。12 个沿海飞地保留原有金属船厂。
+
+生成器和校验器读取开局科技、法律、固定资源、已探明矿藏和适种耕地。铁、煤需要 `shaft_mining`，渔场和捕鲸站要求实占临海省。1.15.3 的分裂州容量按可通行省份的加权份额就近取整，普通省权重为 1，优质土地取 `SPLIT_STATE_PRIME_LAND_WEIGHT`（当前为 5）。WAK 在阿拉斯加的 2 级伐木仍由补偿文件提供，是唯一超限例外。它们占用基础分配的两个名额，渔场由基础 1 级增至 4 级。
+
+校验覆盖落盘等级、生产方式和首都补建入口。招聘、成交价格、自动切换生产方式及低用工清理需在新战役中另验，尤其要跟踪初期订单较少的炸药厂和玻璃厂。
 
 ### 罗讷、路易港与乌拉尔
 
@@ -144,6 +155,7 @@ python3 scripts/check_postwar.py --game-root GAME --techres-root TECHRES --firef
 ```sh
 python3 scripts/generate_opening_rebalance.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
 python3 scripts/generate_opening_rebalance.py --check --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
+python3 scripts/check_opening_rebalance.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
 python3 scripts/check_opening_rebalance.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT --load-order LOAD_ORDER
 python3 scripts/check_opening_investment.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT
 python3 scripts/generate_sparse_survivor_borders.py --check FIREFALL

@@ -117,6 +117,7 @@ class Geography:
         self.hubs, self.naval_exits = {}, {}
         self.provinces = {}
         self.prime, self.impassable, self.resources = {}, {}, {}
+        self.arable_land, self.arable_resources = {}, {}
         # Alaska's farm hub is the sole downstream map overlay.
         for path in layered_files(map_roots or [firefall, compat, ROOT], "map_data/state_regions"):
             for state, _, body in entries(parse(path)):
@@ -126,14 +127,15 @@ class Geography:
                     self.provinces[state] = set(map(province, fields["provinces"]))
                     self.prime[state] = set(map(province, fields.get("prime_land", [])))
                     self.impassable[state] = set(map(province, fields.get("impassable", [])))
+                    self.arable_land[state] = int(fields.get("arable_land", 0))
+                    self.arable_resources[state] = {b.strip('"') for b in fields.get("arable_resources", [])}
                     capped = mapping(fields.get("capped_resources", []))
-                    resources = {b: int(capped.get(b, 0)) for b in RESOURCES}
+                    resources = Counter({b: int(n) for b, n in capped.items()})
                     for field, _, row in entries(body):
                         if field == "resource":
                             deposit = mapping(row)
                             name = deposit["type"].strip('"')
-                            if name in resources:
-                                resources[name] += int(deposit.get("amount", 0)) + int(deposit.get("discovered_amount", 0))
+                            resources[name] += int(deposit.get("amount", 0)) + int(deposit.get("discovered_amount", 0))
                     self.resources[state] = resources
                     self.hubs[state] = {k: province(fields[k]) for k in
                                         ("city", "mine", "farm", "wood", "port") if k in fields}
