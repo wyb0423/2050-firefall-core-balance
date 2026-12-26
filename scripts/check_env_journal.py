@@ -156,6 +156,36 @@ def check_scenarios():
     pulse(False, True)
 
 
+def check_transfer_timing():
+    # A revolutionary government can own a state before its CountryAI exists.
+    # Catch duplicate effects even though Replay normally stores a set.
+    class Journals(set):
+        def add(self, key):
+            assert key not in self
+            super().add(key)
+
+    for hook in ('on_state_owner_change', 'on_state_created'):
+        sim = Replay()
+        sim.world.update(ffpa_env_initialized_v1=True, ffpa_env_month_v1=0)
+        successor = country(is_ai=True, journals=Journals())
+        area = region()
+        sim.regions.append(area)
+        sim.countries.append(successor)
+        area['traits'].add('state_trait_ffpa_env_petrochem_toxic')
+        progress = 'ffpa_env_petrochem_toxic_v1'
+        area[progress] = 11
+        state = holding(area, successor)
+        key = 'b:building_ffpa_env_hazmat_station'
+        state[key] = station('hazmat', level=5, pm=2)
+        sim.fire(hook, state)
+        assert not successor['journals'], hook
+        assert state[key]['level'] == 3 and state[key]['pm'].endswith('_2')
+        assert area[progress] == 11
+        for _ in range(2):
+            sim.fire('on_monthly_pulse')
+            assert successor['journals'] == {JE}
+
+
 def check_interface(roots):
     for folder in ('journal_entries', 'scripted_buttons', 'scripted_effects', 'scripted_triggers', 'script_values'):
         paths = layered_files(roots, 'common/' + folder)
@@ -228,4 +258,5 @@ if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run with assertions enabled')
     check_scenarios()
+    check_transfer_timing()
     check_interface(economy_roots(arguments(check_loaded=True)))

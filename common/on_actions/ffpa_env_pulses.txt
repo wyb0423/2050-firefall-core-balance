@@ -18,6 +18,7 @@ ffpa_env_initialize = {
 }
 
 # Recheck the whole region because a merger can keep the other administration.
+# A new civil-war owner can still lack CountryAI here. Leave JE activation to ffpa_env_month.
 ffpa_env_transfer = {
 	trigger = { ffpa_env_active = yes }
 	effect = {
@@ -25,7 +26,6 @@ ffpa_env_transfer = {
 			every_scope_state = {
 				limit = { exists = owner }
 				ffpa_env_guard_state = yes
-				owner = { ffpa_env_refresh_journal = yes }
 			}
 		}
 	}

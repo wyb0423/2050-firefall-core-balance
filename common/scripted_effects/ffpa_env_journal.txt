@@ -1,4 +1,4 @@
-﻿# Country scope. Re-evaluate after initialization, monthly work and land transfers.
+﻿# Country scope. Re-evaluate at initialization and after monthly work.
 # The hidden invalid outcome closes the entry. Future damage can add it again.
 ffpa_env_refresh_journal = {
 	if = {
