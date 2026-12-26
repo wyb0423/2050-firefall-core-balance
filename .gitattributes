@@ -1,4 +1,6 @@
 # Preserve byte hashes used by build_optional.py
+/common/company_types/zzzz_firefall_optional_aircraft.txt -text
+/common/company_types/00_flavoured_companies_Japan.txt -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
 /common/company_types/00_flavoured_companies_GB.txt -text
 /common/company_types/00_flavoured_companies_Lithuania.txt -text
 /common/prestige_goods/00_unique_company_prestige_goods.txt -text
