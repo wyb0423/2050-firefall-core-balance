@@ -50,7 +50,7 @@
 - 为 Firefall 的 `uw_infamy_cost` 增加 10% 规则选项。
 - 新增 `dp_union_war_tenth` 与 `ffpa_union_war_annex_country_tenth`。
 - 把 10% 分支接入 Firefall 的 AI 恶名估值和四种统一战争开战流程。
-- 不修改 Firefall 原有的 0%、25%、50% 与 100% 分支。
+- 与基础兼容包共用 1.15 的直接开战写法 `war = yes`。其余 0%、25%、50% 与 100% 分支和升级值逐项对照兼容包，可用 `python3 scripts/check_union_war.py --compat-root ../2050-firefall-v115-compat` 验证。
 - 10% 分支从基础兼容包读取原有的总人口倍率上限 50。普通征服与归还州使用独立的州战争目标公式。
 
 ## 2050 开局分布
