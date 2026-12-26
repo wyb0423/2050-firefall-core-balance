@@ -1,4 +1,5 @@
 ﻿je_ffpa_env_journal = {
+	activation_description = { always = yes }
 	group = je_group_historical_content
 	icon = "gfx/interface/icons/event_icons/ffcb_env_remediation.dds"
 
