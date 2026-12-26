@@ -8,7 +8,7 @@ import re
 
 from core_icons import check_icon
 from generate_postwar import (LAWS, RATION, COUNCIL, KIND, TENURE, CORPS, CLINIC,
-                              destinations, inputs, outputs)
+                              destinations, inputs, law_sources, outputs)
 from pdx_script import ROOT, entries, mapping, merged, parse, parse_text
 
 COMMON = ROOT / 'common'
@@ -219,7 +219,7 @@ def check_profiles(roots):
     for size in range(len(optional) + 1):
         for removed in combinations(optional, size):
             profile = [r for r in roots if r not in removed]
-            upstream = merged(profile[:profile.index(ROOT)], 'laws')
+            upstream = merged(law_sources(profile), 'laws')
             patches = destinations(upstream)
             assert len(patches) == 22
             for key, body in patches.items():
@@ -238,6 +238,17 @@ def check_profiles(roots):
                     parsed = mapping(parse_text(text, path))
                     if not removed and optional:
                         assert path.read_bytes() == text.encode('utf-8-sig'), path
+                    if path.name == 'zzzz_ffpa_postwar_destinations.txt':
+                        for name, block in parsed.items():
+                            op, law = name.split(':')
+                            expected = patches[law]
+                            overlap = {'ai_will_do', 'can_enact'} & expected.keys() & upstream[law].keys()
+                            assert op == ('REPLACE' if overlap else 'INJECT'), law
+                            if overlap:
+                                result = mapping(block)
+                                assert result.keys() == upstream[law].keys() | expected.keys()
+                                for k in upstream[law].keys() - expected.keys():
+                                    assert result[k] == upstream[law][k], (law, k)
                     # Shadow the active playset exports, without editing the working copy.
                     shadow = Path(temp) / path.relative_to(ROOT)
                     shadow.parent.mkdir(parents=True, exist_ok=True)

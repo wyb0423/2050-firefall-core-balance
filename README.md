@@ -119,7 +119,7 @@
 
 [改革评分](common/script_values/ffpa_postwar_reforms.txt)写入 22 条目标法，只在持有对应过渡法时生效。原生政治支持、任务分支和全局改法频率保留。退出后五年内 AI 不会自主改回同一项过渡法。配给的财政分按固定支出不超过固定收入 110%、正收入且未违约计算。医疗预算用 AI 估算的已整合人口每十万人一点、最低十点来估计一级成本。军费使用固定收支、违约和军费占比，实际支出与完整机构成本须在战役内核实。
 
-[生成器](scripts/generate_postwar.py)从加载清单读取 Core 之前的法律、理念、生产方式及军队编成目标，补入完整子表。[立场表](scripts/postwar_stances.tsv)覆盖原版与必要前置的 304 项。Flavor Pack 单独提供 55 项。KAI 相关预算与人均产出计算用本地名称隔离。换 KAI、BPR 或上游版本时，先按目标播放集重新生成七个 `zzzz_ffpa_postwar_*` 文件，再核对开局。只用基础依赖时省略 `--load-order`。切换是否启用 Core 时，若仍使用 Flavor Pack，须在它的目录按同一清单运行 `python3 tools/generate_postwar_compat.py --game-root GAME --load-order LOAD_ORDER` 并加 `--check` 复核，避免残留可选法律引用。
+[生成器](scripts/generate_postwar.py)从加载清单读取 Core 之前的法律、理念、生产方式及军队编成目标。KAI 排在 Core 下方时也读取其法律权重。已有同名触发条件的慈善医疗、土地税和国民民兵三项法律采用完整替换，保留上游其余字段，避免重复解析条件。[立场表](scripts/postwar_stances.tsv)覆盖原版与必要前置的 304 项。Flavor Pack 单独提供 55 项。KAI 相关预算与人均产出计算用本地名称隔离。换 KAI、BPR 或上游版本时，先按目标播放集重新生成七个 `zzzz_ffpa_postwar_*` 文件，再核对开局。只用基础依赖时省略 `--load-order`。切换是否启用 Core 时，若仍使用 Flavor Pack，须在它的目录按同一清单运行 `python3 tools/generate_postwar_compat.py --game-root GAME --load-order LOAD_ORDER` 并加 `--check` 复核，避免残留可选法律引用。
 
 ```sh
 python3 scripts/generate_postwar.py --game-root GAME --techres-root TECHRES --firefall-root FIREFALL --compat-root COMPAT --load-order LOAD_ORDER --check

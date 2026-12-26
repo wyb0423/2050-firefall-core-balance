@@ -47,10 +47,18 @@ def render(block, depth=0):
     return ''.join(lines)
 
 
-def overlay(objects):
-    return '\n'.join(render(['INJECT:' + key, '=', [item for field, block in fields.items()
-                                                       for item in (field, '=', block)]])
-                     for key, fields in sorted(objects.items()))
+def overlay(objects, *, laws=None):
+    blocks = []
+    for key, fields in sorted(objects.items()):
+        op = 'INJECT:'
+        # The trigger reader rejects a second ai_will_do or can_enact.
+        # Only these collisions require a complete merged law definition.
+        if laws is not None and {'ai_will_do', 'can_enact'} & fields.keys() & laws[key].keys():
+            op = 'REPLACE:'
+            fields = {**laws[key], **fields}
+        body = [item for field, block in fields.items() for item in (field, '=', block)]
+        blocks.append(render([op + key, '=', body]))
+    return '\n'.join(blocks)
 
 
 def stances(roots):
@@ -191,16 +199,24 @@ def local_ai_helpers(roots, text):
     return text, sources
 
 
+def law_sources(roots):
+    # kai_*.txt precedes zzzz_*.txt in the virtual file system even when
+    # KAI is below Core Balance in the launcher. Only read its law inputs.
+    index = roots.index(ROOT)
+    return roots[:index] + [r for r in roots[index+1:] if (r / 'common/laws/kai_taxation.txt').is_file()]
+
+
 def outputs(roots):
     upstream = roots[:roots.index(ROOT)]
-    laws = merged(upstream, 'laws')
+    sources = law_sources(roots)
+    laws = merged(sources, 'laws')
     patches = {
         'ai_strategies': ('defence', force_mix(upstream)),
         'ideologies': ('base', stances(upstream)),
         'laws': ('compat', structural(laws)),
         'production_methods': ('methods', production(upstream)),
     }
-    text, helpers = local_ai_helpers(upstream, overlay(destinations(laws)))
+    text, helpers = local_ai_helpers(sources, overlay(destinations(laws), laws=laws))
     yield ROOT / 'common/laws' / (PREFIX + 'destinations.txt'), HEADER + text
     for folder, source in helpers.items():
         yield ROOT / 'common' / folder / (PREFIX + 'ai.txt'), HEADER + source
